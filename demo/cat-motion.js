@@ -15,17 +15,17 @@ const PARTS = "../assets/cat/parts/";
 const PLACE = {
   stand: {
     "tail2-right-sided": [0, 92, 55],
-    "body1-right-sided": [28, 86, 110],
-    "face1-default": [98, 26, 85],
-    "default1-eye": [114, 58, 42],
-    "happy1-mouth": [124, 80, 26],
+    "body1-right-sided": [28, 80, 100],
+    "face1-default": [96, 30, 62],
+    "default1-eye": [112, 58, 38],
+    "happy1-mouth": [120, 78, 24],
   },
   sit: {
     "tail3-down-sided": [12, 96, 45],
-    "body3-right-sided-lying": [28, 82, 115],
-    "face3-right": [108, 28, 75],
-    "sleepy1-eye": [124, 56, 40],
-    "happy1-mouth": [132, 76, 24],
+    "body3-right-sided-lying": [28, 80, 108],
+    "face3-right": [100, 30, 58],
+    "sleepy1-eye": [120, 56, 36],
+    "happy1-mouth": [128, 74, 22],
   },
 };
 
@@ -68,7 +68,8 @@ async function buildCat(pose) {
     const meta = vb.split(" ");
     const s = w / Number(meta[2]);
     const kind = name.includes("eye") ? "eye"
-      : name.includes("mouth") ? "mouth" : name.split("-")[0];
+      : name.includes("mouth") ? "mouth"
+      : name.split("-")[0].replace(/\d+$/, "");
     const tx = (x - s * Number(meta[0])).toFixed(1);
     const ty = (y - s * Number(meta[1])).toFixed(1);
     return `<g class="part part-${kind}" data-part="${name}"`
