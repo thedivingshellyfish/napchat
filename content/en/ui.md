@@ -76,7 +76,7 @@ How this file works:
 - home.methodsTitle: Ready-made methods
 - home.methodsLead: Three methods you can use right away. Read them, download them or print them.
 - home.openMethod: Open method
-- home.promiseTitle: Our promise
+- home.promiseTitle: Information for you
 - home.promise.local: napchat runs in your browser. Your settings stay on your device.
 - home.promise.noTracking: No trackers, no cookies, no external fonts, no ads.
 - home.promise.export: You can export and import everything – and delete it with one click.
