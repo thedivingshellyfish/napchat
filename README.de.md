@@ -21,7 +21,7 @@ Perspektiven.
 | Teil | Stand |
 | --- | --- |
 | Startseite, Tag/Nacht-Look, Wiesen-Katzen, Himmel mit Qualle | ✅ fertig |
-| Fertige Methoden: Workshop-Tag und „Die Schnurr-KI“ | ✅ fertig |
+| Fertige Methoden: Workshop-Tag, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
 | Creator in 5 Schritten (Schnellstart, Rollenkarte, 1–10 Karten mit Bausteinen und Vorschau, KI, Teilen per Datei / Link / QR-Aushang) | ✅ fertig |
 | „Gleich testen“: Hintergrund, eigenes Bild, Kartenfarben | ✅ fertig |
@@ -32,7 +32,7 @@ Perspektiven.
 | Eingebauter Chat (lokales Modell / EU-API / Copy & Paste), Avatar reagiert | ✅ fertig |
 | Chat (Markdown) und Avatar (SVG) speichern | ✅ fertig |
 | Auswertung und A4-PDF (mit Gruppenname, Wasser-/Strom-Schätzung) | ✅ fertig |
-| Fertiges Setup „Schnurr-KI“ zur Methode | ✅ fertig |
+| Fertiges Setup „Drei Näpfe“ zur Methode | ✅ fertig |
 | Avatar-Hintergründe, Stopp / Hilfe, Röntgenblick | ✅ fertig |
 
 ## Ausprobieren
@@ -80,9 +80,13 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 ## Methoden
 
 1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
-2. **Die Schnurr-KI** – 45–90 Min., Katzengeschichte zum Mitspielen:
+2. **Die Schnurr-KI** – 45 Min., Katzengeschichte zum Mitspielen:
    die Gruppe wird Wort für Wort zum Chatbot (Spielidee: „Menschliche
    KI“, JFF)
+3. **Drei Näpfe** – 30–45 Min., baut auf der Schnurr-KI auf: dieselbe
+   Frage mit drei verschiedenen System Prompts („Näpfen“)
+4. **Der Regenbogenkorb** – 30–45 Min., baut auf der Schnurr-KI auf:
+   wie Falschinformationen entstehen, obwohl eine Quelle da ist
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
 [docs/de/methoden-review.md](docs/de/methoden-review.md).

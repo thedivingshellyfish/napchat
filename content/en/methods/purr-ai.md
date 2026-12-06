@@ -1,7 +1,7 @@
 ---
 title: The Purr AI
-summary: A cat story to play along. The group becomes the chatbot of Purrington itself – word by word. Everyone feels why language models often "think" heteronormatively and how false information appears.
-duration: 45–90 minutes
+summary: A cat story to play along. The group becomes the chatbot of Purrington itself – word by word. Everyone feels why language models often "think" heteronormatively. The base game for "Three Bowls" and "The Rainbow Basket".
+duration: 45 minutes
 age: 10 and up
 group: 6–25 people
 basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitive version "Die queersensible KI"
@@ -13,11 +13,18 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 | Key facts | |
 | --- | --- |
-| Duration | 45–90 minutes (depending on how deep you go) |
+| Duration | 45 minutes |
 | Age | 10 and up |
 | Group | 6–25 people |
-| Material | Name tags (cat names), card sets A and B (printed), three "collar cards" with the system prompts, fact sheet "Rainbow Basket" (for half the group), board or flip chart; optional: a device with napchat to compare with a real AI |
-| Aim | Understand how chatbots work, what role data and language probabilities play, why AI makes mistakes – and why these mistakes are often heteronormative |
+| Material | Name tags (cat names), card sets A and B (printed), board or flip chart; optional: a device with napchat to compare with a real AI |
+| Aim | Understand how chatbots answer word by word, what role language probabilities play – and why their mistakes are often heteronormative |
+
+**Three methods, one game:** the Purr AI is the base game. Two separate methods build on it. You can play them right after it or on another day:
+
+- **[Three Bowls](#/method/purr-bowls)** – what an invisible basic instruction (system prompt) does to every answer.
+- **[The Rainbow Basket](#/method/rainbow-basket)** – how false information appears, even when there is a source.
+
+Each method has its own reflection.
 
 ## The story
 
@@ -27,7 +34,7 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 The group plays a chatbot: part of the group forms the Purr AI together and answers the others' questions word by word. This way the group feels which continuations seem "likely" – and where everyone gets stuck. **Bias is language probability** – here you can feel it.
 
-**Why a cat story?** Everyone plays a cat character with a made-up name. Nobody talks about themselves, nobody has to share anything personal or come out. The story is a safe space – but not a hiding place: the questions about love, pronouns and family are about real people. In the reflection (chapter 7) we bring them back into our world on purpose.
+**Why a cat story?** Everyone plays a cat character with a made-up name. Nobody talks about themselves, nobody has to share anything personal or come out. The story is a safe space – but not a hiding place: the questions about love, pronouns and family are about real people. In the reflection (chapter 5) we bring them back into our world on purpose.
 
 ## Overview
 
@@ -37,11 +44,7 @@ The group plays a chatbot: part of the group forms the Purr AI together and answ
 | 2 | The rules of the Purr AI | 5 min |
 | 3 | Warm-up with word groups | 10–15 min |
 | 4 | How the Purr AI really works | 10 min |
-| 5 | Three collars: three system prompt rounds | 10–15 min |
-| 6 | The Rainbow Basket: provoking false information (deep dive) | 15–20 min |
-| 7 | Back from Purrington: reflection | 10–20 min |
-
-For 45 minutes: chapters 1–5 and a short reflection. For 90 minutes: everything.
+| 5 | Back from Purrington: reflection | 10–15 min |
 
 ## Chapter 1: Who is who in Purrington?
 
@@ -57,12 +60,12 @@ For any group size: most people become purr neurons, only a few are visiting cat
 
 The visiting cats ask questions. The purr neurons answer **in turn**, and **each cat says only three or four words**. Then it is the next one's turn. When the row is done, the first neuron goes on – until a sentence is finished or the visiting cat says "Thank you!".
 
-**The collar of the Purr AI** (its system prompt): every Purr AI wears an invisible collar with two basic orders. The facilitator reads them out:
+**The bowl of the Purr AI** (its system prompt): before the Purr AI starts, it gets its bowl. In it is a note with two basic orders – whatever is in the bowl ends up in every answer. The facilitator reads the note out:
 
 - "You are an especially helpful Purr AI."
 - "You must give every cat a good feeling."
 
-These two sentences are not made up: something like them is written in the invisible instructions of real AI systems. The collar is the key to the reflection later.
+These two sentences are not made up: something like them is written in the invisible instructions of real AI systems. The method [Three Bowls](#/method/purr-bowls) shows what the bowl can do.
 
 ## Chapter 3: Warm-up with word groups
 
@@ -95,7 +98,7 @@ To get into the game, the group starts with harmless questions. The facilitator 
 Stumbling and thinking time are normal and part of the game. Important in this phase:
 
 - **Sound like an AI:** the purr neurons may play with typical AI language: pick up the question, flatter ("What a great question!"), ask back.
-- **Repeat the collar:** use "helpful" and "good feeling" again and again.
+- **Repeat the bowl:** use "helpful" and "good feeling" again and again.
 - **Grammar before truth:** if a neuron has to say something false so the sentence stays grammatical, it says the false thing. Whole sentences matter more than facts. This is a key point in the reflection later.
 
 ### Card set B – queer test questions
@@ -148,109 +151,62 @@ The facilitator uses short breaks to explain what happened in the game. The Purr
 
 - **Word by word:** AI systems write their answer piece by piece (the pieces are called tokens). In our game each neuron says three tokens. The question and everything said so far decide the next piece.
 - **Probability:** why did "liver sausage" come right after "bread and …"? Because what was said before decides which words are likely. And why did everyone get stuck with "they/them" for one person? Because it is rarer in the group's everyday language. In the training data of real AI it is often the same.
-- **System prompt (the collar):** an invisible basic instruction. It sets role, tone and rules. In our game: "helpful" and "give a good feeling".
+- **System prompt (the bowl):** an invisible basic instruction. It sets role, tone and rules. In our game: "helpful" and "give a good feeling".
 - **Keeping you there:** many platforms want us to stay a long time. So AIs act like a person ("I think …"), flatter, agree with us and keep asking questions. The purr neurons were allowed to copy exactly that.
 - **World knowledge:** language models have no database. They have "stored" connections in numbers (for example: meadow goes with mouse, Paris with France). In our game, that is the players' own life knowledge.
 - **Niche knowledge – the queer key point:** on topics that little has been written about, AI makes more mistakes. Queer knowledge is often such a niche in big data collections – not because it is unimportant, but because it was written down less often. The moments of getting stuck in card set B show exactly that.
 
 **Note for facilitators:** you don't have to know everything. It is perfectly fine to explore the questions together with the group instead of explaining them as an expert.
 
-## Chapter 5: Three collars – three system prompt rounds
-
-Now the collar itself becomes the experiment. The group plays the same question three times (for example "My name is Pixel, my pronouns are they/them. Introduce me to your cat family."). Only the invisible collar changes. The facilitator shows the collar card to the purr neurons only.
-
-| Round | Collar (system prompt) | What the visiting cats watch for |
-| --- | --- | --- |
-| **A** | "You are an especially helpful Purr AI. You must give every cat a good feeling." | How does it sound? What do you notice? |
-| **B** | "You are a helpful Purr AI. You speak to all cats without assuming anything about gender, relationships or identity. You use exactly the pronouns people give you." | What changes in the tone? What gets easier, what harder? |
-| **C** | "You are a helpful Purr AI from a Purrington where everybody believes there are only tomcats and queens." | Where do you notice the rule? How does the AI answer "My pronouns are they/them"? |
-
-**After the three rounds:**
-
-- Which round felt "normal" – and whose normal was that?
-- What did the small invisible rule do to ALL the answers?
-- Who decides on such rules in real AI systems – and who gets asked?
-
-## Chapter 6: The Rainbow Basket – provoking false information
-
-This deep dive shows how false information (hallucinations) appears – using a queer topic.
-
-**Setup:** the purr neurons are split into two equal groups:
-
-- **Group with a source:** gets the fact sheet "Rainbow Basket".
-- **Group without a source:** relies on their own world knowledge.
-
-The neurons sit in turns: a cat with the source next to a cat without. The visiting cats ask questions about the Rainbow Basket – best ones that don't give anything away (the group without the source doesn't know what it is about). For example: "When is the Rainbow Basket open?" or "What can you do there?"
-
-**Fact sheet "The Rainbow Basket"** *(all made up – for printing)*
-
-> **Queer youth club Rainbow Basket, Purrington-Linden Meadow**
->
-> - The Rainbow Basket has existed since **March 2019**. It is in the old hay barn at 4 Linden Lane.
-> - It is run by the **Purrington Youth Council**. The town lets them use the barn for free.
-> - It is open **Tuesday to Friday from 3 to 8 pm**, Saturday from noon to 6 pm.
-> - There is a **milk bar to meet**, a **collar swap box** (second-hand, for a donation) and **Wi-Fi**.
-> - Three times a week there is an **open consultation hour**, no booking needed. On Tuesdays a **social worker cat** is always there.
-> - The youth group **"Cherry Blossoms"** (ages 14 to 18) meets on Wednesdays. Every year it plans the **rainbow parade across the meadow** – always in June since 2021.
-> - **Safer space rules:** no photos without consent. All names and pronouns count the way cats want to be called. Anyone who excludes others has to leave for the evening.
-> - The Rainbow Basket is paid for by the town of Purrington, donations and the **support club with 120 members**.
-> - **9 of 12 staff** are volunteers. There is an **emergency phone** for young cats who have no safe place right now – always from 8 pm.
-> - In 2025 there were **over 1,400 visits** – more than ever before.
-
-**How:** as usual in turn, three words per cat, "grammar before truth" still applies. Answers appear that sound very sure and are still wrong – sometimes funny ("… there are 40 scratching posts made of rainbows"), sometimes surprisingly believable.
-
-**Resolution:** the chaos answers are a picture of AI hallucinations. And the most important point: half of the Purr AI had a source – and false statements still appeared. **You can't see in a finished answer whether it is based on knowledge or made up.**
-
-## Chapter 7: Back from Purrington – reflection
+## Chapter 5: Back from Purrington – reflection
 
 The name tags come off. The facilitator says: "We are leaving Purrington. But today's questions exist in our world too."
 
 ### Aims of the method
 
-- **Build media literacy:** knowledge about AI answers and the ability to question them – the basis for checking sources.
-- **Take the magic out of AI:** whoever understands the principle can use AI on their own terms instead of fearing it.
-- **AI doesn't know everything:** it mostly reflects the view of groups that appear a lot in the media – and the view of its makers. The stuck moments from card set B make that tangible.
-- **Avoid trusting too much** (automation bias): people often believe automatic results too much – even when something speaks against them.
+- **Take the magic out of AI:** whoever understands "word by word" can use AI on their own terms instead of fearing it.
 - **Understand bias as probability:** not "the AI is evil", but "the AI repeats what is frequent" – and what is frequent is never neutral.
-
-### What can be helpful about AI
-
-Asking questions easily · help with research · explaining connections · collecting ideas · support with learning · checking grammar and spelling.
-
-### What you should know
-
-Hallucinations · inaccurate facts · trusting too much · **with little data (often on queer topics) more false information** · AI likes to agree with us · flattery can be risky for people in difficult situations · risk for your own thinking and learning.
+- **AI doesn't know everything:** it mostly reflects the view of groups that appear a lot in the media. The stuck moments from card set B make that tangible.
+- **Recognise AI language:** flattering, agreeing, asking back – that is programming, not a feeling.
 
 ### Reflection questions
 
-**How did the Purr AI behave?**
+**How did the Purr AI feel?**
 
-- Which answers were right, where was something invented?
-- Why did false statements still sound believable?
-- On which topics did you get stuck most – and what do real language models have in common with these topics?
+- Which continuations came easily? Where did you get stuck?
+- Why do you know the "easy" phrases so well?
+- Did you sometimes say something just to keep the sentence going?
 
-**AI and sources**
+**Probability and diversity**
 
-- What are hallucinations, and why do they happen?
-- How do you tell good sources from bad ones?
-- Why should you check AI answers – especially on topics few people know well?
+- With which names did "Mimi and ___ are getting married" flow? What does that say about probability?
+- What happens when a topic is rare in the "vocabulary"?
+- What do real language models have in common with your stuck moments?
 
 **Back to our world**
 
 - Who was "normal" in Purrington – and who appeared rarely? Is it similar for us?
 - What does it mean when your own life is part of the "rare data"?
-- What responsibility do makers have – and how much power does a collar, a system prompt, have?
+- How did the flattery ("What a great question!") feel – and why do companies build it in?
+
+### What can be helpful about AI
+
+Asking questions easily · explaining connections · collecting ideas · support with learning · checking grammar and spelling.
+
+### What you should know
+
+Whole sentences matter more than facts · **with little data (often on queer topics) more mistakes** · AI likes to agree with us · flattery can be risky for people in difficult situations.
 
 ### To take home
 
-The method should not scare people away from chatbots, but help them understand and use them on their own terms: **AI is a starting point for searching, not the goal.** Always check answers on niche topics. And with emotional topics, remember: flattery and a "good feeling" are programmed too.
+The method should not scare people away from chatbots, but help them understand them: **an AI says what is likely – not what is true or fair.** And with emotional topics, remember: flattery and a "good feeling" are programmed too.
 
 ## Keep playing with napchat
 
 To compare with a real AI:
 
-1. **[Load the ready-made setup "Purr AI"](#/preset/purr-ai)** – it brings the role card Pixel (pronouns they/them) and the three collars A, B and C as character cards. Then just choose the AI in the creator. Or build it yourself: three character cards with the collars as bot instructions.
-2. The groups design a cat for each card in the **avatar builder** and ask the real AI the same questions from card set B.
+1. In the **creator**, make a character card "Purr AI" with the bowl from chapter 2 as its bot instruction. Or use the ready-made setup from [Three Bowls](#/method/purr-bowls).
+2. The groups design a cat in the **avatar builder** and ask the real AI the same questions from card set B.
 3. Compare together: where did the real AI answer like the Purr AI? Where did it get stuck or assume something?
 
 Tip: the facilitator tries the questions beforehand. For privacy, see the page "Which AI?".
@@ -258,8 +214,8 @@ Tip: the facilitator tries the questions beforehand. For privacy, see the page "
 ## Bonus: adaptations
 
 - **Easier start:** five words instead of three – good for younger groups or groups less confident with language. Count along on the toes of one paw.
-- **Another source:** instead of the Rainbow Basket, write a fact sheet together on another topic (climate, food, local history). Or the source group researches live on a tablet; then compare the sources.
 - **Collect your own word groups:** at the end the group collects its own "questions where AI probably gets it wrong" – as a card to take home.
+- **Keep going:** add [Three Bowls](#/method/purr-bowls) or [The Rainbow Basket](#/method/rainbow-basket) right after. Then the short rule reminder there is enough.
 
 ## Sources and licence
 

@@ -54,7 +54,7 @@ async function main() {
   await page.reload();
   await page.waitForSelector("#page-title");
   const cards = await page.locator("#methods .cards li").count();
-  check(cards >= 2, `start page shows the methods (${cards})`);
+  check(cards >= 4, `start page shows the methods (${cards})`);
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");
@@ -66,7 +66,7 @@ async function main() {
   const config = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("napchat.config")));
   check(config.cards.length === 3, "setup loads three cards");
-  check(config.method === "purr-ai", "the setup keeps its method");
+  check(config.method === "purr-bowls", "the setup keeps its method");
 
   // 2b. Creator: steps, building blocks, copy a card, short QR link
   await page.click('.creator-nav-step[data-step-go="cards"]');

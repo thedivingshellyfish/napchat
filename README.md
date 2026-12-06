@@ -20,7 +20,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Part | Status |
 | --- | --- |
 | Start page, day/night look, meadow cats, sky with jellyfish | ✅ ready |
-| Ready-made methods: workshop day and "The Purr AI" | ✅ ready |
+| Ready-made methods: workshop day, "The Purr AI", "Three Bowls", "The Rainbow Basket" | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
 | Creator in 5 steps (quick start, role card, 1–10 cards with building blocks and preview, AI, share by file / link / QR poster) | ✅ ready |
 | "Try it now": adjust background, own picture, card colours | ✅ ready |
@@ -31,7 +31,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Built-in chat (local model / EU API / copy & paste), avatar reacts | ✅ ready |
 | Save chat (Markdown) and avatar (SVG) | ✅ ready |
 | Evaluation and A4 PDF (with group name, water / energy estimate) | ✅ ready |
-| Ready-made setup "Purr AI" for the method | ✅ ready |
+| Ready-made setup "Three Bowls" for the method | ✅ ready |
 | Avatar backgrounds, stop / help, x-ray view | ✅ ready |
 
 ## Try it
@@ -79,8 +79,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 ## Methods
 
 1. **Build the perfect queer AI** – 4.5 h workshop day
-2. **The Purr AI** – 45–90 min cat story game: the group becomes a
+2. **The Purr AI** – 45 min cat story game: the group becomes a
    chatbot, word by word (game idea: "Menschliche KI", JFF)
+3. **Three Bowls** – 30–45 min, builds on the Purr AI: the same
+   question with three different system prompts ("bowls")
+4. **The Rainbow Basket** – 30–45 min, builds on the Purr AI: how
+   false information appears even with a source
 
 What we changed compared to the drafts and why:
 [docs/en/method-review.md](docs/en/method-review.md).

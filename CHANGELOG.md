@@ -4,6 +4,20 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **The Purr AI split into three methods**, each with its own
+  reflection: "The Purr AI" (base game, word by word), "Three Bowls"
+  (system prompt rounds) and "The Rainbow Basket" (hallucinations
+  and sources). The two new ones start with a short rule reminder,
+  so they also work on their own.
+- **Collar becomes bowl:** the system prompt picture is now the
+  Purr AI's food bowl ("Napf"), which fits children and young
+  people better. The ready-made setup is now "Three Bowls".
+- **API key only in the creator:** typed in once in step 4 "AI and
+  settings" (with "Show key"), then every chat uses it. The chat has
+  no key field any more, only a note with a link if the key is
+  missing. Still kept in the browser tab only, never exported.
+- **Footer cats calmer:** they walk slower, rarely trot and rest
+  longer between moves.
 - **Creator redesigned:** five steps (Start, Role card, Character
   cards, AI & settings, Share). A list on the left shows every step
   with a short summary; only the open step shows, with "Back / Next"

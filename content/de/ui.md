@@ -79,7 +79,7 @@ So funktioniert diese Datei:
 - home.step.reflect.title: Reflektieren
 - home.step.reflect.text: Eine einfache Auswertung zeigt, worüber gesprochen wurde. Chat, Avatar und Auswertung lassen sich als A4-PDF speichern.
 - home.methodsTitle: Fertige Methoden
-- home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und ein kurzes Spiel. Lesen, herunterladen oder ausdrucken.
+- home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und drei kurze Spiele rund um die Schnurr-KI. Lesen, herunterladen oder ausdrucken.
 - home.openMethod: Methode öffnen
 - home.setupLink: Fertiges Setup laden
 - home.methodsFailed: Die Methoden konnten gerade nicht geladen werden. Bitte lade die Seite neu. Hilft das nicht, findest du sie im Ordner content/ auf GitHub.
@@ -133,7 +133,7 @@ So funktioniert diese Datei:
 - creator.quick.importText: Ein gespeichertes Setup weiterbearbeiten
 - creator.quick.new: Leer neu anfangen
 - creator.quick.newText: Alle Felder leeren, eine leere Karte
-- setup.purr-ai: Die Schnurr-KI (3 Karten)
+- setup.purr-ai: Drei Näpfe (Schnurr-KI, 3 Karten)
 - creator.confirmNew: Leer neu anfangen? Das aktuelle Setup wird ersetzt. Speichere es vorher als Datei, wenn du es noch brauchst.
 - creator.newDone: Leeres Setup – los geht’s.
 - creator.copyCard: Karte kopieren
@@ -208,7 +208,11 @@ So funktioniert diese Datei:
 - creator.aiUrl: Adresse der KI (Basis-URL)
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
-- creator.aiNoKey: Ein API-Schlüssel wird nie im Setup gespeichert und nie exportiert. Er wird später am Gerät eingegeben, nur für die Sitzung.
+- creator.aiKey: API-Schlüssel
+- creator.aiKeyHint: Einmal hier eintragen, dann nutzen ihn alle Chats. Er bleibt nur in diesem Browser-Tab und kommt nie ins Setup, in den Export, den Link oder den QR-Code. Andere Geräte tragen ihn hier selbst ein.
+- creator.aiKeyShow: Schlüssel zeigen
+- creator.aiKeyStored: Der Schlüssel ist für diesen Tab gesetzt. Alle Chats nutzen ihn.
+- creator.aiKeyCleared: Der Schlüssel ist entfernt.
 - creator.export: Setup als Datei speichern
 - creator.exported: Die Setup-Datei wird heruntergeladen.
 - creator.import: Setup-Datei laden
@@ -477,11 +481,8 @@ So funktioniert diese Datei:
 - chat.input: Eure Nachricht (als {name})
 - chat.inputHint: Enter schickt ab. Umschalt + Enter macht eine neue Zeile.
 - chat.send: Senden
-- chat.key: API-Schlüssel
-- chat.keyHint: Bleibt nur in diesem Browser-Tab. Er wird nie im Setup gespeichert oder exportiert.
-- chat.keySaved: Schlüssel ist für diesen Tab gesetzt
-- chat.keyStored: Der Schlüssel ist für diesen Tab gesetzt.
-- chat.keyCleared: Der Schlüssel ist entfernt.
+- chat.keyMissing: Für diese KI fehlt noch der API-Schlüssel.
+- chat.keyGo: Im Creator eintragen (Schritt 4)
 - chat.export: Chat speichern (Markdown)
 - chat.exportAvatar: Avatar speichern (SVG)
 - chat.exported: Die Datei wird heruntergeladen.
@@ -502,7 +503,7 @@ So funktioniert diese Datei:
 - chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.network: Die KI war nicht erreichbar. Läuft sie? Bei lokalen Modellen: Ist CORS erlaubt? Siehe „Welche KI?“.
 - chat.error.timeout: Die KI hat zu lange gebraucht. Versucht es noch einmal – oder mit einem kleineren Modell.
-- chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch.
+- chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch. Trag ihn im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.
 - chat.error.server: Die KI hatte ein Problem. Versuch es gleich nochmal.

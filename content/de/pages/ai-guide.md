@@ -34,7 +34,7 @@ napchat spricht das weit verbreitete „OpenAI-kompatible“ Chat-Format (`/v1/c
 ### Sicher mit dem API-Schlüssel umgehen
 
 - Einen **eigenen Projekt-Schlüssel** mit **Ausgabenlimit** nur für den Workshop anlegen. Danach löschen.
-- Der Schlüssel bleibt nur für die Sitzung im Arbeitsspeicher des Browsers und wird nie exportiert.
+- Den Schlüssel einmal im Creator eintragen (Schritt 4 „KI und Einstellungen“). Alle Chats auf diesem Gerät nutzen ihn. Er bleibt nur in diesem Browser-Tab und kommt nie in einen Export, Link oder QR-Code.
 - Noch besser: Ein kleiner **Proxy** auf dem Laptop der Leitung hält den Schlüssel, sodass er nie auf die Workshop-Geräte kommt (geplant als `tools/proxy.py`).
 
 ## Lokale Modelle: drei Dinge, die man wissen sollte

@@ -79,7 +79,7 @@ How this file works:
 - home.step.reflect.title: Reflect
 - home.step.reflect.text: A simple evaluation shows what the chat was about. Save chat, avatar and evaluation as an A4 PDF.
 - home.methodsTitle: Ready-made methods
-- home.methodsLead: Methods you can use right away: a workshop day and a short game. Read, download or print them.
+- home.methodsLead: Methods you can use right away: a workshop day and three short games around the Purr AI. Read, download or print them.
 - home.openMethod: Open method
 - home.setupLink: Load the ready-made setup
 - home.methodsFailed: The methods could not be loaded right now. Please reload the page. If that does not help, you find them in the content/ folder on GitHub.
@@ -133,7 +133,7 @@ How this file works:
 - creator.quick.importText: Go on with a saved setup
 - creator.quick.new: Start empty
 - creator.quick.newText: Clear all fields, one empty card
-- setup.purr-ai: The Purr AI (3 cards)
+- setup.purr-ai: Three Bowls (Purr AI, 3 cards)
 - creator.confirmNew: Start empty? The current setup is replaced. Save it as a file first if you still need it.
 - creator.newDone: Empty setup – off you go.
 - creator.copyCard: Copy card
@@ -208,7 +208,11 @@ How this file works:
 - creator.aiUrl: Address of the AI (base URL)
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
-- creator.aiNoKey: An API key is never saved in the setup and never exported. It is entered on the device later, only for the session.
+- creator.aiKey: API key
+- creator.aiKeyHint: Type it in here once, then all chats use it. It stays in this browser tab only and never goes into the setup, the export, the link or the QR code. Other devices type it in here themselves.
+- creator.aiKeyShow: Show key
+- creator.aiKeyStored: The key is set for this tab. All chats use it.
+- creator.aiKeyCleared: The key is removed.
 - creator.export: Save setup as file
 - creator.exported: The setup file is downloaded.
 - creator.import: Load setup file
@@ -477,11 +481,8 @@ How this file works:
 - chat.input: Your message (as {name})
 - chat.inputHint: Enter sends. Shift + Enter makes a new line.
 - chat.send: Send
-- chat.key: API key
-- chat.keyHint: Stays only in this browser tab. It is never saved in the setup or exported.
-- chat.keySaved: Key is set for this tab
-- chat.keyStored: The key is set for this tab.
-- chat.keyCleared: The key is removed.
+- chat.keyMissing: This AI still needs the API key.
+- chat.keyGo: Add it in the creator (step 4)
 - chat.export: Save chat (Markdown)
 - chat.exportAvatar: Save avatar (SVG)
 - chat.exported: The file is downloaded.
@@ -502,7 +503,7 @@ How this file works:
 - chat.error.noaddress: No AI address is set. Add it in the creator, step 4 "AI and settings".
 - chat.error.network: The AI could not be reached. Is it running? For local models: is CORS allowed? See "Which AI?".
 - chat.error.timeout: The AI took too long to answer. Try again – or a smaller model.
-- chat.error.auth: The AI said no: the API key is missing or wrong.
+- chat.error.auth: The AI said no: the API key is missing or wrong. Add it in the creator, step 4 "AI and settings".
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.
 - chat.error.server: The AI had a problem. Try again in a moment.
