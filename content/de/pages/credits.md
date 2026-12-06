@@ -12,8 +12,7 @@ title: Credits & Lizenz
 
 ## Dank und Grundlagen
 
-- **„Menschliche KI“** von Daniel Aberl, JFF Demokratie / Projekt Spielräume – die Spielidee hinter „Die queersensible KI“. Original unter CC BY-ND 4.0: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Unser Text ist eigenständig geschrieben und übernimmt keine Texte des Originals.
-- **„Speed-Dating mit Chatbots“** (Konzept zum Safer Internet Day 2026) und **„Die perfekte Freundin\* selber bauen“** (offenes Angebot, Juni 2026) – Grundgerüste der beiden anderen Methoden.
+- **„Die perfekte Freundin\* selber bauen“** (offenes Angebot, Juni 2026) – Grundgerüst der fertigen Methode.
 - **Katzen-Zeichnungen:** für napchat als SVG-Code gezeichnet. Der runde, gemütliche Stil ist inspiriert von den Katzen-Stickern von [musfirarusdi_ auf Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/). Es ist kein Pixabay-Bild in napchat enthalten.
 - **jellyqda** – Schwesterprojekt, Quelle der rechtlichen Seiten und der leuchtenden Qualle. Das Katzen-„h“ im Logo übernimmt Form und Farben der jellyqda-Qualle.
 - **Wiese:** für napchat als SVG-Code gezeichnet, im Stil klassischer Cartoon-Landschaften mit sanften Hügeln.

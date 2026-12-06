@@ -22,7 +22,7 @@ The name: cats love naps, and napchat is about chats. The **h** in the logo is a
 3. **Play:** groups pick their character card, design a cat avatar and chat with the bot.
 4. **Reflect:** a simple evaluation shows what the chat was about. Chat, avatar and evaluation can be saved as an A4 PDF.
 
-*Status: this is round 3. Ready: start page, the three methods, the [creator](#/creator) with 1 to 10 cards and "Try it now", the avatar builder, the built-in chat (local model or API) and copy & paste. Evaluation and A4 PDF follow in round 4. Which AI fits? See [Which AI?](#/page/ai-guide).*
+*Status: this is round 3. Ready: start page, the method, the [creator](#/creator) with 1 to 10 cards and "Try it now", the avatar builder, the built-in chat (local model or API) and copy & paste. Evaluation and A4 PDF follow in round 4. Which AI fits? See [Which AI?](#/page/ai-guide).*
 
 ## Principles
 
