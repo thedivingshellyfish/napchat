@@ -42,7 +42,7 @@ index.html ── loads css/main.css and js/app/main.js
 | `#/creator` | the creator | `creator/viewCreator.js` |
 | `#/try` | play screen with look panel | `play/viewPlay.js` |
 | `#/play` | play screen for groups | `play/viewPlay.js` |
-| `#/play/<n>` | one character card (0–3) | `play/viewCard.js` |
+| `#/play/<n>` | one character card (0–9) | `play/viewCard.js` |
 | `#/load/<setup>` | load a shared setup | `play/viewLoad.js` |
 
 Pages with forms or buttons return a `bind` function;

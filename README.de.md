@@ -24,7 +24,6 @@ Perspektiven.
 | Fertige Methode (geprüft und korrigiert) | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
 | Creator (Rollenkarte, 1–10 Charakterkarten, Einstellungen, Export, Link) | ✅ fertig |
-| Fertige Kartensets für die drei Methoden | ✅ fertig |
 | „Gleich testen“: Hintergrund, eigenes Bild, Kartenfarben | ✅ fertig |
 | Spielbildschirm für Gruppen, Copy & Paste der Bot-Anweisung | ✅ fertig |
 | Seite „Welche KI?“ (Datenschutz-Wegweiser) | ✅ fertig |
@@ -59,6 +58,7 @@ js/                 eine Funktion pro Datei, nach Themen sortiert
 scss/  → css/       Styles (css/main.css wird gebaut und mit eingecheckt)
 tools/              Python-Helfer: ausliefern, CSS bauen, Prüfungen
 docs/en|de/         Aufbau, Methoden-Review, Barrierefreiheit
+design/             Entwurfs-Zeichnungen (lädt die Seite nicht)
 ```
 
 ## Entwickeln

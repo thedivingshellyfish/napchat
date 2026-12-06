@@ -17,6 +17,11 @@ jobs:
           python-version: "3.12"
       - name: Line length (max. 80)
         run: python3 tools/check_lines.py
+      - name: JavaScript syntax
+        run: |
+          for f in $(git ls-files 'js/*.js'); do
+            node --check "$f" || exit 1
+          done
       - name: Translations complete
         run: python3 tools/check_i18n.py
       - name: CSS is up to date with SCSS

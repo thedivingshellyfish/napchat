@@ -7,6 +7,10 @@ All notable changes are listed here. Newest first.
 - The menu stays at the top while you scroll (sticky header). Headings
   you jump to and focused things are never hidden behind it
   (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).
+- Tidy-up: the slow cat-motion demo and its generated part files are
+  gone (the live avatar replaces it); the Inkscape sheets moved to
+  `design/cat-sheets/`; stray test exports removed; outdated docs
+  fixed. The checks now also test every JavaScript file's syntax.
 - Small screens: the menu is one line that can be swiped; the
   jellyfish no longer covers the language buttons.
 - The avatar is alive (`js/live/`): it breathes, blinks, sways its

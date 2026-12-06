@@ -23,7 +23,6 @@ With a focus on diversity and queer-friendly perspectives.
 | Ready-made method (reviewed and corrected) | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
 | Creator (role card, 1–10 character cards, settings, export, link) | ✅ ready |
-| Ready-made card sets for the three methods | ✅ ready |
 | "Try it now": adjust background, own picture, card colours | ✅ ready |
 | Play screen for groups, copy & paste of the bot instruction | ✅ ready |
 | Page "Which AI?" (privacy guide) | ✅ ready |
@@ -58,6 +57,7 @@ js/                 one function per file, grouped by topic
 scss/  → css/       styles (css/main.css is built and committed)
 tools/              Python helpers: serve, build CSS, checks
 docs/en|de/         architecture, method review, accessibility
+design/             source drawings (not loaded by the page)
 ```
 
 ## Develop
