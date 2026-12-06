@@ -5,6 +5,7 @@ import { itemPicker } from "./itemPicker.js";
 import { itemList } from "./itemList.js";
 import { itemControls } from "./itemControls.js";
 import { timerBox } from "./timerBox.js";
+import { moveButtons } from "../live/moveButtons.js";
 
 /**
  * The avatar builder: the cat on the left, choices on the right.
@@ -33,6 +34,7 @@ export function avatarStudio(avatar, settings) {
         </button></div>
       <div class="studio-tools">
         ${studioForm(avatar)}
+        ${moveButtons()}
         <h3>${t("avatar.addTitle")}</h3>
         <p class="field-hint">${t("avatar.addHint")}</p>
         ${itemPicker()}

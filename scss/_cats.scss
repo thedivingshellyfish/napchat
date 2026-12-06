@@ -18,6 +18,35 @@
   fill: var(--fur-shade);
 }
 
+.cat-tail-line,
+.cat-tail-fur {
+  fill: none;
+  stroke-linecap: round;
+}
+
+// The tail is two strokes: a dark wide one (outline), fur on top.
+.cat-tail-line {
+  stroke: var(--line);
+  stroke-width: 19;
+}
+
+.cat-tail-fur {
+  stroke: var(--fur-shade);
+  stroke-width: 10;
+}
+
+// Front paws sit on the ground line; "socks" make them light.
+.cat-paw {
+  fill: var(--paw, var(--fur));
+  stroke: var(--line);
+  stroke-width: 4.5;
+}
+
+// Paw pads show only on a lifted paw (live avatar).
+.cat-paw-pads {
+  opacity: 0;
+}
+
 .cat-shade {
   fill: var(--fur-shade);
 }
@@ -56,6 +85,9 @@
 .cat-nose { fill: var(--nose); }
 .cat-eye { fill: var(--eye, var(--line)); }
 .cat-glint { fill: #ffffff; }
+
+.cat-yawn { fill: var(--line); }
+.cat-tongue { fill: #f48fb1; }
 
 .cat-mouth {
   fill: none;

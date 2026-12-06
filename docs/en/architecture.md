@@ -42,7 +42,7 @@ index.html ── loads css/main.css and js/app/main.js
 | `#/creator` | the creator | `creator/viewCreator.js` |
 | `#/try` | play screen with look panel | `play/viewPlay.js` |
 | `#/play` | play screen for groups | `play/viewPlay.js` |
-| `#/play/<n>` | one character card (0–3) | `play/viewCard.js` |
+| `#/play/<n>` | one character card (0–9) | `play/viewCard.js` |
 | `#/load/<setup>` | load a shared setup | `play/viewLoad.js` |
 
 Pages with forms or buttons return a `bind` function;
@@ -108,9 +108,13 @@ the one ready-made method.
   word lists in `ui.md`.
 - `js/live/` – makes an avatar alive (`makeAlive.js`): it breathes,
   blinks, looks at the pointer or the text box, thinks while the AI
-  answers, shows the mood with a little move, purrs when petted (a
-  real button) and falls asleep after 45 s without input. Moves are
-  CSS (`scss/_live.scss`) and stop with the pause button.
+  answers, shows the mood with a move, purrs when petted (a real
+  button) and falls asleep after 45 s without input. The sitting cat
+  (`cat/drawCatSit.js`) is built from groups with joints: tail, torso,
+  head, two front legs with paws. `live/liveActs.js` lists the moves
+  (jump, wave, knead, groom, yawn, wag, tilt, droop) plus the states
+  lying and sleeping; each move is one CSS class `act-<id>`
+  (`scss/_live.scss`). Everything stops with the pause button.
 - Avatars, chats and the API key live in `sessionStorage` only.
 
 ## Next rounds (plan)

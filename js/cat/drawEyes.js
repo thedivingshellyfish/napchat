@@ -2,7 +2,8 @@
  * Draw the two eyes of a cat for one mood.
  *
  * Moods: "happy" (^ ^), "open" (dots), "sleep" (closed lines),
- * "surprised" (big dots), "sad" (dots with worried brows).
+ * "surprised" (big dots), "sad" (dots with worried brows),
+ * "yawn" (squeezed shut, > <), "lick" (like happy).
  * Later the avatar builder and the chat use the same moods.
  *
  * @param {number} cx - x of the face centre
@@ -13,9 +14,14 @@
 export function drawEyes(cx, cy, mood) {
   const y = cy - 6;
   return [cx - 21, cx + 21].map((x, side) => {
-    if (mood === "happy") {
+    if (mood === "happy" || mood === "lick") {
       return `<path class="cat-line" d="M${x - 6} ${y + 3}
         Q${x} ${y - 5} ${x + 6} ${y + 3}"/>`;
+    }
+    if (mood === "yawn") {
+      const d = side === 0 ? 1 : -1;
+      return `<path class="cat-line" d="M${x - 5 * d} ${y - 5}
+        L${x + 4 * d} ${y} L${x - 5 * d} ${y + 5}"/>`;
     }
     if (mood === "sleep") {
       return `<path class="cat-line" d="M${x - 6} ${y}

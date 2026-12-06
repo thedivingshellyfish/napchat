@@ -8,7 +8,8 @@ import { drawCatSit } from "../cat/drawCatSit.js";
  *
  * Colours are set as CSS variables on the SVG, so the cat drawing
  * stays the same code as everywhere else. Items carry data-item (their
- * number) so they can be dragged in the builder.
+ * number) so they can be dragged in the builder. Groups (.cat-all,
+ * .av-layer) let a live avatar move cat and extras together.
  *
  * @param {object} avatar - validated avatar
  * @param {object} [options]
@@ -31,14 +32,18 @@ export function drawAvatar(avatar, { mood, selected = -1, id = "av",
     return `<g class="av-item" data-item="${k}" transform="translate(` +
       `${item.x} ${item.y}) scale(${item.size})">${shape.svg}${mark}</g>`;
   }).join("");
+  // White socks also colour the paws.
+  const paw = avatar.pattern === "socks" ? ";--paw:#fffaf0" : "";
   const a11y = label ? `role="img" aria-label="${label}"`
     : `aria-hidden="true" focusable="false"`;
   return `<svg class="cat-svg avatar-svg" viewBox="0 0 200 200" ${a11y}
     style="--fur:${fur.fur};--fur-shade:${fur.shade};--eye:${eye};` +
-    `--nose:${nose}">
-    ${items(true)}
+    `--nose:${nose}${paw}">
+    <g class="cat-all">
+    <g class="av-layer">${items(true)}</g>
     ${drawCatSit(mood || avatar.mood, false,
       drawPattern(avatar.pattern, `${id}-clip`))}
-    ${items(false)}
+    <g class="av-layer">${items(false)}</g>
+    </g>
   </svg>`;
 }

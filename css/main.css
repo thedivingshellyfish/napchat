@@ -503,6 +503,32 @@ html:not(.motion-paused) .icon-play {
   fill: var(--fur-shade);
 }
 
+.cat-tail-line,
+.cat-tail-fur {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.cat-tail-line {
+  stroke: var(--line);
+  stroke-width: 19;
+}
+
+.cat-tail-fur {
+  stroke: var(--fur-shade);
+  stroke-width: 10;
+}
+
+.cat-paw {
+  fill: var(--paw, var(--fur));
+  stroke: var(--line);
+  stroke-width: 4.5;
+}
+
+.cat-paw-pads {
+  opacity: 0;
+}
+
 .cat-shade {
   fill: var(--fur-shade);
 }
@@ -555,6 +581,14 @@ html:not(.motion-paused) .icon-play {
 
 .cat-glint {
   fill: #ffffff;
+}
+
+.cat-yawn {
+  fill: var(--line);
+}
+
+.cat-tongue {
+  fill: #f48fb1;
 }
 
 .cat-mouth {
@@ -1928,15 +1962,51 @@ fieldset.field {
   transform: scaleY(0.1);
 }
 
-.live-cat .cat-tail-wrap {
+.live-cat .cat-tail-wrap,
+.live-cat .cat-torso,
+.live-cat .cat-head,
+.live-cat .cat-leg,
+.live-cat .av-layer,
+.live-cat .cat-all {
   transform-box: view-box;
-  transform-origin: 158px 166px;
+  transition: transform 0.6s ease, opacity 0.3s ease;
+}
+
+.live-cat .cat-tail-wrap {
+  transform-origin: 148px 174px;
+}
+
+.live-cat .cat-torso {
+  transform-origin: 100px 186px;
+}
+
+.live-cat .cat-head {
+  transform-origin: 100px 100px;
+}
+
+.live-cat .cat-leg--l {
+  transform-origin: 82px 181px;
+}
+
+.live-cat .cat-leg--r {
+  transform-origin: 118px 181px;
+}
+
+.live-cat .cat-all {
+  transform-origin: 100px 186px;
+}
+
+.live-cat .cat-leg-line {
+  transition: opacity 0.2s ease;
+}
+
+.live-cat .cat-tail-wrap {
   animation: live-tail 3.2s ease-in-out infinite;
 }
 
 @keyframes live-tail {
   0%, 100% {
-    transform: rotate(-7deg);
+    transform: rotate(-6deg);
   }
   50% {
     transform: rotate(6deg);
@@ -1955,81 +2025,305 @@ fieldset.field {
   animation-duration: 0.9s;
 }
 
+.live-cat.is-lying .cat-torso {
+  transform: scale(1.12, 0.8);
+}
+
+.live-cat.is-lying .cat-head {
+  transform: translateY(19px);
+}
+
+.live-cat.is-lying .av-layer {
+  transform: translateY(26px);
+}
+
+.live-cat.is-lying .cat-leg-line {
+  opacity: 0;
+}
+
+.live-cat.is-lying .cat-leg--l {
+  transform: translate(-5px, 1px);
+}
+
+.live-cat.is-lying .cat-leg--r {
+  transform: translate(5px, 1px);
+}
+
+.live-cat.is-lying .cat-tail-wrap {
+  animation: none;
+  transform: rotate(34deg);
+}
+
 .live-cat.is-sleeping .cat-svg {
   animation-duration: 5.5s;
 }
 
-.live-cat.is-sleeping .cat-tail-wrap {
-  animation: none;
+.live-cat.act-jump .cat-all {
+  animation: jump-all 1s ease-in-out;
 }
 
-.live-cat.react-happy .cat-svg {
-  animation: live-hop 0.6s ease-out 2;
+.live-cat.act-jump .cat-torso {
+  animation: jump-torso 1s ease-in-out;
 }
 
-.live-cat.react-surprised .cat-svg {
-  animation: live-jump 0.5s ease-out;
+.live-cat.act-jump .cat-head {
+  animation: jump-head 1s ease-in-out;
 }
 
-.live-cat.react-sad .cat-svg {
-  animation: live-droop 1.2s ease-in-out forwards;
+.live-cat.act-jump .cat-leg {
+  animation: jump-legs 1s ease-in-out;
 }
 
-.live-cat.react-open .cat-svg,
-.live-cat.react-sleep .cat-svg {
-  animation: live-tilt 1.2s ease-in-out;
+.live-cat.act-jump .cat-tail-wrap {
+  animation: jump-tail 1s ease-in-out;
 }
 
-.live-cat.is-petted .cat-svg {
-  animation: live-squish 0.45s ease-in-out 3;
-}
-
-.live-cat.is-petted .cat-tail-wrap {
-  animation-duration: 0.45s;
-}
-
-@keyframes live-hop {
-  0%, 100% {
+@keyframes jump-all {
+  0%, 22%, 82%, 100% {
     transform: translateY(0);
   }
-  40% {
-    transform: translateY(-9%) scale(0.98, 1.03);
+  52% {
+    transform: translateY(-46px);
   }
 }
 
-@keyframes live-jump {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-  }
-  30% {
-    transform: translateY(-12%) scale(1.06);
-  }
-}
-
-@keyframes live-droop {
+@keyframes jump-torso {
   0%, 100% {
     transform: none;
   }
-  40%, 70% {
-    transform: translateY(3%) scale(1.02, 0.95);
+  20% {
+    transform: scale(1.08, 0.86);
+  }
+  50% {
+    transform: scale(0.96, 1.06);
+  }
+  86% {
+    transform: scale(1.06, 0.9);
   }
 }
 
-@keyframes live-tilt {
+@keyframes jump-head {
+  0%, 100% {
+    transform: none;
+  }
+  20% {
+    transform: translateY(13px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+  86% {
+    transform: translateY(9px);
+  }
+}
+
+@keyframes jump-legs {
+  0%, 30%, 78%, 100% {
+    transform: none;
+  }
+  52% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes jump-tail {
   0%, 100% {
     transform: rotate(0);
   }
-  35%, 70% {
-    transform: rotate(-6deg);
+  52% {
+    transform: rotate(-28deg);
   }
 }
 
-@keyframes live-squish {
+.live-cat.act-wave .cat-leg--r {
+  animation: wave-paw 1.8s ease-in-out;
+}
+
+.live-cat.act-wave .cat-leg--r .cat-leg-line {
+  opacity: 0;
+}
+
+.live-cat.act-wave .cat-leg--r .cat-paw-pads {
+  opacity: 1;
+}
+
+.live-cat.act-wave .cat-head {
+  animation: tilt-head 1.8s ease-in-out;
+}
+
+@keyframes wave-paw {
   0%, 100% {
-    transform: scale(1, 1);
+    transform: none;
+  }
+  15%, 88% {
+    transform: translate(36px, -72px) rotate(0);
+  }
+  30%, 60% {
+    transform: translate(36px, -72px) rotate(-18deg);
+  }
+  45%, 75% {
+    transform: translate(36px, -72px) rotate(14deg);
+  }
+}
+
+.live-cat.act-step .cat-leg--l {
+  animation: step-a 0.8s ease-in-out 2;
+}
+
+.live-cat.act-step .cat-leg--r {
+  animation: step-b 0.8s ease-in-out 2;
+}
+
+.live-cat.act-step .cat-tail-wrap {
+  animation: wag-tail 0.4s ease-in-out 4;
+}
+
+@keyframes step-a {
+  0%, 50%, 100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes step-b {
+  0%, 50%, 100% {
+    transform: none;
+  }
+  75% {
+    transform: translateY(-10px);
+  }
+}
+
+.live-cat.act-groom .cat-leg--l {
+  animation: groom-paw 2.4s ease-in-out;
+}
+
+.live-cat.act-groom .cat-leg--l .cat-leg-line {
+  opacity: 0;
+}
+
+.live-cat.act-groom .cat-head {
+  animation: groom-head 2.4s ease-in-out;
+}
+
+@keyframes groom-paw {
+  0%, 100% {
+    transform: none;
+  }
+  15%, 85% {
+    transform: translate(-2px, -64px) rotate(-20deg) scale(1.3);
+  }
+  30%, 55% {
+    transform: translate(0, -58px) rotate(-12deg) scale(1.3);
+  }
+  42%, 68% {
+    transform: translate(-2px, -66px) rotate(-24deg) scale(1.3);
+  }
+}
+
+@keyframes groom-head {
+  0%, 100% {
+    transform: none;
+  }
+  15%, 85% {
+    transform: rotate(-7deg) translateY(2px);
+  }
+  42%, 68% {
+    transform: rotate(-9deg) translateY(4px);
+  }
+}
+
+.live-cat.act-yawn .cat-torso {
+  animation: yawn-torso 2s ease-in-out;
+}
+
+.live-cat.act-yawn .cat-head {
+  animation: yawn-head 2s ease-in-out;
+}
+
+@keyframes yawn-torso {
+  0%, 100% {
+    transform: none;
+  }
+  35%, 70% {
+    transform: scale(0.97, 1.05);
+  }
+}
+
+@keyframes yawn-head {
+  0%, 100% {
+    transform: none;
+  }
+  35%, 70% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+.live-cat.act-wag .cat-tail-wrap,
+.live-cat.is-petted .cat-tail-wrap {
+  animation: wag-tail 0.4s ease-in-out 4;
+}
+
+@keyframes wag-tail {
+  0%, 100% {
+    transform: rotate(-16deg);
   }
   50% {
-    transform: scale(1.05, 0.94);
+    transform: rotate(14deg);
+  }
+}
+
+.live-cat.act-tilt .cat-head {
+  animation: tilt-head 1.4s ease-in-out;
+}
+
+@keyframes tilt-head {
+  0%, 100% {
+    transform: none;
+  }
+  30%, 75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.live-cat.act-droop .cat-head {
+  animation: droop-head 1.8s ease-in-out;
+}
+
+.live-cat.act-droop .cat-torso {
+  animation: droop-torso 1.8s ease-in-out;
+}
+
+.live-cat.act-droop .cat-tail-wrap {
+  animation: droop-tail 1.8s ease-in-out;
+}
+
+@keyframes droop-head {
+  0%, 100% {
+    transform: none;
+  }
+  30%, 75% {
+    transform: translateY(8px) rotate(4deg);
+  }
+}
+
+@keyframes droop-torso {
+  0%, 100% {
+    transform: none;
+  }
+  30%, 75% {
+    transform: scale(1.03, 0.94);
+  }
+}
+
+@keyframes droop-tail {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  30%, 75% {
+    transform: rotate(32deg);
   }
 }
 
@@ -2037,6 +2331,34 @@ fieldset.field {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.move-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip-button {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-button:hover {
+  border-color: var(--accent);
+}
+
+.chip-button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .live-fx {

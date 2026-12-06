@@ -7,6 +7,17 @@ All notable changes are listed here. Newest first.
 - The menu stays at the top while you scroll (sticky header). Headings
   you jump to and focused things are never hidden behind it
   (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).
+- New method **"The Purr AI" / "Die Schnurr-KI"** (45–90 min, age
+  10+): a cat story in which the group becomes a chatbot word by word
+  and feels why AI often "thinks" heteronormatively. Card sets, word
+  group table, three system prompt rounds ("collars"), the made-up
+  fact sheet "Rainbow Basket" for hallucinations, reflection, and
+  how to compare with a real AI in napchat. Game idea: "Menschliche
+  KI" (JFF Demokratie, CC BY-ND 4.0), credited and not changed.
+- Tidy-up: the slow cat-motion demo and its generated part files are
+  gone (the live avatar replaces it); the Inkscape sheets moved to
+  `design/cat-sheets/`; stray test exports removed; outdated docs
+  fixed. The checks now also test every JavaScript file's syntax.
 - Small screens: the menu is one line that can be swiped; the
   jellyfish no longer covers the language buttons.
 - The avatar is alive (`js/live/`): it breathes, blinks, sways its
@@ -18,6 +29,14 @@ All notable changes are listed here. Newest first.
   and wakes up again. The pause button stops every move.
 - Avatar builder: every chosen face is shown with its move, so the
   emotions can be tried out; a paw button pets the cat.
+- The avatar moves like a real cat: front legs with paws, a curling
+  tail, head and body move on their own joints. Moves: jump, wave
+  (pink paw pads), knead, wash a paw (tongue out), yawn, wag, tilt
+  the head, droop, lie down and sleep. The cat does small moves by
+  itself, kneads when petted, yawns and lies down to sleep when
+  nobody does anything; a click or key wakes it. In the avatar
+  builder, buttons let groups try every move (screen readers hear
+  what the cat does). Same drawing as the meadow cats.
 - Chat: waits at most 90 s for an answer, then explains it in plain
   language (before, a hanging AI blocked the chat).
 - The avatar's mood is found by whole words only ("cry" no longer

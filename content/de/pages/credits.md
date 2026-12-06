@@ -12,7 +12,8 @@ title: Credits & Lizenz
 
 ## Dank und Grundlagen
 
-- **„Die perfekte Freundin\* selber bauen“** (offenes Angebot, Juni 2026) – Grundgerüst der fertigen Methode.
+- **„Die perfekte Freundin\* selber bauen“** (offenes Angebot, Juni 2026) – Grundgerüst der Methode „Die perfekte Queer-KI selbst bauen“.
+- **„Menschliche KI“** von Daniel Aberl, JFF Demokratie / Projekt Spielräume ([demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/), CC BY-ND 4.0) – Spielidee der Methode „Die Schnurr-KI“. Der Originaltext wurde nicht verändert; die Schnurr-KI ist eine eigene Anleitung, weiterentwickelt aus der Variante „Die queersensible KI“.
 - **Katzen-Zeichnungen:** für napchat als SVG-Code gezeichnet. Der runde, gemütliche Stil ist inspiriert von den Katzen-Stickern von [musfirarusdi_ auf Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/). Es ist kein Pixabay-Bild in napchat enthalten.
 - **jellyqda** – Schwesterprojekt, Quelle der rechtlichen Seiten und der leuchtenden Qualle. Das Katzen-„h“ im Logo übernimmt Form und Farben der jellyqda-Qualle.
 - **Wiese:** für napchat als SVG-Code gezeichnet, im Stil klassischer Cartoon-Landschaften mit sanften Hügeln.

@@ -107,9 +107,14 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
 - `js/live/` – macht einen Avatar lebendig (`makeAlive.js`): er
   atmet, blinzelt, schaut zum Mauszeiger oder zum Textfeld, denkt
   nach, während die KI antwortet, zeigt die Stimmung mit einer
-  kleinen Bewegung, schnurrt beim Streicheln (ein echter Knopf) und
-  schläft nach 45 s ohne Eingabe ein. Die Bewegungen sind CSS
-  (`scss/_live.scss`) und stoppen mit dem Pause-Knopf.
+  Bewegung, schnurrt beim Streicheln (ein echter Knopf) und schläft
+  nach 45 s ohne Eingabe ein. Die sitzende Katze
+  (`cat/drawCatSit.js`) besteht aus Gruppen mit Gelenken: Schwanz,
+  Körper, Kopf, zwei Vorderbeine mit Pfoten. `live/liveActs.js`
+  listet die Bewegungen (springen, winken, treteln, putzen, gähnen,
+  wedeln, Kopf schief, hängen lassen) plus die Zustände liegen und
+  schlafen; jede Bewegung ist eine CSS-Klasse `act-<id>`
+  (`scss/_live.scss`). Alles stoppt mit dem Pause-Knopf.
 - Avatare, Chats und API-Schlüssel liegen nur im `sessionStorage`.
 
 ## Nächste Runden (Plan)

@@ -18,7 +18,7 @@ How this file works:
 - nav.label: Main menu
 - nav.logo: start page
 - nav.home: Home
-- nav.methods: Method
+- nav.methods: Methods
 - nav.creator: Creator
 - nav.play: Play
 - nav.about: About
@@ -73,8 +73,8 @@ How this file works:
 - home.step.play.text: Groups pick a character card, design their own cat avatar and then chat with the bot.
 - home.step.reflect.title: Reflect
 - home.step.reflect.text: A simple evaluation shows what the chat was about. Save chat, avatar and evaluation as an A4 PDF.
-- home.methodsTitle: Ready-made method
-- home.methodsLead: One method you can use right away. Read it, download it or print it.
+- home.methodsTitle: Ready-made methods
+- home.methodsLead: Methods you can use right away: a workshop day and a short game. Read, download or print them.
 - home.openMethod: Open method
 - home.promiseTitle: Information for you
 - home.promise.local: napchat runs in your browser. Your settings stay on your device.
@@ -86,7 +86,7 @@ How this file works:
 ## Content pages
 
 - content.toc: Contents
-- content.back: Back to the method
+- content.back: Back to the methods
 - content.download: Download (Markdown)
 - content.print: Print / save as PDF
 - content.fallback: This text is not translated yet, so it is shown in English.
@@ -315,6 +315,25 @@ How this file works:
 - live.petStudio: Pet the cat
 - live.yourCat: Your cat
 - live.purr: {name} purrs.
+- live.movesTitle: Try the moves
+- live.movesHint: How does your cat move? Press a move and watch.
+- live.move.jump: Jump
+- live.move.wave: Wave
+- live.move.step: Knead
+- live.move.groom: Wash a paw
+- live.move.yawn: Yawn
+- live.move.wag: Wag the tail
+- live.move.lie: Lie down
+- live.move.sleep: Sleep
+- live.did.jump: {name} jumps.
+- live.did.wave: {name} waves a paw.
+- live.did.step: {name} kneads with the paws.
+- live.did.groom: {name} washes a paw.
+- live.did.yawn: {name} yawns.
+- live.did.wag: {name} wags the tail.
+- live.did.lie: {name} lies down.
+- live.did.up: {name} sits up again.
+- live.did.sleep: {name} lies down and falls asleep.
 
 ## Timer
 

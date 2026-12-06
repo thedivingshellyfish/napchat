@@ -6,4 +6,5 @@
  */
 export const METHODS = [
   "build-your-bot",
+  "purr-ai",
 ];

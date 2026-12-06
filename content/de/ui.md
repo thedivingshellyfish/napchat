@@ -18,7 +18,7 @@ So funktioniert diese Datei:
 - nav.label: Hauptmenü
 - nav.logo: Startseite
 - nav.home: Start
-- nav.methods: Methode
+- nav.methods: Methoden
 - nav.creator: Creator
 - nav.play: Spielen
 - nav.about: Über napchat
@@ -73,8 +73,8 @@ So funktioniert diese Datei:
 - home.step.play.text: Gruppen wählen eine Charakterkarte, gestalten ihren eigenen Katzen-Avatar und chatten dann mit dem Bot.
 - home.step.reflect.title: Reflektieren
 - home.step.reflect.text: Eine einfache Auswertung zeigt, worüber gesprochen wurde. Chat, Avatar und Auswertung lassen sich als A4-PDF speichern.
-- home.methodsTitle: Fertige Methode
-- home.methodsLead: Eine Methode, die du sofort nutzen kannst. Lesen, herunterladen oder ausdrucken.
+- home.methodsTitle: Fertige Methoden
+- home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und ein kurzes Spiel. Lesen, herunterladen oder ausdrucken.
 - home.openMethod: Methode öffnen
 - home.promiseTitle: Informationen für dich
 - home.promise.local: napchat läuft in deinem Browser. Deine Einstellungen bleiben auf deinem Gerät.
@@ -86,7 +86,7 @@ So funktioniert diese Datei:
 ## Inhaltsseiten
 
 - content.toc: Inhalt
-- content.back: Zurück zur Methode
+- content.back: Zurück zu den Methoden
 - content.download: Herunterladen (Markdown)
 - content.print: Drucken / als PDF speichern
 - content.fallback: Dieser Text ist noch nicht übersetzt und wird deshalb auf Englisch gezeigt.
@@ -315,6 +315,25 @@ So funktioniert diese Datei:
 - live.petStudio: Katze streicheln
 - live.yourCat: Deine Katze
 - live.purr: {name} schnurrt.
+- live.movesTitle: Bewegungen ausprobieren
+- live.movesHint: Wie bewegt sich eure Katze? Drückt eine Bewegung und schaut zu.
+- live.move.jump: Springen
+- live.move.wave: Winken
+- live.move.step: Treteln
+- live.move.groom: Pfote putzen
+- live.move.yawn: Gähnen
+- live.move.wag: Schwanz wedeln
+- live.move.lie: Hinlegen
+- live.move.sleep: Schlafen
+- live.did.jump: {name} springt.
+- live.did.wave: {name} winkt mit der Pfote.
+- live.did.step: {name} tretelt mit den Pfoten.
+- live.did.groom: {name} putzt sich die Pfote.
+- live.did.yawn: {name} gähnt.
+- live.did.wag: {name} wedelt mit dem Schwanz.
+- live.did.lie: {name} legt sich hin.
+- live.did.up: {name} setzt sich wieder auf.
+- live.did.sleep: {name} legt sich hin und schläft ein.
 
 ## Timer
 
