@@ -4,6 +4,10 @@ import { drawMouth } from "./drawMouth.js";
 /**
  * Draw a whole cat face: blush, eyes, nose, mouth, whiskers.
  *
+ * Wrapped in groups, so a live cat (js/live/) can move them:
+ * .cat-face (whole face, looks around), .cat-eyes (look further),
+ * .cat-lids (blink). Without js/live they change nothing.
+ *
  * @param {number} cx - x of the face centre
  * @param {number} cy - y of the face centre
  * @param {string} mood - see drawEyes
@@ -18,6 +22,7 @@ export function drawFace(cx, cy, mood) {
        M${cx - 68} ${cy + 9} L${cx - 50} ${cy + 7}
        M${cx + 50} ${cy + 1} L${cx + 68} ${cy - 2}
        M${cx + 50} ${cy + 7} L${cx + 68} ${cy + 9}"/>`;
-  return blush + drawEyes(cx, cy, mood) + drawMouth(cx, cy, mood) +
-    whiskers;
+  return `<g class="cat-face">${blush}
+    <g class="cat-eyes"><g class="cat-lids">${drawEyes(cx, cy, mood)}
+    </g></g>${drawMouth(cx, cy, mood)}${whiskers}</g>`;
 }

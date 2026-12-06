@@ -2,11 +2,13 @@ import { t } from "../i18n/t.js";
 import { escapeHtml } from "../markdown/escapeHtml.js";
 import { AI_PRESETS } from "../config/aiPresets.js";
 import { drawAvatar } from "../avatar/drawAvatar.js";
+import { liveCat } from "../live/liveCat.js";
 import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
 
 /**
- * The built-in chat: the avatar (it reacts), the messages, the input.
+ * The built-in chat: the avatar (alive, it reacts and can be petted,
+ * see js/live/), the messages, the input.
  *
  * @param {object} config - setup
  * @param {object[]} messages - chat so far
@@ -27,8 +29,9 @@ export function chatPanel(config, messages, avatar, names) {
   const user = escapeHtml(names.user);
   return `<section class="panel chat" aria-labelledby="chat-title">
     <div class="chat-head">
-      <div class="chat-avatar" id="chat-avatar">${drawAvatar(avatar,
-        { id: "chat", mood: last?.mood })}</div>
+      <div class="chat-avatar">${liveCat(drawAvatar(avatar,
+        { id: "chat", mood: last?.mood }), names.bot, "chat-avatar")}
+      </div>
       <div><h2 id="chat-title">${t("chat.title",
         { name: escapeHtml(names.bot) })}</h2>
         <p>${t("chat.youAre", { name: user })}</p>

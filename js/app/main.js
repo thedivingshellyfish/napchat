@@ -8,6 +8,7 @@ import { initMotion } from "../theme/initMotion.js";
 import { buildSky } from "../scene/buildSky.js";
 import { buildMeadow } from "../scene/buildMeadow.js";
 import { initSkipLink } from "./initSkipLink.js";
+import { initStickyHeader } from "./initStickyHeader.js";
 import { initPrintButtons } from "./initPrintButtons.js";
 import { updateExternalLinks } from "./updateExternalLinks.js";
 import { startRouter } from "../router/startRouter.js";
@@ -26,6 +27,7 @@ async function main() {
   await setLanguage(detectLanguage());
   initLanguageButtons();
   initSkipLink();
+  initStickyHeader();
   initPrintButtons();
   updateExternalLinks();
   buildSky();

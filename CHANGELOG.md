@@ -2,6 +2,27 @@
 
 All notable changes are listed here. Newest first.
 
+## Unreleased
+
+- The menu stays at the top while you scroll (sticky header). Headings
+  you jump to and focused things are never hidden behind it
+  (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).
+- Small screens: the menu is one line that can be swiped; the
+  jellyfish no longer covers the language buttons.
+- The avatar is alive (`js/live/`): it breathes, blinks, sways its
+  tail and follows the mouse pointer with its eyes. In the chat it
+  watches the text box while you type, looks up while the AI thinks
+  and shows the mood of each answer with a little move (hop, jump,
+  droop, head tilt). Pet it with a click, a tap or Enter: it purrs
+  (screen readers hear it). After 45 s without input it falls asleep
+  and wakes up again. The pause button stops every move.
+- Avatar builder: every chosen face is shown with its move, so the
+  emotions can be tried out; a paw button pets the cat.
+- Chat: waits at most 90 s for an answer, then explains it in plain
+  language (before, a hanging AI blocked the chat).
+- The avatar's mood is found by whole words only ("cry" no longer
+  matches "crystal").
+
 ## 0.3.0 – round 3: avatar builder and built-in chat
 
 - Avatar builder: fur, pattern, eyes, nose, face and 17 extras (hats,

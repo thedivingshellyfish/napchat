@@ -7,6 +7,7 @@ import { showStatus } from "../creator/showStatus.js";
 import { drawAvatar } from "../avatar/drawAvatar.js";
 import { loadAvatar } from "../avatar/loadAvatar.js";
 import { avatarFile } from "../avatar/avatarFile.js";
+import { makeAlive } from "../live/makeAlive.js";
 import { loadChat } from "./loadChat.js";
 import { saveChat } from "./saveChat.js";
 import { sendChat } from "./sendChat.js";
@@ -18,6 +19,8 @@ import { chatMarkdown } from "./chatMarkdown.js";
 /**
  * Make the built-in chat of card i work: send, show the answer, let
  * the avatar react; save chat and avatar; clear.
+ * The avatar is alive: it looks at the text box while you type,
+ * thinks while the AI answers and shows the mood of the answer.
  *
  * @param {number} i - card position
  * @param {object} card - character card
@@ -30,9 +33,21 @@ export function bindChat(i, card, config, names) {
   const log = document.getElementById("chat-log");
   const input = document.getElementById("chat-input");
   const thinking = document.getElementById("chat-thinking");
-  const face = (mood) => {
-    document.getElementById("chat-avatar").innerHTML =
-      drawAvatar(loadAvatar(i), { id: "chat", mood });
+  const box = document.getElementById("chat-avatar");
+  // The normal face: the mood of the last answer, else the avatar's.
+  let mood = [...loadChat(i)].reverse().find((m) => m.mood)?.mood ||
+    loadAvatar(i).mood;
+  const cat = makeAlive(box, {
+    name: names.bot,
+    mood: () => mood,
+    draw: (face) => {
+      box.querySelector(".live-cat-art").innerHTML =
+        drawAvatar(loadAvatar(i), { id: "chat", mood: face });
+    },
+  });
+  const react = (next) => {
+    mood = next;
+    cat.react(next);
   };
   const add = (message) => {
     log.firstElementChild.insertAdjacentHTML("beforeend",
@@ -50,7 +65,7 @@ export function bindChat(i, card, config, names) {
     add(messages.at(-1));
     input.value = "";
     thinking.hidden = false;
-    face("open");
+    cat.think(true);
     try {
       const answer = await sendChat({ baseUrl: config.ai.baseUrl,
         model: config.ai.model, key: getApiKey(),
@@ -59,18 +74,22 @@ export function bindChat(i, card, config, names) {
         mood: guessMood(answer) };
       saveChat(i, [...messages, reply]);
       add(reply);
-      face(reply.mood);
+      react(reply.mood);
     } catch (error) {
       // Take the message back, so it can simply be sent again.
       saveChat(i, messages.slice(0, -1));
       log.firstElementChild.lastElementChild?.remove();
       input.value = text;
-      face("sad");
+      react("sad");
       showStatus(t(`chat.error.${error.message}`));
     }
     thinking.hidden = true;
+    cat.think(false);
     busy = false;
   });
+  // While someone types, the cat watches the text box.
+  input.addEventListener("input", () => cat.watch(input));
+  input.addEventListener("focus", () => cat.watch(input));
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
@@ -100,7 +119,7 @@ export function bindChat(i, card, config, names) {
       if (!window.confirm(t("chat.confirmClear"))) return;
       saveChat(i, []);
       log.firstElementChild.innerHTML = "";
-      face(loadAvatar(i).mood);
+      react(loadAvatar(i).mood);
       showStatus(t("chat.cleared"));
     }
   });

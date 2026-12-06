@@ -12,6 +12,9 @@ html {
   // 100% keeps the user's own font size setting (WCAG 1.4.4)
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
+  // Jumps to a heading and focused things stay below the sticky
+  // menu (WCAG 2.4.11). --header-h: js/app/initStickyHeader.js
+  scroll-padding-top: calc(var(--header-h, 0px) + 1rem);
 }
 
 body {

@@ -309,6 +309,13 @@ So funktioniert diese Datei:
 - avatar.done: Fertig – weiter zum Chat
 - avatar.label: Avatar von {name}
 
+## Lebendige Katze
+
+- live.pet: {name} streicheln
+- live.petStudio: Katze streicheln
+- live.yourCat: Deine Katze
+- live.purr: {name} schnurrt.
+
 ## Timer
 
 - timer.start: Timer starten
@@ -341,6 +348,7 @@ So funktioniert diese Datei:
 - chat.cleared: Der Chat ist gelöscht.
 - chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 5.
 - chat.error.network: Die KI war nicht erreichbar. Läuft sie? Bei lokalen Modellen: Ist CORS erlaubt? Siehe „Welche KI?“.
+- chat.error.timeout: Die KI hat zu lange gebraucht. Versucht es noch einmal – oder mit einem kleineren Modell.
 - chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch.
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.

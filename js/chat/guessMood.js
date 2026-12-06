@@ -9,8 +9,14 @@ import { t } from "../i18n/t.js";
  */
 export function guessMood(text) {
   const lower = text.toLowerCase();
+  // Whole words only: "cry" must not match "crystal", "sad" not
+  // "Sadie". \p{L} = any letter, also ä, ö, ü, ß.
+  const found = (word) => {
+    const safe = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?<!\\p{L})${safe}(?!\\p{L})`, "u").test(lower);
+  };
   const has = (key) => t(key).split(",").map((w) => w.trim())
-    .filter(Boolean).some((word) => lower.includes(word));
+    .filter(Boolean).some(found);
   if (has("mood.words.sad")) return "sad";
   if (has("mood.words.surprised") || (text.match(/!/g) || []).length > 2) {
     return "surprised";

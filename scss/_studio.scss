@@ -39,7 +39,7 @@
 // The cat stays in view while the choices scroll
 .studio-stage {
   position: sticky;
-  top: 1rem;
+  top: calc(var(--header-h, 0px) + 1rem);
   padding: 1rem;
   border: 3px solid var(--line);
   border-radius: var(--radius);
@@ -55,7 +55,7 @@
   // On small screens the cat stays small at the top while choosing
   @media (max-width: 52rem) {
     z-index: 3;
-    top: 0.5rem;
+    top: calc(var(--header-h, 0px) + 0.5rem);
     width: 11rem;
     margin: 0 auto;
     padding: 0.4rem;
@@ -188,7 +188,7 @@
 
 .chat-avatar {
   flex-shrink: 0;
-  width: 7rem;
+  width: 8.5rem;
 
   svg {
     transition: transform 0.3s ease;
@@ -273,11 +273,18 @@
   }
 }
 
+// Paw button in the corner of the stage: pets the cat (js/live/).
+.studio-pet {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
 // The sticky cat must not hide the focused control (WCAG 2.4.11):
 // keyboard scrolling keeps focused things below it.
 @media (max-width: 52rem) {
   html:has(.studio-stage) {
-    scroll-padding-top: 13rem;
+    scroll-padding-top: calc(var(--header-h, 0px) + 13rem);
   }
 }
 
