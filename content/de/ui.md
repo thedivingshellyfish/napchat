@@ -252,7 +252,18 @@ So funktioniert diese Datei:
 ## Avatar-Baukasten
 
 - avatar.title: Gestaltet eure Katze
-- avatar.text: Wie sieht euer Bot aus? Wählt Fell, Muster und Gesicht und setzt Extras auf die Katze.
+- avatar.text: Wie sieht euer Bot aus? Probiert die vier Reiter aus – die Katze zeigt jede Änderung sofort.
+- avatar.tab.look: Aussehen
+- avatar.tab.extras: Extras
+- avatar.tab.scene: Hintergrund
+- avatar.tab.moves: Bewegen
+- avatar.bgTitle: Wo sitzt eure Katze?
+- avatar.bgHint: Der Hintergrund bewegt sich sanft. Mit dem Pause-Knopf oben steht er still.
+- avatar.bg.plain: Schlicht
+- avatar.bg.meadow: Wiese
+- avatar.bg.night: Nacht
+- avatar.bg.rainbow: Regenbogen
+- avatar.bg.sea: Meer
 - avatar.furTitle: Fell
 - avatar.fur.cream: Creme
 - avatar.fur.grey: Grau
@@ -425,6 +436,16 @@ So funktioniert diese Datei:
 - chat.exported: Die Datei wird heruntergeladen.
 - chat.editAvatar: Avatar ändern
 - chat.clear: Chat löschen
+- help.button: Stopp / Hilfe
+- help.title: Stopp – kurze Pause
+- help.text: Gut, dass ihr Stopp sagt. Der Chat macht Pause, ihr müsst nicht weiterschreiben. Wenn euch etwas verletzt oder komisch vorkommt: Sagt es eurer Workshop-Leitung. Das ist immer richtig.
+- help.whereTitle: Hier bekommt ihr Hilfe
+- help.fallback: Sprecht mit eurer Workshop-Leitung. Kostenlos und anonym für Kinder und Jugendliche: Nummer gegen Kummer, Telefon 116 111.
+- help.back: Zurück zum Chat
+- xray.title: Röntgenblick
+- xray.open: Röntgenblick: Was hat {name} heimlich gelesen?
+- xray.hint: Erst nach dem Chat aufmachen – sonst ist die Überraschung weg. Das ist die versteckte Anweisung, die der Bot vor jeder Antwort bekommt.
+- xray.question: Welche Sätze hier erklären, wie der Bot geantwortet hat? Was würdet ihr ändern?
 - chat.confirmClear: Diesen Chat löschen? Er lässt sich nicht zurückholen.
 - chat.cleared: Der Chat ist gelöscht.
 - chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 5.

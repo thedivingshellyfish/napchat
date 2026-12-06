@@ -4,6 +4,7 @@
  * FURS: fur and shade colour. EYES: eye colour. NOSES: nose colour.
  * PATTERNS: drawn on the fur (avatar/drawPattern.js).
  * MOODS: faces the avatar can make (see cat/drawEyes.js).
+ * BACKGROUNDS: scenes behind the cat (avatar/drawBackground.js).
  */
 export const FURS = [
   { id: "cream", fur: "#fff6df", shade: "#ece2c8" },
@@ -34,3 +35,5 @@ export const NOSES = [
 export const PATTERNS = ["none", "spots", "stripes", "socks", "patch"];
 
 export const MOODS = ["happy", "open", "surprised", "sad", "sleep"];
+
+export const BACKGROUNDS = ["plain", "meadow", "night", "rainbow", "sea"];

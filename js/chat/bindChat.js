@@ -103,6 +103,10 @@ export function bindChat(i, card, config, names) {
       event.target.placeholder = getApiKey() ? t("chat.keySaved") : "";
       showStatus(t(getApiKey() ? "chat.keyStored" : "chat.keyCleared"));
     });
+  document.getElementById("chat-help").addEventListener("close", () => {
+    cat.lie(false);
+    document.querySelector('[data-chat="help"]').focus();
+  });
   document.querySelector(".chat").addEventListener("click", (event) => {
     const action = event.target.closest("[data-chat]")?.dataset.chat;
     const file = slugify(names.bot) || "bot";
@@ -115,6 +119,11 @@ export function bindChat(i, card, config, names) {
       downloadFile(`napchat-avatar-${file}.svg`, avatarFile(svg),
         "image/svg+xml");
       showStatus(t("chat.exported"));
+    } else if (action === "help") {
+      // Stop: the chat pauses behind the help window. The cat lies
+      // down quietly; a running answer is still saved.
+      document.getElementById("chat-help").showModal();
+      cat.lie(true);
     } else if (action === "clear") {
       if (!window.confirm(t("chat.confirmClear"))) return;
       saveChat(i, []);

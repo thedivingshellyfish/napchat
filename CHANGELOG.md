@@ -4,6 +4,32 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Avatar builder, simpler and calmer:** four tabs (Look, Extras,
+  Background, Moves) instead of one long list. Fur, eyes and nose
+  are round colour dots; the legend names the chosen colour, the
+  chosen dot shows a ✓. Move buttons for an extra only appear when
+  one is chosen. The open tab is kept in the browser tab. Arrow keys,
+  Home and End move between the tabs (WAI-ARIA tabs).
+- **Moving backgrounds for the avatar:** plain, meadow (drifting
+  clouds, sun), night (twinkling stars, moon), rainbow (shimmering
+  arcs, rising hearts) and sea (bubbles, swaying seaweed). They show
+  in the builder, the chat and the saved SVG (there still). The pause
+  button stops them.
+- **Bug fixed:** the cat stage in the builder was pushed 108 px down
+  and could cover the "Done" button (a CSS rule of the live cat won
+  over `position: sticky`).
+- **Stop / help in the chat:** a button at the top opens a calm
+  window, the chat pauses and the cat lies down. It shows the support
+  services from the creator, or a general hint. Escape or "Back to
+  the chat" close it.
+- **X-ray view:** after the chat, the group can open the hidden bot
+  instruction (in the chat and in the evaluation) and talk about
+  which sentences shaped the answers.
+- **Smoke test** (`tests/smoke.cjs`, Playwright) runs in the CI: start
+  page, ready-made setup, avatar builder, chat with a pretend AI,
+  stop / help, x-ray view, evaluation, language switch, and no
+  console errors.
+- The status line has a neutral id (`page-status`) everywhere.
 - **Faster, calmer start.** All JavaScript files are asked for at
   once (`modulepreload` list, written by `tools/build_preload.py`,
   checked by the CI): in a test with network delay the text showed

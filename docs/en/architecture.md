@@ -130,6 +130,14 @@ the one ready-made method.
   (jump, wave, knead, groom, yawn, wag, tilt, droop) plus the states
   lying and sleeping; each move is one CSS class `act-<id>`
   (`scss/_live.scss`). Everything stops with the pause button.
+- The builder (`avatarStudio.js`) has four tabs (`studioTabs.js`,
+  `bindTabs.js`): look (`studioForm.js`, colour dots in
+  `dotSwatches.js`), extras, background (`bgPicker.js`) and moves.
+  `drawBackground.js` draws the moving scenes behind the cat
+  (`scss/_avatar-bg.scss`); `avatar.bg` is saved with the avatar.
+- Chat safety and transparency: `chat/helpDialog.js` (stop / help,
+  a `<dialog>` with the support services) and `chat/xrayBox.js` (the
+  hidden bot instruction, folded away, in chat and evaluation).
 - Avatars, chats and the API key live in `sessionStorage` only.
 
 ## Evaluation and ready-made setups

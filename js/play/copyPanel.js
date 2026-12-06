@@ -24,7 +24,7 @@ export function copyPanel(card, config) {
     <details class="prompt-box"><summary>${t("play.showPrompt")}
       </summary><pre tabindex="0"><code>${escapeHtml(
         buildSystemPrompt(card, config))}</code></pre></details>
-    <p id="creator-status" class="status" role="status"></p>
+    <p id="page-status" class="status" role="status"></p>
     <div class="button-row">
       <button type="button" class="button button--ghost"
         data-step="avatar">${t("chat.editAvatar")}</button>

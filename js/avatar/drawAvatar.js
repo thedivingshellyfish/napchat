@@ -1,6 +1,7 @@
 import { FURS, EYES, NOSES } from "./avatarParts.js";
 import { ITEMS } from "./itemShapes.js";
 import { drawPattern } from "./drawPattern.js";
+import { drawBackground } from "./drawBackground.js";
 import { drawCatSit } from "../cat/drawCatSit.js";
 
 /**
@@ -17,10 +18,11 @@ import { drawCatSit } from "../cat/drawCatSit.js";
  * @param {number} [options.selected=-1] - item to mark as chosen
  * @param {string} [options.id="av"] - unique id prefix on the page
  * @param {string} [options.label=""] - text alternative; "" = decoration
+ * @param {boolean} [options.scene=true] - draw the background scene
  * @returns {string} SVG markup
  */
 export function drawAvatar(avatar, { mood, selected = -1, id = "av",
-  label = "" } = {}) {
+  label = "", scene = true } = {}) {
   const fur = FURS.find((f) => f.id === avatar.fur);
   const eye = EYES.find((e) => e.id === avatar.eyes).value;
   const nose = NOSES.find((n) => n.id === avatar.nose).value;
@@ -39,6 +41,7 @@ export function drawAvatar(avatar, { mood, selected = -1, id = "av",
   return `<svg class="cat-svg avatar-svg" viewBox="0 0 200 200" ${a11y}
     style="--fur:${fur.fur};--fur-shade:${fur.shade};--eye:${eye};` +
     `--nose:${nose}${paw}">
+    ${scene ? drawBackground(avatar.bg, `${id}-scene`) : ""}
     <g class="cat-all">
     <g class="av-layer">${items(true)}</g>
     ${drawCatSit(mood || avatar.mood, false,

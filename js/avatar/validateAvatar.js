@@ -1,4 +1,5 @@
-import { FURS, EYES, NOSES, PATTERNS, MOODS } from "./avatarParts.js";
+import { FURS, EYES, NOSES, PATTERNS, MOODS, BACKGROUNDS }
+  from "./avatarParts.js";
 import { ITEMS } from "./itemShapes.js";
 import { makeAvatar } from "./makeAvatar.js";
 import { pickFrom } from "../util/pickFrom.js";
@@ -30,6 +31,7 @@ export function validateAvatar(raw, i) {
     nose: pickFrom(a.nose, ids(NOSES), base.nose),
     pattern: pickFrom(a.pattern, PATTERNS, base.pattern),
     mood: pickFrom(a.mood, MOODS, base.mood),
+    bg: pickFrom(a.bg, BACKGROUNDS, base.bg),
     items,
   };
 }

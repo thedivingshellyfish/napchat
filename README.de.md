@@ -33,6 +33,7 @@ Perspektiven.
 | Chat (Markdown) und Avatar (SVG) speichern | ✅ fertig |
 | Auswertung und A4-PDF (mit Gruppenname, Wasser-/Strom-Schätzung) | ✅ fertig |
 | Fertiges Setup „Schnurr-KI“ zur Methode | ✅ fertig |
+| Avatar-Hintergründe, Stopp / Hilfe, Röntgenblick | ✅ fertig |
 
 ## Ausprobieren
 
@@ -68,6 +69,8 @@ design/             Entwurfs-Zeichnungen (lädt die Seite nicht)
 pip install libsass             # einmalig, für den SCSS-Build
 python3 tools/build_css.py      # SCSS → css/main.css
 python3 tools/build_preload.py  # JS-Dateiliste in index.html
+node tests/smoke.cjs            # Browser-Test (Server läuft,
+                                # einmalig npm install playwright)
 python3 tools/check_lines.py    # höchstens 80 Zeichen pro Zeile
 python3 tools/check_i18n.py     # alle Sprachen vollständig
 ```

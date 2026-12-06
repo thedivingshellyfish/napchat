@@ -10,6 +10,6 @@ import { FURS } from "./avatarParts.js";
 export function makeAvatar(i) {
   return {
     fur: FURS[i % 4].id, eyes: "dark", nose: "pink", pattern: "none",
-    mood: "happy", items: [],
+    mood: "happy", bg: "plain", items: [],
   };
 }

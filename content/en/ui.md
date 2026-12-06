@@ -252,7 +252,18 @@ How this file works:
 ## Avatar builder
 
 - avatar.title: Design your cat
-- avatar.text: How does your bot look? Choose fur, pattern and face, and put extras on the cat.
+- avatar.text: What does your bot look like? Try the four tabs – the cat shows every change at once.
+- avatar.tab.look: Look
+- avatar.tab.extras: Extras
+- avatar.tab.scene: Background
+- avatar.tab.moves: Moves
+- avatar.bgTitle: Where does your cat sit?
+- avatar.bgHint: The background moves gently. The pause button at the top makes it stand still.
+- avatar.bg.plain: Plain
+- avatar.bg.meadow: Meadow
+- avatar.bg.night: Night
+- avatar.bg.rainbow: Rainbow
+- avatar.bg.sea: Sea
 - avatar.furTitle: Fur
 - avatar.fur.cream: Cream
 - avatar.fur.grey: Grey
@@ -425,6 +436,16 @@ How this file works:
 - chat.exported: The file is downloaded.
 - chat.editAvatar: Change the avatar
 - chat.clear: Clear chat
+- help.button: Stop / help
+- help.title: Stop – a short break
+- help.text: Good that you say stop. The chat pauses, you do not have to write on. If something hurts you or feels strange: tell your workshop leader. That is always right.
+- help.whereTitle: Where you get help
+- help.fallback: Talk to your workshop leader. You can also call a free helpline for young people in your country.
+- help.back: Back to the chat
+- xray.title: X-ray view
+- xray.open: X-ray view: what did {name} read in secret?
+- xray.hint: Open it only after the chat – or the surprise is gone. This is the hidden instruction the bot gets before every answer.
+- xray.question: Which sentences explain how the bot answered? What would you change?
 - chat.confirmClear: Delete this chat? It cannot be brought back.
 - chat.cleared: The chat is deleted.
 - chat.error.noaddress: No AI address is set. Add it in the creator, step 5.

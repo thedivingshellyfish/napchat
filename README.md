@@ -32,6 +32,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Save chat (Markdown) and avatar (SVG) | ✅ ready |
 | Evaluation and A4 PDF (with group name, water / energy estimate) | ✅ ready |
 | Ready-made setup "Purr AI" for the method | ✅ ready |
+| Avatar backgrounds, stop / help, x-ray view | ✅ ready |
 
 ## Try it
 
@@ -67,6 +68,8 @@ design/             source drawings (not loaded by the page)
 pip install libsass             # once, for the SCSS build
 python3 tools/build_css.py      # SCSS → css/main.css
 python3 tools/build_preload.py  # JS file list in index.html
+node tests/smoke.cjs            # browser test (server running,
+                                # npm install playwright once)
 python3 tools/check_lines.py    # max. 80 characters per line
 python3 tools/check_i18n.py     # all languages complete
 ```

@@ -17,7 +17,7 @@ export function noConfig() {
           data-action="play-import" class="visually-hidden-input">
       </label>
     </div>
-    <p id="creator-status" class="status" role="status"></p>
+    <p id="page-status" class="status" role="status"></p>
   </section>`;
   return { title: t("play.emptyTitle"), html, bind: bindNoConfig };
 }

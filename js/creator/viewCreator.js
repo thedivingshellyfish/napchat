@@ -28,6 +28,6 @@ export function viewCreator() {
       ${sectionAi(config)}
       ${sectionActions()}
     </form>
-    <p id="creator-status" class="status" role="status"></p>`;
+    <p id="page-status" class="status" role="status"></p>`;
   return { title: t("creator.heading"), html, bind: bindCreator };
 }

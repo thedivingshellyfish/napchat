@@ -7,6 +7,7 @@ import { moodRow } from "./moodRow.js";
 import { footprintBox } from "./footprintBox.js";
 import { reflectionForm } from "./reflectionForm.js";
 import { printChat } from "./printChat.js";
+import { xrayBox } from "../chat/xrayBox.js";
 
 /**
  * The evaluation after the chat: what was it about? In plain words
@@ -18,9 +19,11 @@ import { printChat } from "./printChat.js";
  * @param {{user: string, bot: string}} names - who is who
  * @param {object} report - the group's notes (loadReport)
  * @param {boolean} local - the AI runs on this computer
+ * @param {string} prompt - the hidden bot instruction (x-ray view)
  * @returns {string} HTML
  */
-export function reportPanel(config, messages, names, report, local) {
+export function reportPanel(config, messages, names, report, local,
+  prompt) {
   const s = chatStats(messages);
   const bot = escapeHtml(names.bot);
   const empty = messages.length ? "" : `<p class="note">${t(
@@ -55,6 +58,8 @@ export function reportPanel(config, messages, names, report, local) {
         ${moodRow(s.moods)}</section>
       <section class="report-card report-wide"><h3>${t(
         "report.longestTitle")}</h3>${longest}</section>
+      <section class="report-card report-wide">
+        <h3>${t("xray.title")}</h3>${xrayBox(prompt, names.bot)}</section>
       <section class="report-card report-wide"><h3>${t(
         "report.footprintTitle")}</h3>${footprintBox(s.botMessages,
         local)}</section>

@@ -28,7 +28,10 @@
   display: grid;
   grid-template-columns: minmax(14rem, 22rem) 1fr;
   gap: 1.5rem;
-  align-items: start;
+  // The stage column is as tall as the tools, so the sticky stage
+  // has room to stay in view, but never leaves its column (it used
+  // to slide over the "Done" button).
+  align-items: stretch;
 
   // Block layout on small screens, so the cat can stay sticky
   @media (max-width: 52rem) {
@@ -36,11 +39,13 @@
   }
 }
 
-// The cat stays in view while the choices scroll
-.studio-stage {
+// The cat stays in view while the choices scroll. Two classes, so
+// ".live-cat { position: relative }" (_live.scss) cannot win: then
+// "top" pushed the stage 108 px down, over the "Done" button.
+.studio-stage.live-cat {
   position: sticky;
   top: calc(var(--header-h, 0px) + 1rem);
-  padding: 1rem;
+  padding: 0.6rem;
   border: 3px solid var(--line);
   border-radius: var(--radius);
   background: radial-gradient(circle at 50% 40%, #ffffff, #f3eefc);
@@ -66,9 +71,179 @@
   margin: 1.25rem 0 0.25rem;
 }
 
+// Tabs: one calm row; the chosen tab is filled (not colour alone:
+// it also gets a thick underline).
+.studio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+  background: var(--chip-bg);
+  border-radius: 999px;
+}
+
+.studio-tab {
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chip-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--card);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.studio-pane > .field:first-child,
+.studio-pane > .field-hint:first-child {
+  margin-top: 0;
+}
+
+// Colour dots: fur, eyes and nose side by side on wide screens.
+.dot-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0 1.5rem;
+}
+
+.dots > legend {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.dot-current {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.dot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--swatch);
+  color: var(--swatch-ink);
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:hover {
+    transform: scale(1.08);
+  }
+
+  &:has(input:checked) {
+    box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 6px;
+  }
+}
+
+.dot-check {
+  display: none;
+  font-weight: 800;
+}
+
+.dot:has(input:checked) .dot-check {
+  display: block;
+}
+
+// Scenes: small pictures to choose from.
+.bg-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.bg-choice {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:has(input:checked) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+    font-weight: 700;
+
+    .chip-check {
+      display: inline;
+      position: absolute;
+      top: 0.3rem;
+      right: 0.5rem;
+    }
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.bg-thumb {
+  width: 100%;
+  max-width: 5.5rem;
+  height: auto;
+}
+
+.bg-plain {
+  fill: #f3eefc;
+  stroke: var(--border);
+  stroke-width: 4;
+}
+
 .item-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
@@ -130,11 +305,6 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0.5rem 0;
-
-  .item-ctl:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
 }
 
 // Timer
@@ -174,6 +344,7 @@
 // Chat
 .chat-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 
@@ -297,4 +468,84 @@
   width: 11rem;
   height: auto;
   border-radius: 0.4rem;
+}
+
+// Small screens: the column box disappears, so the sticky stage can
+// travel along the whole builder (its parent is then the grid).
+@media (max-width: 52rem) {
+  .studio-stage-col {
+    display: contents;
+  }
+
+  .studio-tabs {
+    border-radius: 1rem;
+  }
+
+  .studio-tab {
+    flex-basis: 40%;
+    border-radius: 0.75rem;
+  }
+}
+
+// Stop / help: always at hand at the top right of the chat. A calm
+// colour, not red: stopping is fine, not an alarm.
+.button--help {
+  gap: 0.4rem;
+  margin-left: auto;
+  background: var(--card);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.help-dialog {
+  max-width: #{"min(34rem, calc(100% - 2rem))"};
+  padding: 1.5rem;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+
+  &::backdrop {
+    background: rgba(20, 16, 40, 0.55);
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.help-support {
+  padding: 0.75rem 1rem;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border-radius: var(--radius-small);
+  white-space: pre-line;
+}
+
+// X-ray view: the hidden bot instruction, folded away.
+.xray {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-small);
+
+  > summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.xray-prompt {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border-radius: var(--radius-small);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

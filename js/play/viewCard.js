@@ -12,6 +12,7 @@ import { reportPanel } from "../report/reportPanel.js";
 import { loadReport } from "../report/loadReport.js";
 import { chatNames } from "../chat/chatNames.js";
 import { loadChat } from "../chat/loadChat.js";
+import { buildSystemPrompt } from "../config/buildSystemPrompt.js";
 import { cardColor } from "./cardColor.js";
 import { copyPanel } from "./copyPanel.js";
 import { bindCardPage } from "./bindCardPage.js";
@@ -49,9 +50,10 @@ export function viewCard(id) {
       </div></details>` : "";
   const main = step === "avatar" ? avatarStudio(avatar, config.settings)
     : step === "report" ? reportPanel(config, loadChat(i), names,
-      loadReport(i), mode === "local")
+      loadReport(i), mode === "local", buildSystemPrompt(card, config))
     : copy ? copyPanel(card, config)
-    : chatPanel(config, loadChat(i), avatar, names);
+    : chatPanel(config, loadChat(i), avatar, names,
+      buildSystemPrompt(card, config));
   const html = `
     <p class="crumb"><a href="#/play">← ${t("play.back")}</a></p>
     <section class="panel card-head" style="--card-bg:${cardColor(

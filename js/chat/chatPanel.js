@@ -5,6 +5,8 @@ import { drawAvatar } from "../avatar/drawAvatar.js";
 import { liveCat } from "../live/liveCat.js";
 import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
+import { xrayBox } from "./xrayBox.js";
+import { helpDialog } from "./helpDialog.js";
 
 /**
  * The built-in chat: the avatar (alive, it reacts and can be petted,
@@ -14,9 +16,10 @@ import { renderMessage } from "./renderMessage.js";
  * @param {object[]} messages - chat so far
  * @param {object} avatar - the group's avatar
  * @param {{user: string, bot: string}} names - who is who
+ * @param {string} prompt - the hidden bot instruction (x-ray view)
  * @returns {string} HTML
  */
-export function chatPanel(config, messages, avatar, names) {
+export function chatPanel(config, messages, avatar, names, prompt) {
   const preset = AI_PRESETS.find((p) => p.id === config.ai.preset);
   const last = [...messages].reverse().find((m) => m.mood);
   const key = preset.mode === "api" ? `<div class="field">
@@ -37,6 +40,9 @@ export function chatPanel(config, messages, avatar, names) {
         <p>${t("chat.youAre", { name: user })}</p>
         <p class="chat-thinking" id="chat-thinking" hidden>
           ${t("chat.thinking", { name: escapeHtml(names.bot) })}</p></div>
+      <button type="button" class="button button--help"
+        data-chat="help" aria-haspopup="dialog">
+        <span aria-hidden="true">✋</span> ${t("help.button")}</button>
     </div>
     ${key}
     <div class="chat-log" id="chat-log" role="log" tabindex="0"
@@ -49,7 +55,8 @@ export function chatPanel(config, messages, avatar, names) {
       <p class="field-hint" id="chat-input-hint">${t("chat.inputHint")}</p>
       <button type="submit" class="button">${t("chat.send")}</button>
     </form>
-    <p id="creator-status" class="status" role="status"></p>
+    <p id="page-status" class="status" role="status"></p>
+    ${xrayBox(prompt, names.bot)}
     <div class="button-row">
       ${config.settings.evaluation ? `<button type="button"
         class="button" data-step="report">${t("report.open")}</button>`
@@ -63,5 +70,6 @@ export function chatPanel(config, messages, avatar, names) {
       <button type="button" class="button button--danger"
         data-chat="clear">${t("chat.clear")}</button>
     </div>
+    ${helpDialog(config.settings.support || "")}
   </section>`;
 }
