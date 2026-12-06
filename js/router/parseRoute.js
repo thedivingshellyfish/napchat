@@ -27,6 +27,7 @@ export function parseRoute(hash) {
   if (first === "play" && id) return { view: "card", id };
   if (first === "play") return { view: "play" };
   if (first === "load") return { view: "load", id: id || "" };
+  if (first === "preset" && id) return { view: "preset", id };
   return { view: "missing" };
 }
 

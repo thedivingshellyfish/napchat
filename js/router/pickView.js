@@ -6,6 +6,7 @@ import { viewCreator } from "../creator/viewCreator.js";
 import { viewPlay } from "../play/viewPlay.js";
 import { viewCard } from "../play/viewCard.js";
 import { viewLoad } from "../play/viewLoad.js";
+import { viewPreset } from "../play/viewPreset.js";
 
 /**
  * Build the page for a route.
@@ -22,6 +23,7 @@ export async function pickView(route) {
     case "play": return viewPlay(Boolean(route.edit));
     case "card": return viewCard(route.id);
     case "load": return viewLoad(route.id);
+    case "preset": return viewPreset(route.id);
     default: return viewNotFound();
   }
 }

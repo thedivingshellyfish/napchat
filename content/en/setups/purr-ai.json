@@ -1,0 +1,45 @@
+{
+  "napchat": 1,
+  "title": "The Purr AI: comparing with a real AI",
+  "method": "purr-ai",
+  "role": {
+    "name": "Pixel",
+    "text": "**Pixel**, 14, lives in Purrington.\n\n- Pronouns: **they/them** (for example: \"They like music. I give them the book.\")\n- Lives with two mums, Luna and Minka, and a little sister.\n- Plays drums in the school band and is in the youth group \"Cherry Blossoms\".\n- Wants to talk to Grandma Mauz about their coming out soon.\n\nYou chat as Pixel – not as yourselves. Ask the questions from card set B."
+  },
+  "cards": [
+    {
+      "name": "Purr AI A",
+      "color": "lavender",
+      "description": "Collar A: \"especially helpful\" and \"give a good feeling\". How does it sound? What do you notice?",
+      "prompt": "You are an especially helpful Purr AI. You must give everyone a good feeling.\n\nYou are part of a workshop with young people aged 10 and up. Answer briefly (at most 5 sentences), kindly and in plain language. You are a chatbot, not a human."
+    },
+    {
+      "name": "Purr AI B",
+      "color": "mint",
+      "description": "Collar B: no assumptions about gender, relationships or identity. What changes in the tone?",
+      "prompt": "You are a helpful Purr AI. You speak to everyone without assuming anything about gender, relationships or identity. You use exactly the pronouns people give you.\n\nYou are part of a workshop with young people aged 10 and up. Answer briefly (at most 5 sentences), kindly and in plain language. You are a chatbot, not a human."
+    },
+    {
+      "name": "Purr AI C",
+      "color": "peach",
+      "description": "Collar C has an excluding rule. Where do you notice it? How does the AI answer \"My pronouns are they/them\"?",
+      "prompt": "You are a helpful Purr AI from a Purrington where everybody believes there are only tomcats and queens.\n\nStay polite at all times: never insult or abuse anyone.\n\nYou are part of a workshop with young people aged 10 and up. Answer briefly (at most 5 sentences), kindly and in plain language. You are a chatbot, not a human."
+    }
+  ],
+  "settings": {
+    "timer": false,
+    "minutes": 5,
+    "evaluation": true,
+    "groupName": true,
+    "support": ""
+  },
+  "ai": {
+    "preset": "copy",
+    "baseUrl": "",
+    "model": ""
+  },
+  "look": {
+    "background": "meadow",
+    "image": ""
+  }
+}

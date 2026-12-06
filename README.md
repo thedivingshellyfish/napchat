@@ -30,7 +30,8 @@ With a focus on diversity and queer-friendly perspectives.
 | Optional design timer | ✅ ready |
 | Built-in chat (local model / EU API / copy & paste), avatar reacts | ✅ ready |
 | Save chat (Markdown) and avatar (SVG) | ✅ ready |
-| Evaluation and A4 PDF (with group name) | 🔜 round 4 |
+| Evaluation and A4 PDF (with group name, water / energy estimate) | ✅ ready |
+| Ready-made setup "Purr AI" for the method | ✅ ready |
 
 ## Try it
 

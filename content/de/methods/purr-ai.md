@@ -247,7 +247,7 @@ Die Methode soll nicht von Chatbots abschrecken, sondern helfen, sie zu verstehe
 
 Zum Vergleich mit einer echten KI:
 
-1. Im **Creator** drei Charakterkarten anlegen und die drei Halsbänder A, B und C als Bot-Anweisung eintragen. Als Namen zum Beispiel „Schnurr-KI A“, „B“ und „C“.
+1. **[Fertiges Setup „Schnurr-KI“ laden](#/preset/purr-ai)** – es bringt die Rollenkarte Pixel (Pronomen dey/dem) und die drei Halsbänder A, B und C als Charakterkarten mit. Im Creator dann nur noch die KI wählen. Oder selbst anlegen: drei Charakterkarten, die Halsbänder als Bot-Anweisung.
 2. Die Gruppen gestalten für jede Karte eine Katze im **Avatar-Baukasten** und stellen der echten KI dieselben Fragen aus Kartenset B.
 3. Gemeinsam vergleichen: Wo hat die echte KI so geantwortet wie die Schnurr-KI? Wo hat sie gestockt oder etwas angenommen?
 
