@@ -1,9 +1,13 @@
+/** Longest wait for an answer: slow local models get 90 seconds. */
+const WAIT_MS = 90_000;
+
 /**
  * Send the chat to an AI that speaks the OpenAI-compatible format
  * (POST <address>/chat/completions) and return its answer.
  *
  * Errors are thrown as Error with a short code in `message`:
- * "noaddress", "network", "auth", "model", "limit", "server", "empty".
+ * "noaddress", "network", "timeout", "auth", "model", "limit",
+ * "server", "empty".
  *
  * @param {object} request
  * @param {string} request.baseUrl - e.g. http://localhost:11434/v1
@@ -26,9 +30,12 @@ export async function sendChat({ baseUrl, model, key, system,
   let response;
   try {
     response = await fetch(`${baseUrl.replace(/\/+$/, "")}` +
-      "/chat/completions", { method: "POST", headers, body });
-  } catch {
-    throw new Error("network");
+      "/chat/completions", { method: "POST", headers, body,
+      signal: AbortSignal.timeout(WAIT_MS) });
+  } catch (error) {
+    // No answer in time: say so, instead of waiting forever.
+    throw new Error(error?.name === "TimeoutError" ? "timeout"
+      : "network");
   }
   if (response.status === 401 || response.status === 403) {
     throw new Error("auth");

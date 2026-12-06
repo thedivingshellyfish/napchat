@@ -18,6 +18,10 @@ All notable changes are listed here. Newest first.
   and wakes up again. The pause button stops every move.
 - Avatar builder: every chosen face is shown with its move, so the
   emotions can be tried out; a paw button pets the cat.
+- Chat: waits at most 90 s for an answer, then explains it in plain
+  language (before, a hanging AI blocked the chat).
+- The avatar's mood is found by whole words only ("cry" no longer
+  matches "crystal").
 
 ## 0.3.0 – round 3: avatar builder and built-in chat
 

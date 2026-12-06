@@ -348,6 +348,7 @@ How this file works:
 - chat.cleared: The chat is deleted.
 - chat.error.noaddress: No AI address is set. Add it in the creator, step 5.
 - chat.error.network: The AI could not be reached. Is it running? For local models: is CORS allowed? See "Which AI?".
+- chat.error.timeout: The AI took too long to answer. Try again – or a smaller model.
 - chat.error.auth: The AI said no: the API key is missing or wrong.
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.
