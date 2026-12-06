@@ -280,3 +280,14 @@
     scroll-padding-top: 13rem;
   }
 }
+
+.share-qr {
+  margin-top: 0.75rem;
+}
+
+.share-qr__code svg {
+  display: block;
+  width: 11rem;
+  height: auto;
+  border-radius: 0.4rem;
+}

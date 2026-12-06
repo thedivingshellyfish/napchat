@@ -1958,3 +1958,6 @@ pre {
     font-size: 0.85em;
   }
 }
+
+.share-qr { margin-top: 0.75rem; }
+.share-qr__code svg { display: block; width: 11rem; height: auto; border-radius: 0.4rem; }

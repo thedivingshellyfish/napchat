@@ -167,6 +167,7 @@ How this file works:
 - creator.linkCopied: The link is copied. Open it on the workshop devices.
 - creator.linkFailed: The link could not be copied.
 - creator.linkHint: The link contains the whole setup, but no background picture. It is never sent to a server.
+- creator.qrHint: Scan to open this setup on another device.
 - creator.try: Try it now
 - creator.deleteAll: Delete everything on this device
 - creator.confirmDelete: Delete the setup and all napchat settings on this device?

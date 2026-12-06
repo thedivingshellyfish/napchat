@@ -167,6 +167,7 @@ So funktioniert diese Datei:
 - creator.linkCopied: Der Link ist kopiert. Öffne ihn auf den Workshop-Geräten.
 - creator.linkFailed: Der Link ließ sich nicht kopieren.
 - creator.linkHint: Der Link enthält das ganze Setup, aber kein Hintergrundbild. Er wird nie an einen Server geschickt.
+- creator.qrHint: Scannen, um dieses Setup auf einem anderen Gerät zu öffnen.
 - creator.try: Gleich testen
 - creator.deleteAll: Alles auf diesem Gerät löschen
 - creator.confirmDelete: Setup und alle napchat-Einstellungen auf diesem Gerät löschen?

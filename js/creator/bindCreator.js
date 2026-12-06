@@ -11,6 +11,7 @@ import { applyAiPreset } from "./applyAiPreset.js";
 import { exportConfig } from "./exportConfig.js";
 import { importConfig } from "./importConfig.js";
 import { shareLink } from "./shareLink.js";
+import { qrSvg } from "../util/qrSvg.js";
 import { renderRoute } from "../router/renderRoute.js";
 import { bindCards } from "./bindCards.js";
 import { creatorState } from "./creatorState.js";
@@ -23,11 +24,21 @@ export function bindCreator() {
   const form = document.getElementById("creator");
   if (!form) return;
   const current = () => loadConfig() || makeEmptyConfig();
+  const updateQr = async () => {
+    const box = form.querySelector(".share-qr");
+    const slot = form.querySelector("[data-qr]");
+    if (!box || !slot) return;
+    const svg = qrSvg(await shareLink(current()));
+    if (!form.isConnected) return;
+    slot.innerHTML = svg;
+    box.hidden = !svg;
+  };
   const save = () => {
     // A redrawn creator has a new form: never save the old one.
     if (!form.isConnected) return;
     const ok = saveConfig(readCreatorForm(form, current()));
     showStatus(t(ok ? "creator.saved" : "creator.saveFull"));
+    updateQr();
   };
   let timer = 0;
   form.addEventListener("input", () => {
@@ -43,6 +54,7 @@ export function bindCreator() {
   bindCards(form, () => renderRoute({ force: true, focus: false }));
   form.querySelector('[data-action="import"]')
     .addEventListener("change", (event) => onImport(event.target));
+  updateQr();
 }
 
 /**

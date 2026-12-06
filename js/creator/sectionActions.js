@@ -22,6 +22,10 @@ export function sectionActions() {
       <a class="button button--try" href="#/try">${t("creator.try")}</a>
     </div>
     <p class="field-hint">${t("creator.linkHint")}</p>
+    <div class="share-qr" hidden>
+      <div class="share-qr__code" data-qr aria-hidden="true"></div>
+      <p class="field-hint">${t("creator.qrHint")}</p>
+    </div>
     <hr>
     <button type="button" class="button button--danger"
       data-action="delete-all">${t("creator.deleteAll")}</button>
