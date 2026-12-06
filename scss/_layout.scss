@@ -56,6 +56,6 @@
 .method-side {
   @media (min-width: 60rem) {
     position: sticky;
-    top: 1rem;
+    top: calc(var(--header-h, 0px) + 1rem);
   }
 }

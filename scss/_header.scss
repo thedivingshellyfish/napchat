@@ -3,11 +3,34 @@
 // ---------------------------------------------------------------
 
 // No hard line under the menu: the sky fades softly into the page.
+// The header sticks to the top, so the menu is always in reach.
+// js/app/initStickyHeader.js measures its height (--header-h) and
+// marks it with .is-stuck once the page is scrolled.
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   overflow: hidden;
   background: linear-gradient(var(--sky-top), var(--sky-bottom) 60%,
     var(--bg));
+  transition: box-shadow 0.2s ease;
+}
+
+// A soft shadow shows that the page slides under the menu.
+.site-header.is-stuck {
+  box-shadow: 0 0.5rem 1.2rem -0.9rem rgba(31, 27, 46, 0.45);
+}
+
+[data-theme="dark"] .site-header.is-stuck {
+  box-shadow: 0 0.5rem 1.2rem -0.6rem rgba(0, 0, 0, 0.8);
+}
+
+// Very low windows (phone on its side, 400 % zoom): a sticky menu
+// would cover most of the page, so it scrolls away (WCAG 1.4.10).
+@media (max-height: 30rem) {
+  .site-header {
+    position: relative;
+  }
 }
 
 .header-inner {
@@ -19,7 +42,8 @@
   gap: 0.75rem 1.5rem;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 1.6rem var(--space) 3rem;
+  // Less space below than before: the menu now stays on screen.
+  padding: 1rem var(--space) 1.5rem;
 }
 
 // Logo: "napchat" with a slanted, coloured "h"
@@ -155,13 +179,28 @@ html:not(.motion-paused) .icon-play {
 }
 
 // Small screens: logo and buttons in one row, the menu below.
+// The menu stays one line and can be swiped sideways, so the sticky
+// header stays low.
 @media (max-width: 47.99rem) {
   .header-inner {
-    padding-bottom: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    row-gap: 0.4rem;
   }
 
   .main-nav {
     order: 3;
     width: 100%;
+    overflow-x: auto;
+  }
+
+  .main-nav ul {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .main-nav a {
+    padding-inline: 0.4rem;
+    white-space: nowrap;
   }
 }

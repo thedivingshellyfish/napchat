@@ -2,6 +2,14 @@
 
 All notable changes are listed here. Newest first.
 
+## Unreleased
+
+- The menu stays at the top while you scroll (sticky header). Headings
+  you jump to and focused things are never hidden behind it
+  (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).
+- Small screens: the menu is one line that can be swiped; the
+  jellyfish no longer covers the language buttons.
+
 ## 0.3.0 – round 3: avatar builder and built-in chat
 
 - Avatar builder: fur, pattern, eyes, nose, face and 17 extras (hats,

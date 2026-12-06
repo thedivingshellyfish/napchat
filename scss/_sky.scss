@@ -97,6 +97,24 @@
   75% { transform: translateY(-3px) rotate(0deg) scale(1.04, 0.96); }
 }
 
+// Small screens: the jellyfish swims at the end of the menu row, so
+// it never covers the language buttons (WCAG 2.5.8 target spacing).
+@media (max-width: 47.99rem) {
+  .jelly-link {
+    top: auto;
+    right: 0.5rem;
+    bottom: 0.4rem;
+    width: 2.4rem;
+    min-height: 2.4rem;
+  }
+
+  // Room for the jellyfish (overflow scrolls under padding,
+  // so a smaller width is used instead).
+  .main-nav {
+    width: calc(100% - 2.9rem);
+  }
+}
+
 [data-theme="dark"] .jelly-link .jelly-svg {
   filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 14px #a78bfa);
 }
