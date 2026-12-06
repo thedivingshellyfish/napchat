@@ -204,29 +204,119 @@ html:not(.motion-paused) .icon-play {
   display: none;
 }
 
-// Small screens: logo and buttons in one row, the menu below.
-// The menu stays one line and can be swiped sideways, so the sticky
-// header stays low.
+// The page you are on is marked in the menu.
+.main-nav a[aria-current="page"] {
+  background: var(--chip-bg);
+  color: var(--accent);
+}
+
+// Wide screens: the menu panel is just a row (no own box), and the
+// "Menu" button is not needed.
+.site-menu {
+  display: contents;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+// Phones: logo left, one small "Menu" button right. The button
+// opens a card under the header with the links and the buttons
+// (js/app/initMenu.js). The header stays low and calm.
 @media (max-width: 47.99rem) {
   .header-inner {
+    flex-wrap: nowrap;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
-    row-gap: 0.4rem;
   }
 
-  .main-nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+    padding: 0 1rem 0 0.85rem;
+    color: var(--text);
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--chip-bg);
+    }
+  }
+
+  // Three lines that turn into an "×" when the menu is open.
+  .menu-icon {
+    display: grid;
+    gap: 3px;
+    width: 1.1rem;
+
+    i {
+      display: block;
+      height: 2.5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+  }
+
+  .menu-open .menu-icon {
+    i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    i:nth-child(2) { opacity: 0; }
+    i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  }
+
+  .site-menu {
+    display: none;
+  }
+
+  // Fixed, so the header's hidden overflow does not cut it off.
+  .menu-open .site-menu {
+    position: fixed;
+    top: calc(var(--header-h, 4rem) - 0.25rem);
+    right: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    display: grid;
+    gap: 0.75rem;
+    max-height: calc(100dvh - var(--header-h, 4rem) - 0.5rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: 0 1rem 2rem -1rem rgba(31, 27, 46, 0.45);
+    animation: menu-in 0.18s ease-out;
   }
 
   .main-nav ul {
-    flex-wrap: nowrap;
-    gap: 0;
+    display: grid;
+    gap: 0.15rem;
   }
 
   .main-nav a {
-    padding-inline: 0.4rem;
-    white-space: nowrap;
+    display: block;
+    padding: 0.7rem 1rem;
+    font-size: 1.1rem;
+    border-radius: 1rem;
   }
+
+  // The buttons sit centred below the links.
+  .site-menu .controls {
+    justify-self: center;
+    margin: 0;
+  }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-0.4rem); }
 }

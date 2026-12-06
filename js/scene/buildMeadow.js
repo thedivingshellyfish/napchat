@@ -3,6 +3,7 @@ import { catButton } from "./catButton.js";
 import { catAction } from "./catAction.js";
 import { drawMeadow } from "./drawMeadow.js";
 import { startWandering } from "./startWandering.js";
+import { startJelly } from "./startJelly.js";
 
 /** Sleepy "zzz" next to each night cat (decoration only). */
 const ZZZ = '<span class="cat-zzz" aria-hidden="true">z<i>z</i><b>z</b>' +
@@ -13,6 +14,7 @@ const ZZZ = '<span class="cat-zzz" aria-hidden="true">z<i>z</i><b>z</b>' +
  *
  * Day: the cats wander around at random (startWandering).
  * Night: they sleep and cuddle.
+ * The jellyfish swims above them and plays with them (startJelly).
  * Both sets exist; CSS shows the one that fits the theme, so hidden
  * cats cannot be reached by keyboard either.
  * Call again after a language change (cat names in labels).
@@ -35,4 +37,5 @@ export function buildMeadow() {
     button.addEventListener("click", () => catAction(button));
   }
   startWandering();
+  startJelly();
 }

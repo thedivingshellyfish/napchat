@@ -22,10 +22,10 @@ How this file works:
 - nav.creator: Creator
 - nav.play: Play
 - nav.about: About
+- nav.menu: Menu
 - lang.label: Language
 - theme.toggle: Night mode (the cat sleeps)
 - motion.toggle: Pause animations
-- sky.jellyLink: jellyqda – the home of the glowing jellyfish
 
 ## Footer
 

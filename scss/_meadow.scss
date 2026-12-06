@@ -186,3 +186,45 @@
   font-size: 1.2rem;
   animation: float-z 3s ease-in-out infinite;
 }
+
+// The jellyqda jellyfish swims over the meadow (js/scene/startJelly.js
+// moves it with `transform`). It never blocks a click on a cat.
+.meadow-jelly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 3rem;
+  pointer-events: none;
+  will-change: transform;
+
+  .jelly-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: jelly-float 6s ease-in-out infinite;
+    transform-origin: 50% 30%;
+  }
+}
+
+// A little squish when it touches a cat.
+.meadow-jelly.is-booping .jelly-svg {
+  animation: jelly-boop 0.6s ease-out;
+}
+
+@keyframes jelly-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
+  25% { transform: translateY(-5px) rotate(0deg) scale(0.96, 1.05); }
+  50% { transform: translateY(-8px) rotate(3deg) scale(1, 1); }
+  75% { transform: translateY(-3px) rotate(0deg) scale(1.04, 0.96); }
+}
+
+@keyframes jelly-boop {
+  30% { transform: scale(1.18, 0.82); }
+  60% { transform: scale(0.92, 1.1); }
+}
+
+// At night it glows.
+[data-theme="dark"] .meadow-jelly .jelly-svg {
+  filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 14px #a78bfa);
+}

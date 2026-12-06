@@ -16,7 +16,7 @@ index.html ── lädt css/main.css und js/app/main.js
    ├── js/router/            der Teil nach „#“ bestimmt die Seite
    ├── js/views/             jede Seite ist eine Funktion, die HTML liefert
    ├── js/markdown/          kleiner, sicherer Markdown-Renderer
-   ├── js/scene/             Himmel (Wolken, Sterne, Qualle), Wiese
+   ├── js/scene/             Himmel (Wolken, Sterne), Wiese (Katzen, Qualle)
    ├── js/cat/               Katzen-Zeichnungen als SVG, in Teilen
    ├── js/live/              lebendiger Avatar: blinzeln, schauen, schnurren
    ├── js/report/            Auswertung: zählen, Fußabdruck, drucken

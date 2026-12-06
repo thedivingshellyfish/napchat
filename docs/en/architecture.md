@@ -16,7 +16,7 @@ index.html ── loads css/main.css and js/app/main.js
    ├── js/router/            the part after "#" decides the page
    ├── js/views/             each page is one function returning HTML
    ├── js/markdown/          small, safe Markdown renderer
-   ├── js/scene/             sky (clouds, stars, jellyfish), meadow
+   ├── js/scene/             sky (clouds, stars), meadow (cats, jellyfish)
    ├── js/cat/               cat drawings as SVG, in parts
    ├── js/live/              live avatar: blink, look, pet, sleep
    ├── js/report/            evaluation: counts, footprint, print

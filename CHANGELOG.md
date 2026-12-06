@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Jellyfish moved to the footer:** it no longer sits in the menu.
+  It swims over the meadow, follows the pointer while it is in the
+  footer (on phones: where you tap), and when it touches a cat, the
+  cat does a little trick. Decoration only (no link, hidden from
+  screen readers); still when animations are paused.
+- **Phone menu:** logo left, one small "Menu" button right. It opens
+  a card with the links and the language / day-night / pause
+  buttons; Escape, a click outside or a chosen link closes it.
+- **Current page marked** in the menu (`aria-current="page"`).
 - **The Purr AI split into three methods**, each with its own
   reflection: "The Purr AI" (base game, word by word), "Three Bowls"
   (system prompt rounds) and "The Rainbow Basket" (hallucinations

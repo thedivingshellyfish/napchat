@@ -9,6 +9,7 @@ import { buildSky } from "../scene/buildSky.js";
 import { buildMeadow } from "../scene/buildMeadow.js";
 import { initSkipLink } from "./initSkipLink.js";
 import { initStickyHeader } from "./initStickyHeader.js";
+import { initMenu } from "./initMenu.js";
 import { initPrintButtons } from "./initPrintButtons.js";
 import { updateExternalLinks } from "./updateExternalLinks.js";
 import { startRouter } from "../router/startRouter.js";
@@ -32,6 +33,7 @@ async function main() {
   initLanguageButtons();
   initSkipLink();
   initStickyHeader();
+  initMenu();
   initPrintButtons();
   updateExternalLinks();
   buildSky();
