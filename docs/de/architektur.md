@@ -78,6 +78,20 @@ importiert werden.
 damit die Seite ohne Build läuft. Alle Farben sind CSS-Variablen in
 `_tokens.scss`, mit einem dunklen Satz für `[data-theme="dark"]`.
 
+## Schneller Start
+
+- Eine Funktion pro Datei heißt: etwa 200 kleine JavaScript-Dateien.
+  Damit der Browser sie nicht nacheinander findet, listet
+  `tools/build_preload.py` alle in `index.html` (`modulepreload`); die
+  CI prüft, dass die Liste aktuell ist.
+- `js/app/earlyStart.js` ist ein winziges klassisches Skript, das vor
+  dem ersten Bild läuft: Es setzt Tag/Nacht, pausierte Animationen
+  und die Sprache aus der gespeicherten Wahl und versteckt die
+  Menü-Wörter, bis sie übersetzt sind. Kein weißes Aufblitzen, keine
+  englischen Wörter.
+- Dauert der Start trotzdem länger als eine halbe Sekunde, steht da
+  „napchat wacht auf …“.
+
 ## Speicher
 
 Nur `localStorage`, Schlüssel mit `napchat.` davor (siehe

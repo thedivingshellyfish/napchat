@@ -66,6 +66,7 @@ design/             source drawings (not loaded by the page)
 ```bash
 pip install libsass             # once, for the SCSS build
 python3 tools/build_css.py      # SCSS → css/main.css
+python3 tools/build_preload.py  # JS file list in index.html
 python3 tools/check_lines.py    # max. 80 characters per line
 python3 tools/check_i18n.py     # all languages complete
 ```

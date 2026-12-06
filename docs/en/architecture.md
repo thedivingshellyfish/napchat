@@ -84,6 +84,19 @@ other schemes than http, https and mailto (e.g. `javascript:`) become
 page runs without a build. All colours are CSS variables in
 `_tokens.scss`, with a dark set for `[data-theme="dark"]`.
 
+## Fast start
+
+- One function per file means about 200 small JavaScript files. So
+  the browser does not find them one after another,
+  `tools/build_preload.py` lists them all in `index.html`
+  (`modulepreload`); the CI checks that the list is up to date.
+- `js/app/earlyStart.js` is a tiny classic script that runs before
+  the first paint: it sets day/night, paused animations and the
+  language from the saved choice, and hides the menu words until
+  they are translated. No flash of a white page or English words.
+- If the start still takes longer than half a second, the page says
+  "napchat is waking up …".
+
 ## Storage
 
 Only `localStorage`, keys prefixed with `napchat.` (see the privacy
