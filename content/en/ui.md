@@ -62,11 +62,16 @@ How this file works:
 - home.docTitle: Chatbots, bias and diversity
 - home.title: Chat with bots. Understand bots. Build fairer bots.
 - home.lead: napchat helps you run playful workshops about chatbots and AI – with a focus on diversity and queer-friendly perspectives. Everything runs in your browser. Nothing is tracked.
-- home.ctaMethods: Try a method
-- home.ctaCreator: Open the creator
+- home.pathsTitle: Where do you want to start?
+- home.path.methods.title: Plan a workshop
+- home.path.methods.text: Read, download or print ready-made methods.
+- home.path.try.title: Try it now
+- home.path.try.text: Load the Purr AI with one click and play with three bots.
+- home.path.creator.title: Build your own cards
+- home.path.creator.text: Write the role card and your own character cards in the creator.
 - home.stepsTitle: How a napchat workshop works
 - home.step.create.title: Create
-- home.step.create.text: In the creator you choose a method and write the role card and your character cards (1 to 10). They become the instructions for the chatbot.
+- home.step.create.text: In the creator you write the role card and your character cards (1 to 10) – or you load a ready-made setup. They become the instructions for the chatbot.
 - home.step.share.title: Share
 - home.step.share.text: Export the setup as a file or QR code and load it on the workshop devices.
 - home.step.play.title: Play
@@ -76,6 +81,8 @@ How this file works:
 - home.methodsTitle: Ready-made methods
 - home.methodsLead: Methods you can use right away: a workshop day and a short game. Read, download or print them.
 - home.openMethod: Open method
+- home.setupLink: Load the ready-made setup
+- home.methodsFailed: The methods could not be loaded right now. Please reload the page. If that does not help, you find them in the content/ folder on GitHub.
 - home.promiseTitle: Information for you
 - home.promise.local: napchat runs in your browser. Your settings stay on your device.
 - home.promise.noTracking: No trackers, no cookies, no external fonts, no ads.

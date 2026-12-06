@@ -56,16 +56,24 @@
   50% { opacity: 1; }
 }
 
+// The moon stays in the free space left of the logo, so no button
+// covers it. Where that space is too small, only the stars show.
 .moon {
   position: absolute;
   top: 18%;
-  right: 22%;
+  left: calc((100% - var(--max)) / 2 - 3.4rem);
   width: 2.6rem;
   height: 2.6rem;
   border-radius: 50%;
   // A crescent: the shadow cuts the round moon.
   box-shadow: inset -0.7rem 0.15rem 0 0 #fff2b3;
   transform: rotate(-20deg);
+}
+
+@media (max-width: 80rem) {
+  .moon {
+    display: none;
+  }
 }
 
 // The jellyqda jellyfish is a real link. The link box stays where it

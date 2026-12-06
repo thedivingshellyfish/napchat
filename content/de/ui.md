@@ -62,11 +62,16 @@ So funktioniert diese Datei:
 - home.docTitle: Chatbots, Bias und Vielfalt
 - home.title: Mit Bots chatten. Bots verstehen. Fairere Bots bauen.
 - home.lead: napchat hilft dir, spielerische Workshops zu Chatbots und KI durchzuführen – mit Blick auf Vielfalt und queerfreundliche Perspektiven. Alles läuft in deinem Browser. Nichts wird getrackt.
-- home.ctaMethods: Methode ausprobieren
-- home.ctaCreator: Creator öffnen
+- home.pathsTitle: Wo möchtest du anfangen?
+- home.path.methods.title: Workshop planen
+- home.path.methods.text: Fertige Methoden lesen, herunterladen oder ausdrucken.
+- home.path.try.title: Gleich ausprobieren
+- home.path.try.text: Die Schnurr-KI mit einem Klick laden und mit drei Bots spielen.
+- home.path.creator.title: Eigene Karten bauen
+- home.path.creator.text: Im Creator die Rollenkarte und eigene Charakterkarten schreiben.
 - home.stepsTitle: So läuft ein napchat-Workshop
 - home.step.create.title: Erstellen
-- home.step.create.text: Im Creator wählst du eine Methode und schreibst die Rollenkarte und deine Charakterkarten (1 bis 10). Daraus werden die Anweisungen für den Chatbot.
+- home.step.create.text: Im Creator schreibst du die Rollenkarte und deine Charakterkarten (1 bis 10) – oder du lädst ein fertiges Setup. Daraus werden die Anweisungen für den Chatbot.
 - home.step.share.title: Teilen
 - home.step.share.text: Exportiere das Setup als Datei oder QR-Code und lade es auf die Workshop-Geräte.
 - home.step.play.title: Spielen
@@ -76,6 +81,8 @@ So funktioniert diese Datei:
 - home.methodsTitle: Fertige Methoden
 - home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und ein kurzes Spiel. Lesen, herunterladen oder ausdrucken.
 - home.openMethod: Methode öffnen
+- home.setupLink: Fertiges Setup laden
+- home.methodsFailed: Die Methoden konnten gerade nicht geladen werden. Bitte lade die Seite neu. Hilft das nicht, findest du sie im Ordner content/ auf GitHub.
 - home.promiseTitle: Informationen für dich
 - home.promise.local: napchat läuft in deinem Browser. Deine Einstellungen bleiben auf deinem Gerät.
 - home.promise.noTracking: Keine Tracker, keine Cookies, keine externen Schriften, keine Werbung.

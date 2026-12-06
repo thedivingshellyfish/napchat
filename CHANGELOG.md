@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Bug fixed: methods were missing on GitHub Pages.** Pages ran
+  Jekyll, which turns Markdown files with front matter into HTML, so
+  the method files were not found. An empty `.nojekyll` file turns
+  Jekyll off. If methods still cannot load, the start page now says
+  so instead of showing an empty list.
+- Start page in a clearer order: welcome, then "Where do you want to
+  start?" (plan a workshop / try it now / build your own cards), then
+  the methods, then how a workshop works. A method with a ready-made
+  setup shows a "Load the ready-made setup" button.
+- Header: language, day/night and pause sit together in one panel.
+  The moon moved to the free space left of the logo, so no button
+  covers it (on narrow screens only the stars show).
 - **Evaluation** after the chat (switch on "evaluation" in the
   creator): words and messages of group and bot as bars, longest
   prompt, questions of the bot, flattery words, most used words,
