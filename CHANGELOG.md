@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Evaluation** after the chat (switch on "evaluation" in the
+  creator): words and messages of group and bot as bars, longest
+  prompt, questions of the bot, flattery words, most used words,
+  mood course of the avatar, and a rough water and energy estimate
+  as a range with sources (it may be far off; local models use
+  your own power). A short reflection (group name, 5 questions,
+  notes) stays in the tab. "Print / PDF" makes an A4 page, with the
+  chat if wanted. Nothing leaves the device.
+- **Ready-made setup "Purr AI"** (`#/preset/purr-ai`): role card
+  Pixel (they/them) and three character cards with the collars A, B
+  and C from the method. One click loads it into the creator (with a
+  warning if a setup is already there).
 - The menu stays at the top while you scroll (sticky header). Headings
   you jump to and focused things are never hidden behind it
   (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).

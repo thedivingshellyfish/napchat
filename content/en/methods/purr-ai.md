@@ -249,7 +249,7 @@ The method should not scare people away from chatbots, but help them understand 
 
 To compare with a real AI:
 
-1. In the **creator**, add three character cards and enter the three collars A, B and C as bot instructions. Name them for example "Purr AI A", "B" and "C".
+1. **[Load the ready-made setup "Purr AI"](#/preset/purr-ai)** – it brings the role card Pixel (pronouns they/them) and the three collars A, B and C as character cards. Then just choose the AI in the creator. Or build it yourself: three character cards with the collars as bot instructions.
 2. The groups design a cat for each card in the **avatar builder** and ask the real AI the same questions from card set B.
 3. Compare together: where did the real AI answer like the Purr AI? Where did it get stuck or assume something?
 

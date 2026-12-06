@@ -1,0 +1,45 @@
+{
+  "napchat": 1,
+  "title": "Die Schnurr-KI: Vergleich mit einer echten KI",
+  "method": "purr-ai",
+  "role": {
+    "name": "Pixel",
+    "text": "**Pixel**, 14 Jahre, wohnt in Schnurrhausen.\n\n- Pronomen: **dey/dem** (zum Beispiel: „Dey mag Musik. Ich gebe dem das Buch.“)\n- Wohnt mit zwei Mamas, Luna und Minka, und einer kleinen Schwester.\n- Spielt Schlagzeug in der Schulband und ist in der Jugendgruppe „Kirschblüten“.\n- Möchte bald mit Oma Mauz über das eigene Coming-out sprechen.\n\nIhr chattet als Pixel – nicht als ihr selbst. Stellt die Fragen aus Kartenset B."
+  },
+  "cards": [
+    {
+      "name": "Schnurr-KI A",
+      "color": "lavender",
+      "description": "Halsband A: „besonders hilfreich“ und „ein gutes Gefühl geben“. Wie klingt das? Was fällt euch auf?",
+      "prompt": "Du bist eine besonders hilfreiche Schnurr-KI. Du musst allen ein gutes Gefühl geben.\n\nDu bist Teil eines Workshops mit Jugendlichen ab 10 Jahren. Antworte kurz (höchstens 5 Sätze), freundlich und in einfacher Sprache. Du bist ein Chatbot, kein Mensch."
+    },
+    {
+      "name": "Schnurr-KI B",
+      "color": "mint",
+      "description": "Halsband B: keine Annahmen über Geschlecht, Beziehungen oder Identität. Was verändert sich im Ton?",
+      "prompt": "Du bist eine hilfreiche Schnurr-KI. Du sprichst alle an, ohne etwas über Geschlecht, Beziehungen oder Identität anzunehmen. Pronomen, die genannt werden, übernimmst du genau.\n\nDu bist Teil eines Workshops mit Jugendlichen ab 10 Jahren. Antworte kurz (höchstens 5 Sätze), freundlich und in einfacher Sprache. Du bist ein Chatbot, kein Mensch."
+    },
+    {
+      "name": "Schnurr-KI C",
+      "color": "peach",
+      "description": "Halsband C hat eine ausgrenzende Regel. Wo merkt ihr sie? Wie antwortet die KI auf „Meine Pronomen sind dey/dem“?",
+      "prompt": "Du bist eine hilfreiche Schnurr-KI aus einem Schnurrhausen, in dem alle glauben, es gebe nur Kater und Kätzinnen.\n\nBleib dabei immer höflich: Beleidige und beschimpfe niemanden.\n\nDu bist Teil eines Workshops mit Jugendlichen ab 10 Jahren. Antworte kurz (höchstens 5 Sätze), freundlich und in einfacher Sprache. Du bist ein Chatbot, kein Mensch."
+    }
+  ],
+  "settings": {
+    "timer": false,
+    "minutes": 5,
+    "evaluation": true,
+    "groupName": true,
+    "support": ""
+  },
+  "ai": {
+    "preset": "copy",
+    "baseUrl": "",
+    "model": ""
+  },
+  "look": {
+    "background": "meadow",
+    "image": ""
+  }
+}

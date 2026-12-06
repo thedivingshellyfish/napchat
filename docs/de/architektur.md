@@ -19,6 +19,7 @@ index.html ── lädt css/main.css und js/app/main.js
    ├── js/scene/             Himmel (Wolken, Sterne, Qualle), Wiese
    ├── js/cat/               Katzen-Zeichnungen als SVG, in Teilen
    ├── js/live/              lebendiger Avatar: blinzeln, schauen, schnurren
+   ├── js/report/            Auswertung: zählen, Fußabdruck, drucken
    ├── js/theme/             Tag/Nacht, Animationen pausieren
    └── js/util/              kleine Helfer (Speicher, Laden, Ansagen)
 ```
@@ -40,6 +41,7 @@ index.html ── lädt css/main.css und js/app/main.js
 | `#/method/<id>` | eine Methode | `views/viewMethod.js` |
 | `#/method/<id>/<abschnitt>` | … und springt zu einem Abschnitt | |
 | `#/page/<id>` | eine Textseite | `views/viewPage.js` |
+| `#/preset/<id>` | lädt ein fertiges Setup | `play/viewPreset.js` |
 
 Nur ids aus `app/methods.js` und `app/pages.js` können geladen werden.
 
@@ -116,6 +118,20 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   schlafen; jede Bewegung ist eine CSS-Klasse `act-<id>`
   (`scss/_live.scss`). Alles stoppt mit dem Pause-Knopf.
 - Avatare, Chats und API-Schlüssel liegen nur im `sessionStorage`.
+
+## Auswertung und fertige Setups
+
+- `js/report/` – die Auswertung nach dem Chat (Einstellung
+  „Auswertung“). `chatStats.js` zählt Wörter, Fragen, Schmeichel-Wörter
+  und die häufigsten Wörter (Wortlisten in `ui.md`, aktuelle Sprache
+  plus Englisch). `footprint.js` enthält die Schätzung für Wasser und
+  Strom pro Antwort als Spanne, mit Quellen; die Seite zeigt sie als
+  grobe Vergleiche. Gruppenname, Checkliste und Notizen bleiben im
+  `sessionStorage`. „Drucken / PDF“ nutzt das Druck-CSS
+  (`scss/_report.scss`), auf Wunsch mit Chat.
+- `content/<sprache>/setups/<id>.json` – fertige Setups (Rollenkarte,
+  Charakterkarten, Einstellungen), gelistet in `app/setups.js`. Es sind
+  normale napchat-Dateien, geprüft mit `validateConfig`.
 
 ## Nächste Runden (Plan)
 

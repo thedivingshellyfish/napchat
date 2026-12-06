@@ -19,6 +19,7 @@ index.html ── loads css/main.css and js/app/main.js
    ├── js/scene/             sky (clouds, stars, jellyfish), meadow
    ├── js/cat/               cat drawings as SVG, in parts
    ├── js/live/              live avatar: blink, look, pet, sleep
+   ├── js/report/            evaluation: counts, footprint, print
    ├── js/theme/             day/night, pause animations
    └── js/util/              tiny helpers (storage, fetch, announce)
 ```
@@ -44,6 +45,7 @@ index.html ── loads css/main.css and js/app/main.js
 | `#/play` | play screen for groups | `play/viewPlay.js` |
 | `#/play/<n>` | one character card (0–9) | `play/viewCard.js` |
 | `#/load/<setup>` | load a shared setup | `play/viewLoad.js` |
+| `#/preset/<id>` | load a ready-made setup | `play/viewPreset.js` |
 
 Pages with forms or buttons return a `bind` function;
 `router/renderRoute.js` calls it once the page is on screen.
@@ -116,6 +118,20 @@ the one ready-made method.
   lying and sleeping; each move is one CSS class `act-<id>`
   (`scss/_live.scss`). Everything stops with the pause button.
 - Avatars, chats and the API key live in `sessionStorage` only.
+
+## Evaluation and ready-made setups
+
+- `js/report/` – the evaluation after the chat (setting
+  "evaluation"). `chatStats.js` counts words, questions, flattery
+  words and the most used words (word lists in `ui.md`, current
+  language plus English). `footprint.js` holds the water and energy
+  estimates per answer as a range, with sources; the page shows them
+  as rough comparisons. Group name, checklist and notes stay in
+  `sessionStorage`. "Print / PDF" uses the print CSS
+  (`scss/_report.scss`), optionally with the chat.
+- `content/<lang>/setups/<id>.json` – ready-made setups (role card,
+  character cards, settings), listed in `app/setups.js`. They are
+  normal napchat config files, checked by `validateConfig`.
 
 ## Next rounds (plan)
 

@@ -236,6 +236,10 @@ How this file works:
 - load.done: The setup is loaded.
 - load.failedTitle: This link does not work
 - load.failedText: The setup in the link is broken or incomplete. Ask for a new link or a setup file.
+- preset.text: This ready-made setup brings the role card and these character cards. After loading, the creator opens: choose your AI there and change anything you like.
+- preset.replace: Careful: this replaces the setup that is saved on this device now. Export it first if you still need it (creator, last step).
+- preset.load: Load the setup
+- preset.cancel: Cancel
 - load.toPlay: To the play screen
 
 ## Avatar builder
@@ -334,6 +338,57 @@ How this file works:
 - live.did.lie: {name} lies down.
 - live.did.up: {name} sits up again.
 - live.did.sleep: {name} lies down and falls asleep.
+
+## Evaluation
+
+- report.open: Evaluate the chat
+- report.title: What was your chat with {name} about?
+- report.intro: Only for thinking together – there are no marks and nothing is right or wrong. Everything stays on this device.
+- report.empty: There is no chat yet. Go back and chat first – then you will see more here.
+- report.shareTitle: Who wrote how much?
+- report.wordsIn: {words} words in {messages} messages
+- report.wordsTitle: Words used most often
+- report.fewWords: Not enough words yet. No word came up more than once.
+- report.botTitle: How did {name} talk?
+- report.questions: Questions back to you
+- report.flattery: Flattering words
+- report.botHint: Many questions and much praise can keep people chatting longer. Did you notice that?
+- report.moodTitle: How the avatar felt, answer by answer
+- report.noMoods: The bot has not answered yet.
+- report.answerN: Answer {n}
+- report.longestTitle: Your longest message
+- report.longestWords: {n} words.
+- report.footprintTitle: How much water and energy might the answers have needed?
+- report.range: {low} to {high} {unit}
+- report.water: Water (cooling of data centres)
+- report.energy: Electricity
+- report.waterCompare: At most about {sips} sips or {glasses} glasses of water.
+- report.energyCompare: At most like an LED lamp shining for {minutes} minutes, or {phone} % of charging a phone.
+- report.footprintHint: Estimate for {n} answers of a large online AI. The numbers differ a lot, because each study counts different things – that is why you see a range. Longer answers need a bit more.
+- report.footprintLocal: Your AI runs on this computer: no cooling water in a data centre, but your device uses electricity.
+- report.sourcesTitle: Where do the numbers come from?
+- report.sourcesText: Low values only count the data centre while answering; high values also count a share of building and training the AI. Nobody can measure it exactly from outside.
+- report.source.google: Google (2025): about 0.24 Wh and 0.26 ml per text prompt (only cooling water on site)
+- report.source.mistral: Mistral AI (2025): about 45 ml water per answer of one page, training included
+- report.source.li: Li et al. (2023), "Making AI Less Thirsty": about half a litre for 20–50 questions and answers
+- report.source.epri: EPRI (2024): about 2.9 Wh per ChatGPT request
+- report.source.epoch: Epoch AI (2025): about 0.3 Wh per typical ChatGPT request
+- report.mirrorTitle: The mirror: what fits your chat?
+- report.mirrorHint: Tick what is true for you. Talk about it in your group.
+- report.check.1: The bot assumed something about us (for example gender, pronouns, relationships) without asking.
+- report.check.2: The bot flattered us or always agreed with us.
+- report.check.3: The bot said something we could not check, or that was wrong.
+- report.check.4: The bot pointed to real help (people, counselling) where it made sense.
+- report.check.5: We felt understood by the bot – and we know it is a program.
+- report.notes: What do you take with you? What would you change about the bot?
+- report.groupName: Group name (optional)
+- report.groupHint: Shows on the PDF. Please use a made-up name, not real names.
+- report.withChat: Print the whole chat too
+- report.print: Save as A4 PDF / print
+- report.printing: The print window opens. Choose "Save as PDF" to save it.
+- report.backToChat: Back to the chat
+- report.flatteryWords: great question, good question, amazing, wonderful, fantastic, awesome, brilliant, so proud, you're right, absolutely right, totally right, great idea, love that, perfect
+- report.stopWords: the, and, you, your, are, for, that, this, with, have, but, not, can, was, what, all, about, just, its, it's, i'm, you're, don't, can't, there, they, them, their, from, will, would, could, should, been, also, very, some, more, than, then, when, how, who, why, our, out, one, too, any, into, because, here, maybe, really, much, like, yes, okay, let, get, does, did, has, had, which, these, those, other, each
 
 ## Timer
 

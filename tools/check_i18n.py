@@ -24,9 +24,10 @@ def ui_keys(lang):
 
 
 def files(lang):
-    """Return all Markdown files of one language, as relative paths."""
+    """Return all Markdown and JSON files of one language (relative)."""
     base = CONTENT / lang
-    return {p.relative_to(base) for p in base.rglob("*.md")}
+    found = [*base.rglob("*.md"), *base.rglob("*.json")]
+    return {p.relative_to(base) for p in found}
 
 
 def main():

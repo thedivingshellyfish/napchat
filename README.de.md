@@ -31,7 +31,8 @@ Perspektiven.
 | Optionaler Gestaltungs-Timer | ✅ fertig |
 | Eingebauter Chat (lokales Modell / EU-API / Copy & Paste), Avatar reagiert | ✅ fertig |
 | Chat (Markdown) und Avatar (SVG) speichern | ✅ fertig |
-| Auswertung und A4-PDF (mit Gruppenname) | 🔜 Runde 4 |
+| Auswertung und A4-PDF (mit Gruppenname, Wasser-/Strom-Schätzung) | ✅ fertig |
+| Fertiges Setup „Schnurr-KI“ zur Methode | ✅ fertig |
 
 ## Ausprobieren
 

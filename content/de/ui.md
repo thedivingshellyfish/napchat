@@ -236,6 +236,10 @@ So funktioniert diese Datei:
 - load.done: Das Setup ist geladen.
 - load.failedTitle: Dieser Link funktioniert nicht
 - load.failedText: Das Setup im Link ist kaputt oder unvollständig. Frag nach einem neuen Link oder einer Setup-Datei.
+- preset.text: Dieses fertige Setup bringt die Rollenkarte und diese Charakterkarten mit. Nach dem Laden öffnet sich der Creator: Wählt dort eure KI und ändert, was ihr möchtet.
+- preset.replace: Achtung: Das ersetzt das Setup, das gerade auf diesem Gerät gespeichert ist. Exportiert es vorher, wenn ihr es noch braucht (Creator, letzter Schritt).
+- preset.load: Setup laden
+- preset.cancel: Abbrechen
 - load.toPlay: Zum Spielbildschirm
 
 ## Avatar-Baukasten
@@ -334,6 +338,57 @@ So funktioniert diese Datei:
 - live.did.lie: {name} legt sich hin.
 - live.did.up: {name} setzt sich wieder auf.
 - live.did.sleep: {name} legt sich hin und schläft ein.
+
+## Auswertung
+
+- report.open: Chat auswerten
+- report.title: Worum ging es in eurem Chat mit {name}?
+- report.intro: Nur zum gemeinsamen Nachdenken – es gibt keine Noten, nichts ist richtig oder falsch. Alles bleibt auf diesem Gerät.
+- report.empty: Es gibt noch keinen Chat. Geht zurück und chattet zuerst – dann seht ihr hier mehr.
+- report.shareTitle: Wer hat wie viel geschrieben?
+- report.wordsIn: {words} Wörter in {messages} Nachrichten
+- report.wordsTitle: Diese Wörter kamen am häufigsten vor
+- report.fewWords: Noch zu wenig Text. Kein Wort kam mehr als einmal vor.
+- report.botTitle: Wie hat {name} geredet?
+- report.questions: Rückfragen an euch
+- report.flattery: Schmeichel-Wörter
+- report.botHint: Viele Rückfragen und viel Lob können dafür sorgen, dass Menschen länger chatten. Ist euch das aufgefallen?
+- report.moodTitle: So hat sich der Avatar gefühlt, Antwort für Antwort
+- report.noMoods: Der Bot hat noch nicht geantwortet.
+- report.answerN: Antwort {n}
+- report.longestTitle: Eure längste Nachricht
+- report.longestWords: {n} Wörter.
+- report.footprintTitle: Wie viel Wasser und Strom könnten die Antworten gebraucht haben?
+- report.range: {low} bis {high} {unit}
+- report.water: Wasser (Kühlung von Rechenzentren)
+- report.energy: Strom
+- report.waterCompare: Höchstens etwa {sips} Schlucke oder {glasses} Gläser Wasser.
+- report.energyCompare: Höchstens so viel wie eine LED-Lampe in {minutes} Minuten, oder {phone} % einer Handy-Ladung.
+- report.footprintHint: Schätzung für {n} Antworten einer großen Online-KI. Die Zahlen gehen weit auseinander, weil jede Studie anderes mitzählt – darum seht ihr eine Spanne. Längere Antworten brauchen etwas mehr.
+- report.footprintLocal: Eure KI läuft auf diesem Computer: kein Kühlwasser im Rechenzentrum, aber euer Gerät braucht Strom.
+- report.sourcesTitle: Woher kommen die Zahlen?
+- report.sourcesText: Niedrige Werte zählen nur das Rechenzentrum beim Antworten; hohe Werte zählen auch einen Teil vom Bauen und Trainieren der KI mit. Genau messen kann das von außen niemand.
+- report.source.google: Google (2025): etwa 0,24 Wh und 0,26 ml pro Text-Anfrage (nur Kühlwasser vor Ort)
+- report.source.mistral: Mistral AI (2025): etwa 45 ml Wasser pro Antwort von einer Seite, mit Training
+- report.source.li: Li u. a. (2023), „Making AI Less Thirsty“: etwa ein halber Liter für 20–50 Fragen und Antworten
+- report.source.epri: EPRI (2024): etwa 2,9 Wh pro ChatGPT-Anfrage
+- report.source.epoch: Epoch AI (2025): etwa 0,3 Wh pro typischer ChatGPT-Anfrage
+- report.mirrorTitle: Der Spiegel: Was passt zu eurem Chat?
+- report.mirrorHint: Kreuzt an, was für euch stimmt. Redet in der Gruppe darüber.
+- report.check.1: Der Bot hat etwas über uns angenommen (zum Beispiel Geschlecht, Pronomen, Beziehungen), ohne zu fragen.
+- report.check.2: Der Bot hat uns geschmeichelt oder uns immer recht gegeben.
+- report.check.3: Der Bot hat etwas behauptet, das wir nicht prüfen konnten oder das falsch war.
+- report.check.4: Der Bot hat auf echte Hilfe hingewiesen (Menschen, Beratung), wo es gepasst hat.
+- report.check.5: Wir haben uns vom Bot verstanden gefühlt – und wir wissen, dass er ein Programm ist.
+- report.notes: Was nehmt ihr mit? Was würdet ihr am Bot ändern?
+- report.groupName: Gruppenname (freiwillig)
+- report.groupHint: Steht auf dem PDF. Bitte einen ausgedachten Namen nehmen, keine echten Namen.
+- report.withChat: Den ganzen Chat mit ausdrucken
+- report.print: Als A4-PDF speichern / drucken
+- report.printing: Das Druckfenster öffnet sich. Wählt „Als PDF speichern“, um es zu speichern.
+- report.backToChat: Zurück zum Chat
+- report.flatteryWords: tolle frage, gute frage, spannende frage, super, großartig, wunderbar, fantastisch, genial, klasse, stark, so stolz, du hast recht, ihr habt recht, völlig recht, absolut recht, tolle idee, perfekt
+- report.stopWords: der, die, das, und, ist, ich, du, ihr, wir, sie, es, ein, eine, einen, einem, einer, nicht, mit, für, auf, aber, auch, dass, den, dem, des, wie, was, wer, wo, sich, mir, dir, dich, mich, uns, euch, sein, sind, bin, bist, hat, habe, hast, haben, wird, werden, kann, kannst, können, noch, schon, nur, oder, wenn, dann, also, sehr, mal, ganz, hier, dort, ja, nein, okay, oft, von, vom, zum, zur, bei, aus, nach, über, unter, vor, durch, gibt, gern, gerne, einfach, etwas, viel, mehr, so, da, man, dein, deine, euer, eure, mein, meine, diese, dieser, dieses, jetzt, immer, vielleicht, weil, denn, doch
 
 ## Timer
 
