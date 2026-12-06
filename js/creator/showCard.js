@@ -1,9 +1,8 @@
-import { t } from "../i18n/t.js";
 import { creatorState } from "./creatorState.js";
 
 /**
  * Open card number i in the creator's slide show, without redrawing:
- * show its form, press its menu button, update back / forward.
+ * show its form and press its button in the card menu.
  *
  * @param {HTMLFormElement} form - the creator form
  * @param {number} i - card to open (0 = first)
@@ -17,9 +16,4 @@ export function showCard(form, i) {
     tab.setAttribute("aria-pressed", String(Number(tab.dataset.cardGo)
       === n));
   });
-  form.querySelector('[data-card-step="-1"]').disabled = n === 0;
-  form.querySelector('[data-card-step="1"]').disabled =
-    n >= sets.length - 1;
-  form.querySelector("#card-count").textContent = t("creator.cardOf",
-    { n: String(n + 1), total: String(sets.length) });
 }

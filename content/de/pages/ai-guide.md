@@ -6,7 +6,7 @@ title: Welche KI?
 
 Im [Creator](#/creator) wählst du, wie die Bots sprechen. Diese Seite hilft dir bei der Entscheidung – mit Blick auf den Datenschutz.
 
-**Zwei Wege:** Der **eingebaute Chat** spricht direkt mit einem lokalen Modell oder einem Anbieter, den du im Creator wählst (Schritt 5). Oder **Copy & Paste**: Jede Gruppe kopiert die Bot-Anweisung ihrer Karte in eine Chat-App.
+**Zwei Wege:** Der **eingebaute Chat** spricht direkt mit einem lokalen Modell oder einem Anbieter, den du im Creator wählst (Schritt 4 „KI und Einstellungen“). Oder **Copy & Paste**: Jede Gruppe kopiert die Bot-Anweisung ihrer Karte in eine Chat-App.
 
 ## Von stark bis schwach beim Datenschutz
 

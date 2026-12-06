@@ -16,8 +16,9 @@ export function readCreatorForm(form, current) {
   const get = (name) => String(data.get(name) ?? "");
   return validateConfig({
     title: get("c-title"),
-    // no method select any more: the one shipped method is the default
-    method: METHODS[0],
+    // No method select: keep the method of the setup (e.g. from a
+    // ready-made setup), else the first one.
+    method: current.method || METHODS[0],
     role: { name: get("c-role-name"), text: get("c-role-text") },
     cards: cardNumbers(form).map((i) => ({
       name: get(`c-card${i}-name`),

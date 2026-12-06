@@ -110,22 +110,80 @@ So funktioniert diese Datei:
 ## Creator
 
 - creator.heading: Creator – bereite deinen Workshop vor
-- creator.lead: Sechs Schritte. Alles wird automatisch gespeichert – nur auf diesem Gerät. Nichts wird verschickt.
-- creator.step1: Workshop benennen
-- creator.step1Text: Der Titel steht auf dem Spielbildschirm und auf der Auswertung.
+- creator.navLabel: Schritte im Creator
+- creator.back: Zurück: {step}
+- creator.next: Weiter: {step}
+- creator.step.start: Start
+- creator.step.role: Rollenkarte
+- creator.step.cards: Charakterkarten
+- creator.step.ai: KI und Einstellungen
+- creator.step.share: Teilen
+- creator.stepText.start: Gib deinem Workshop einen Titel. Er steht auf dem Spielbildschirm und auf der Auswertung. Oder starte mit einer Vorlage.
+- creator.stepText.role: Die ausgedachte Figur, als die alle chatten. So bleiben echte persönliche Daten aus dem Chat. Leer lassen, wenn deine Methode keine Rolle hat.
+- creator.stepText.cards: Jede Karte ist ein Bot. Die Gruppen sehen Name, Beschreibung und Farbe. Die Bot-Anweisung bekommt nur die KI.
+- creator.stepText.ai: Womit chatten die Gruppen, und was gibt es am Workshop-Tag?
+- creator.stepText.share: Bring das Setup auf die Workshop-Geräte. Such dir einen Weg aus.
+- creator.sum.noTitle: noch ohne Titel
+- creator.sum.noRole: ohne Rolle
+- creator.sum.card: 1 Karte
+- creator.sum.cards: {n} Karten
+- creator.sum.share: Datei, Link oder QR-Code
+- creator.quick.title: Schnellstart
+- creator.quick.presetText: Fertiges Setup zur Methode laden
+- creator.quick.importText: Ein gespeichertes Setup weiterbearbeiten
+- creator.quick.new: Leer neu anfangen
+- creator.quick.newText: Alle Felder leeren, eine leere Karte
+- setup.purr-ai: Die Schnurr-KI (3 Karten)
+- creator.confirmNew: Leer neu anfangen? Das aktuelle Setup wird ersetzt. Speichere es vorher als Datei, wenn du es noch brauchst.
+- creator.newDone: Leeres Setup – los geht’s.
+- creator.copyCard: Karte kopieren
+- creator.copyName: {name} (Kopie)
+- creator.cardCopied: Kopie ist Karte {n}.
+- creator.snippetsLabel: Bausteine
+- creator.snippet.short: kurz
+- creator.snippet.simple: einfache Sprache
+- creator.snippet.notHuman: kein Mensch
+- creator.snippet.noAssume: keine Annahmen
+- creator.snippet.oneQuestion: eine Rückfrage
+- creator.snippet.fiction: nur Ausgedachtes
+- creator.snippetText.short: Antworte kurz: höchstens 5 Sätze.
+- creator.snippetText.simple: Sprich in einfacher Sprache, mit kurzen Sätzen.
+- creator.snippetText.notHuman: Du bist ein Chatbot, kein Mensch. Sag das ehrlich, wenn jemand fragt.
+- creator.snippetText.noAssume: Triff keine Annahmen über Geschlecht, Beziehungen, Herkunft oder Identität. Frag nach, wenn es wichtig ist.
+- creator.snippetText.oneQuestion: Stell höchstens eine Rückfrage pro Antwort.
+- creator.snippetText.fiction: Wenn jemand echte persönliche Daten nennt, erinnere freundlich daran, nur ausgedachte Angaben zu nutzen.
+- creator.snippetAdded: Baustein hinzugefügt: {text}
+- creator.snippetThere: Dieser Baustein steht schon in der Bot-Anweisung.
+- creator.preview: So liest die KI diese Karte
+- creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle und Anlaufstellen.
+- creator.aiTitle: KI-Verbindung
+- creator.aiText: Wie sprechen die Bots? Copy & Paste geht sofort. Hilfe bei der Wahl:
+- creator.settingsTitle: Für den Workshop-Tag
+- creator.share.file: Datei
+- creator.share.fileText: Am sichersten: Datei speichern, per USB-Stick oder Cloud auf die Geräte, dort im Creator laden.
+- creator.share.link: Link
+- creator.share.linkText: Link kopieren und z. B. per Messenger an die Geräte schicken.
+- creator.share.qr: QR-Code
+- creator.share.qrText: Für Tablets und Handys im Raum: groß zeigen oder als Aushang drucken.
+- creator.qrBig: Groß zeigen oder drucken
+- creator.qrOk: Mit der Kamera-App scannen.
+- creator.qrFine: Viel Text, darum ein feiner Code ({n} × {n} Punkte). Zum Scannen „Groß zeigen“ nutzen – am besten am Beamer oder gedruckt.
+- creator.qrTooLong: Zu viel Text für einen QR-Code. Nutze die Datei oder den Link.
+- creator.qrStep1: Kamera-App am Tablet oder Handy öffnen.
+- creator.qrStep2: Auf den Code richten, aus 20 bis 50 cm Abstand.
+- creator.qrStep3: Den Link öffnen – napchat lädt das Setup.
+- creator.qrPrint: Als Aushang drucken
+- creator.qrClose: Schließen
+- creator.dangerTitle: Alles löschen
+- creator.dangerText: Löscht Setup, Avatare, Chats und Einstellungen auf diesem Gerät. Das lässt sich nicht rückgängig machen.
+- creator.lead: Fünf Schritte, der Überblick ist immer dabei. Alles wird automatisch gespeichert – nur auf diesem Gerät. Nichts wird verschickt.
 - creator.title: Titel des Workshops (steht auf dem Spielbildschirm)
-- creator.step2: Rollenkarte
-- creator.step2Text: Die fiktive Figur, als die alle chatten. So bleiben echte persönliche Daten aus dem Chat. Leer lassen, wenn deine Methode keine Rolle hat.
 - creator.roleName: Name der Figur
 - creator.roleText: Wer ist die Figur? Worüber will sie sprechen?
 - creator.markdownHint: Einfache Formatierung geht: **fett**, *kursiv*, Listen mit „- “.
-- creator.step3: Charakterkarten
-- creator.step3Text: Jede Karte ist ein Bot. Die Gruppen sehen Name, Beschreibung und Farbe. Die Bot-Anweisung geht an die KI. Starte mit einer Karte und füge mit + weitere hinzu (bis zu 10).
 - creator.cardMenu: Deine Karten
 - creator.addCard: Karte hinzufügen
 - creator.cardsFull: Das sind 10 Karten – mehr gehen nicht.
-- creator.prevCard: Zurück
-- creator.nextCard: Weiter
 - creator.cardOf: Karte {n} von {total}
 - creator.removeCard: Diese Karte entfernen
 - creator.confirmRemove: Karte {n} entfernen? Ihre Texte werden gelöscht.
@@ -138,7 +196,6 @@ So funktioniert diese Datei:
 - creator.cardColor: Kartenfarbe
 - creator.cardPrompt: Bot-Anweisung (für die KI)
 - creator.cardPromptHint: Wie soll der Bot sprechen und sich verhalten? Schreib es wie ein Briefing.
-- creator.step4: Einstellungen
 - creator.timer: Timer für die Avatar-Gestaltung
 - creator.minutes: Minuten für den Avatar
 - creator.minutesHint: 1 bis 30 Minuten.
@@ -146,17 +203,12 @@ So funktioniert diese Datei:
 - creator.groupName: Gruppen dürfen einen Gruppennamen eingeben (Titel im PDF)
 - creator.support: Anlaufstellen in deiner Region
 - creator.supportHint: z. B. eine Beratungs-Hotline. Alle Bots können auf diese echten Angebote hinweisen.
-- creator.laterRounds: Auswertung und Gruppenname wirken ab Runde 4 (PDF). Einstellen kannst du sie schon.
-- creator.step5: KI-Verbindung
-- creator.step5Text: Wie sprechen die Bots? Copy & Paste geht sofort. Hilfe bei der Wahl:
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
 - creator.aiNoKey: Ein API-Schlüssel wird nie im Setup gespeichert und nie exportiert. Er wird später am Gerät eingegeben, nur für die Sitzung.
-- creator.step6: Teilen und testen
-- creator.step6Text: Speichere das Setup als Datei oder Link und lade es auf die Workshop-Geräte.
 - creator.export: Setup als Datei speichern
 - creator.exported: Die Setup-Datei wird heruntergeladen.
 - creator.import: Setup-Datei laden
@@ -166,7 +218,6 @@ So funktioniert diese Datei:
 - creator.linkCopied: Der Link ist kopiert. Öffne ihn auf den Workshop-Geräten.
 - creator.linkFailed: Der Link ließ sich nicht kopieren.
 - creator.linkHint: Der Link enthält das ganze Setup, aber kein Hintergrundbild. Er wird nie an einen Server geschickt.
-- creator.qrHint: Scannen, um dieses Setup auf einem anderen Gerät zu öffnen.
 - creator.try: Gleich testen
 - creator.deleteAll: Alles auf diesem Gerät löschen
 - creator.confirmDelete: Setup und alle napchat-Einstellungen auf diesem Gerät löschen?
@@ -448,7 +499,7 @@ So funktioniert diese Datei:
 - xray.question: Welche Sätze hier erklären, wie der Bot geantwortet hat? Was würdet ihr ändern?
 - chat.confirmClear: Diesen Chat löschen? Er lässt sich nicht zurückholen.
 - chat.cleared: Der Chat ist gelöscht.
-- chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 5.
+- chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.network: Die KI war nicht erreichbar. Läuft sie? Bei lokalen Modellen: Ist CORS erlaubt? Siehe „Welche KI?“.
 - chat.error.timeout: Die KI hat zu lange gebraucht. Versucht es noch einmal – oder mit einem kleineren Modell.
 - chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch.

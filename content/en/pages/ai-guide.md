@@ -6,7 +6,7 @@ title: Which AI?
 
 In the [creator](#/creator) you choose how the bots talk. This page helps you decide – with privacy in mind.
 
-**Two ways:** the **built-in chat** talks directly to a local model or a provider you choose in the creator (step 5). Or **copy & paste**: each group copies the bot instruction of its card into a chat app.
+**Two ways:** the **built-in chat** talks directly to a local model or a provider you choose in the creator (step 4 "AI and settings"). Or **copy & paste**: each group copies the bot instruction of its card into a chat app.
 
 ## From strongest to weakest privacy
 

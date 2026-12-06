@@ -4,6 +4,27 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Creator redesigned:** five steps (Start, Role card, Character
+  cards, AI & settings, Share). A list on the left shows every step
+  with a short summary; only the open step shows, with "Back / Next"
+  at the bottom. The page is less than half as long as before. On
+  phones the steps are one row you can swipe.
+- **New in the creator:** quick start (ready-made setup, load a file,
+  start empty); "Copy card" for versions A / B / C; building blocks
+  for the bot instruction (short, plain language, not a human, no
+  assumptions, one question, made-up data only); "How the AI reads
+  this card" shows the whole instruction; colour dots; the minutes
+  field only shows when the timer is on; "Delete everything" is
+  folded into a danger zone.
+- **QR code fixed:** it was correct but far too fine to scan (125 ×
+  125 squares on 11rem). Now: sharp squares (`crispEdges`), "Show big
+  or print" (full screen, and a one-page poster with three steps),
+  a note how fine the code is, and an unchanged ready-made setup is
+  shared as a short link (`#/preset/purr-ai`, 29 × 29 squares).
+- **Bug fixed:** saving in the creator reset the method of a loaded
+  setup to the first method.
+- Outdated note "evaluation works from round 4" removed; step numbers
+  in help texts updated.
 - **Avatar builder, simpler and calmer:** four tabs (Look, Extras,
   Background, Moves) instead of one long list. Fur, eyes and nose
   are round colour dots; the legend names the chosen colour, the

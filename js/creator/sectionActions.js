@@ -1,33 +1,33 @@
 import { t } from "../i18n/t.js";
 
 /**
- * Step 6: save, share and try – export, import, link, test, delete.
+ * Step "Share": three ways to bring the setup onto the workshop
+ * devices – file, link, QR code (shown big or printed as a poster) –
+ * plus deleting everything on this device.
  *
- * @returns {string} HTML
+ * @returns {string} HTML (inside the step panel)
  */
 export function sectionActions() {
-  return `<section class="panel" aria-labelledby="c-step6">
-    <h2 id="c-step6"><span class="step-nr" aria-hidden="true">6</span>
-      ${t("creator.step6")}</h2>
-    <p>${t("creator.step6Text")}</p>
-    <div class="button-row">
-      <button type="button" class="button" data-action="export">
-        ${t("creator.export")}</button>
-      <label class="button button--ghost file-button">
-        ${t("creator.import")}
-        <input type="file" accept="application/json,.json"
-          data-action="import" class="visually-hidden-input"></label>
-      <button type="button" class="button button--ghost"
-        data-action="copy-link">${t("creator.copyLink")}</button>
-      <a class="button button--try" href="#/try">${t("creator.try")}</a>
+  const way = (icon, id, body) => `<section class="share-way"
+      aria-labelledby="share-${id}">
+      <h3 id="share-${id}"><span aria-hidden="true">${icon}</span>
+        ${t(`creator.share.${id}`)}</h3>
+      <p>${t(`creator.share.${id}Text`)}</p>${body}</section>`;
+  return `<div class="share-grid">
+    ${way("📄", "file", `<button type="button" class="button"
+      data-action="export">${t("creator.export")}</button>`)}
+    ${way("🔗", "link", `<button type="button" class="button"
+      data-action="copy-link">${t("creator.copyLink")}</button>
+      <p class="field-hint">${t("creator.linkHint")}</p>`)}
+    ${way("📱", "qr", `<div class="share-qr__code" data-qr></div>
+      <p class="field-hint" data-qr-note></p>
+      <button type="button" class="button" data-action="qr-big">
+        ${t("creator.qrBig")}</button>`)}
     </div>
-    <p class="field-hint">${t("creator.linkHint")}</p>
-    <div class="share-qr" hidden>
-      <div class="share-qr__code" data-qr aria-hidden="true"></div>
-      <p class="field-hint">${t("creator.qrHint")}</p>
-    </div>
-    <hr>
-    <button type="button" class="button button--danger"
-      data-action="delete-all">${t("creator.deleteAll")}</button>
-  </section>`;
+    <details class="danger-zone">
+      <summary>${t("creator.dangerTitle")}</summary>
+      <p>${t("creator.dangerText")}</p>
+      <button type="button" class="button button--danger"
+        data-action="delete-all">${t("creator.deleteAll")}</button>
+    </details>`;
 }

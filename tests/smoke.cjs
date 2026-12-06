@@ -5,6 +5,7 @@
 //   node tests/smoke.cjs          (needs: npm install playwright)
 //
 // It checks: start page with methods, the ready-made setup, the
+// creator (steps, building blocks, QR code, copy a card), the
 // avatar builder (tabs, scene), the chat with a pretend AI (no
 // network: the answer is made up here), stop / help, x-ray view,
 // evaluation, language switch – and that no errors show up in the
@@ -65,6 +66,29 @@ async function main() {
   const config = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("napchat.config")));
   check(config.cards.length === 3, "setup loads three cards");
+  check(config.method === "purr-ai", "the setup keeps its method");
+
+  // 2b. Creator: steps, building blocks, copy a card, short QR link
+  await page.click('.creator-nav-step[data-step-go="cards"]');
+  check(await page.evaluate(() => document.activeElement.id) ===
+    "c-step-cards", "creator opens the cards step");
+  await page.click('.card-fieldset:not([hidden]) [data-snippet="short"]');
+  check((await page.inputValue("#c-card0-prompt")).includes(
+    "höchstens 5 Sätze"), "a building block lands in the instruction");
+  await page.click('.creator-nav-step[data-step-go="share"]');
+  await page.waitForSelector("[data-qr] svg");
+  await page.click('[data-action="qr-big"]');
+  check(await page.locator("#qr-dialog .qr-big svg").isVisible(),
+    "the QR code shows big");
+  await page.keyboard.press("Escape");
+  await page.click('.creator-nav-step[data-step-go="cards"]');
+  await page.click("[data-card-copy]");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem(
+    "napchat.config")).cards.length === 4);
+  check(true, "a card can be copied");
+  const after = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("napchat.config")));
+  config.cards = after.cards;
   // Use the built-in chat with a local AI (answered by fakeAi).
   // First leave the creator: it saves its own form when left.
   await page.goto(`${BASE}#/play`);
