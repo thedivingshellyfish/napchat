@@ -17,3 +17,7 @@ local-config*.json
 /*.png
 /*.pdf
 /shots/
+
+# Test tools (installed only for the smoke test)
+node_modules/
+package-lock.json

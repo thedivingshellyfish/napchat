@@ -17,8 +17,7 @@ export function moveButtons() {
     class="chip-button" data-move="${id}">${t(`live.move.${id}`)}
     </button>`).join("");
   return `<div class="move-buttons" role="group"
-    aria-labelledby="move-title">
-    <h3 id="move-title">${t("live.movesTitle")}</h3>
+    aria-label="${t("live.movesTitle")}">
     <p class="field-hint">${t("live.movesHint")}</p>
     <div class="move-row">${buttons}
       <button type="button" class="chip-button" data-move="lie"

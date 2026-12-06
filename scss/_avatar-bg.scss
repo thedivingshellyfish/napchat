@@ -1,0 +1,65 @@
+// ---------------------------------------------------------------
+// Avatar scenes (js/avatar/drawBackground.js): slow, soft moves.
+// The pause button stops them (_motion.scss), like everything else.
+// ---------------------------------------------------------------
+
+.av-bg-cloud {
+  animation: av-drift 30s linear infinite;
+}
+
+@keyframes av-drift {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(250px); }
+}
+
+.av-bg-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-glow 6s ease-in-out infinite;
+}
+
+@keyframes av-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+.av-bg-star {
+  animation: av-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes av-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.av-bg-arc {
+  animation: av-shimmer 5s ease-in-out infinite;
+}
+
+@keyframes av-shimmer {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.55; }
+}
+
+.av-bg-float,
+.av-bg-bubble {
+  animation: av-rise 7s linear infinite;
+}
+
+@keyframes av-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(-190px); opacity: 0; }
+}
+
+.av-bg-weed {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: av-sway 5s ease-in-out infinite;
+}
+
+@keyframes av-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}

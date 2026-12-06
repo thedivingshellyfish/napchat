@@ -10,6 +10,7 @@ import { validateAvatar } from "./validateAvatar.js";
 import { moveItem } from "./moveItem.js";
 import { bindDrag } from "./bindDrag.js";
 import { bindTimer } from "./bindTimer.js";
+import { bindTabs } from "./bindTabs.js";
 import { makeAlive } from "../live/makeAlive.js";
 
 /** Keys for the chosen extra → action. */
@@ -39,8 +40,9 @@ export function bindStudio(i) {
     onLie: (down) => document.querySelector('[data-move="lie"]')
       ?.setAttribute("aria-pressed", String(down)) });
   const list = (focus) => {
+    // The move buttons only show while an extra is chosen.
     area.innerHTML = itemList(avatar.items, selected) +
-      itemControls(selected >= 0);
+      (selected >= 0 ? itemControls(true) : "");
     if (focus) area.querySelector(`[data-pick-item="${selected}"]`)?.focus();
   };
   const save = () => {
@@ -66,6 +68,14 @@ export function bindStudio(i) {
       const key = event.target.name.replace("av-", "");
       avatar[key] = event.target.value;
       save();
+      // Colour dots: the legend names the chosen colour.
+      const now = event.target.closest(".dots")?.querySelector(
+        ".dot-current");
+      if (now) {
+        now.textContent = event.target.closest(".dot").textContent.trim()
+          .replace("✓", "").trim();
+      }
+      if (key === "bg") draw();
       // The cat shows the new look or face with a little move.
       cat.react(avatar.mood);
     });
@@ -126,5 +136,6 @@ export function bindStudio(i) {
     list(false);
   });
   bindTimer();
+  bindTabs(document.querySelector(".studio-tabs"));
 }
 

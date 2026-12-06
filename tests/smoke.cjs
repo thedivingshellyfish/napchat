@@ -1,0 +1,135 @@
+// ---------------------------------------------------------------
+// Smoke test: walks the main paths of napchat in a real browser.
+//
+//   python3 tools/serve.py &      (in another window)
+//   node tests/smoke.cjs          (needs: npm install playwright)
+//
+// It checks: start page with methods, the ready-made setup, the
+// avatar builder (tabs, scene), the chat with a pretend AI (no
+// network: the answer is made up here), stop / help, x-ray view,
+// evaluation, language switch – and that no errors show up in the
+// browser console. Exit code 1 if anything fails.
+// Optional: BASE=http://localhost:8000/ SHOTS=folder node tests/...
+// ---------------------------------------------------------------
+const { chromium } = require("playwright");
+
+const BASE = process.env.BASE || "http://localhost:8000/";
+const SHOTS = process.env.SHOTS || "";
+const ANSWER = "Wie schön, dass du da bist! Was magst du am liebsten?";
+
+/** Stop with a clear message if a check fails. */
+function check(ok, what) {
+  if (!ok) throw new Error(`FAILED: ${what}`);
+  console.log(`ok – ${what}`);
+}
+
+/** The pretend AI: answers every chat request at once. */
+async function fakeAi(route) {
+  const cors = { "access-control-allow-origin": "*",
+    "access-control-allow-headers": "*" };
+  if (route.request().method() === "OPTIONS") {
+    return route.fulfill({ status: 204, headers: cors });
+  }
+  return route.fulfill({ status: 200, headers: cors,
+    contentType: "application/json",
+    body: JSON.stringify({ choices: [{ message: {
+      role: "assistant", content: ANSWER } }] }) });
+}
+
+async function main() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280,
+    height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.route("**/chat/completions", fakeAi);
+  const shot = (name) => SHOTS &&
+    page.screenshot({ path: `${SHOTS}/${name}.png` });
+
+  // 1. Start page, in German
+  await page.goto(BASE);
+  await page.evaluate(() => localStorage.setItem("napchat.lang", "de"));
+  await page.reload();
+  await page.waitForSelector("#page-title");
+  const cards = await page.locator("#methods .cards li").count();
+  check(cards >= 2, `start page shows the methods (${cards})`);
+  check(await page.locator(".main-nav a").first().textContent() ===
+    "Start", "menu is in German");
+  await shot("1-start");
+
+  // 2. Ready-made setup → creator
+  await page.goto(`${BASE}#/preset/purr-ai`);
+  await page.click("#preset-load");
+  await page.waitForURL(/#\/creator/);
+  const config = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("napchat.config")));
+  check(config.cards.length === 3, "setup loads three cards");
+  // Use the built-in chat with a local AI (answered by fakeAi).
+  // First leave the creator: it saves its own form when left.
+  await page.goto(`${BASE}#/play`);
+  await page.waitForSelector("#page-title");
+  config.ai = { preset: "ollama", baseUrl: "http://localhost:11434/v1",
+    model: "llama3.2" };
+  await page.evaluate((c) => localStorage.setItem("napchat.config",
+    JSON.stringify(c)), config);
+
+  // 3. Avatar builder: tabs and a scene
+  await page.goto(`${BASE}#/play/0`);
+  await page.reload();
+  await page.waitForSelector(".studio-tabs");
+  await page.click("#tab-scene");
+  check(await page.locator("#pane-scene").isVisible(), "scene tab opens");
+  await page.click('.bg-choice:has(input[value="sea"])');
+  check(await page.locator("#studio-stage .av-bg").count() === 1,
+    "the cat sits in front of the sea");
+  await page.focus("#tab-scene");
+  await page.keyboard.press("ArrowRight");
+  check(await page.evaluate(() => document.activeElement.id) ===
+    "tab-moves", "arrow keys move between tabs");
+  await shot("2-avatar");
+  await page.click('[data-step="chat"]');
+
+  // 4. Chat with the pretend AI
+  await page.fill("#chat-input", "Hallo, wer bist du?");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".msg--bot");
+  check((await page.locator(".msg--bot").last().textContent())
+    .includes("Wie schön"), "the bot answers");
+
+  // 5. Stop / help
+  await page.click('[data-chat="help"]');
+  check(await page.locator("#chat-help").isVisible(),
+    "stop / help window opens");
+  await shot("3-help");
+  await page.keyboard.press("Escape");
+  check(!(await page.locator("#chat-help").isVisible()) &&
+    await page.evaluate(() => document.activeElement.dataset.chat) ===
+    "help", "Escape closes it, focus goes back");
+
+  // 6. X-ray view shows the hidden instruction
+  await page.click(".chat .xray summary");
+  check((await page.locator(".chat .xray-prompt").textContent())
+    .length > 50, "x-ray view shows the bot instruction");
+
+  // 7. Evaluation
+  await page.click('[data-step="report"]');
+  await page.waitForSelector("#report-title");
+  check(await page.locator(".report .bar-list, .report .xray").count() >
+    0, "evaluation shows");
+  await shot("4-report");
+
+  // 8. Language switch
+  await page.click('[data-lang="en"]');
+  await page.waitForFunction(() =>
+    document.querySelector(".main-nav a").textContent === "Home");
+  check(true, "language switches to English");
+
+  check(errors.length === 0, `no console errors ${errors.join(" | ")}`);
+  await browser.close();
+}
+
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
+});

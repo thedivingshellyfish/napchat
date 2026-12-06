@@ -131,6 +131,14 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   wedeln, Kopf schief, hängen lassen) plus die Zustände liegen und
   schlafen; jede Bewegung ist eine CSS-Klasse `act-<id>`
   (`scss/_live.scss`). Alles stoppt mit dem Pause-Knopf.
+- Der Baukasten (`avatarStudio.js`) hat vier Reiter (`studioTabs.js`,
+  `bindTabs.js`): Aussehen (`studioForm.js`, Farbpunkte in
+  `dotSwatches.js`), Extras, Hintergrund (`bgPicker.js`) und Bewegen.
+  `drawBackground.js` zeichnet die bewegten Szenen hinter der Katze
+  (`scss/_avatar-bg.scss`); `avatar.bg` wird mit dem Avatar gespeichert.
+- Schutz und Transparenz im Chat: `chat/helpDialog.js` (Stopp / Hilfe,
+  ein `<dialog>` mit den Anlaufstellen) und `chat/xrayBox.js` (die
+  versteckte Bot-Anweisung, zugeklappt, in Chat und Auswertung).
 - Avatare, Chats und API-Schlüssel liegen nur im `sessionStorage`.
 
 ## Auswertung und fertige Setups

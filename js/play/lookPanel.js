@@ -36,6 +36,6 @@ export function lookPanel(config) {
         ${t("look.back")}</a>
       <a class="button" href="#/play">${t("look.done")}</a>
     </div>
-    <p id="creator-status" class="status" role="status"></p>
+    <p id="page-status" class="status" role="status"></p>
   </section>`;
 }
