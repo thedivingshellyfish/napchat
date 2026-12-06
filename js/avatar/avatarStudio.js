@@ -9,7 +9,9 @@ import { timerBox } from "./timerBox.js";
 /**
  * The avatar builder: the cat on the left, choices on the right.
  * Extras can be dragged with mouse or finger, or moved with keys and
- * buttons.
+ * buttons. The cat is alive (js/live/): it blinks, watches the
+ * pointer, shows each chosen face with a little move and purrs when
+ * petted (paw button, or a click on the cat).
  *
  * @param {object} avatar - current avatar
  * @param {object} settings - config.settings (timer)
@@ -22,8 +24,13 @@ export function avatarStudio(avatar, settings) {
     <p>${t("avatar.text")}</p>
     ${timer}
     <div class="studio-grid">
-      <div class="studio-stage" id="studio-stage">
-        ${drawAvatar(avatar, { id: "studio" })}</div>
+      <div class="studio-stage live-cat" id="studio-stage">
+        <div class="studio-art">${drawAvatar(avatar, { id: "studio" })}
+        </div>
+        <button type="button" class="icon-button studio-pet"
+          id="studio-pet" aria-label="${t("live.petStudio")}"
+          title="${t("live.petStudio")}"><span aria-hidden="true">🐾</span>
+        </button></div>
       <div class="studio-tools">
         ${studioForm(avatar)}
         <h3>${t("avatar.addTitle")}</h3>

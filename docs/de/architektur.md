@@ -18,6 +18,7 @@ index.html ── lädt css/main.css und js/app/main.js
    ├── js/markdown/          kleiner, sicherer Markdown-Renderer
    ├── js/scene/             Himmel (Wolken, Sterne, Qualle), Wiese
    ├── js/cat/               Katzen-Zeichnungen als SVG, in Teilen
+   ├── js/live/              lebendiger Avatar: blinzeln, schauen, schnurren
    ├── js/theme/             Tag/Nacht, Animationen pausieren
    └── js/util/              kleine Helfer (Speicher, Laden, Ansagen)
 ```
@@ -103,6 +104,12 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
 - `js/chat/` – `sendChat.js` ist die eine Verbindung für das
   OpenAI-kompatible Format; `guessMood.js` wählt das Gesicht des
   Avatars über Wortlisten in `ui.md`.
+- `js/live/` – macht einen Avatar lebendig (`makeAlive.js`): er
+  atmet, blinzelt, schaut zum Mauszeiger oder zum Textfeld, denkt
+  nach, während die KI antwortet, zeigt die Stimmung mit einer
+  kleinen Bewegung, schnurrt beim Streicheln (ein echter Knopf) und
+  schläft nach 45 s ohne Eingabe ein. Die Bewegungen sind CSS
+  (`scss/_live.scss`) und stoppen mit dem Pause-Knopf.
 - Avatare, Chats und API-Schlüssel liegen nur im `sessionStorage`.
 
 ## Nächste Runden (Plan)

@@ -1,0 +1,182 @@
+// ---------------------------------------------------------------
+// Live cat: the avatar breathes, blinks, looks at the pointer,
+// sways its tail and reacts (js/live/). Only transforms and
+// opacity move, nothing flashes (WCAG 2.3.1). The pause button
+// stops every move (WCAG 2.2.2), see the end of this file.
+// ---------------------------------------------------------------
+
+.live-cat {
+  position: relative;
+  // Where the cat looks: set by js/live/lookAt.js (drawing units)
+  --look-x: 0;
+  --look-y: 0;
+}
+
+// The cat is a button you can pet, but should look like the cat.
+.live-cat-pet {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+// The whole drawing breathes, from the feet upwards.
+.live-cat .cat-svg {
+  transform-origin: 50% 92%;
+  animation: live-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes live-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.025); }
+}
+
+// Face and eyes follow the pointer; the eyes a bit further.
+.live-cat .cat-face {
+  transform: translate(calc(var(--look-x) * 0.6px),
+    calc(var(--look-y) * 0.5px));
+  transition: transform 0.25s ease-out;
+}
+
+.live-cat .cat-eyes {
+  transform: translate(calc(var(--look-x) * 0.7px),
+    calc(var(--look-y) * 0.6px));
+  transition: transform 0.2s ease-out;
+}
+
+// Blinking: the eyes close for a moment.
+.live-cat .cat-lids {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.07s ease-in;
+}
+
+.live-cat.is-blinking .cat-lids {
+  transform: scaleY(0.1);
+}
+
+// The tail sways slowly from where it meets the body.
+.live-cat .cat-tail-wrap {
+  transform-box: view-box;
+  transform-origin: 158px 166px;
+  animation: live-tail 3.2s ease-in-out infinite;
+}
+
+@keyframes live-tail {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(6deg); }
+}
+
+// Thinking: looks up, the tail moves faster.
+.live-cat.is-thinking .cat-face {
+  transform: translate(1.5px, -3px);
+}
+
+.live-cat.is-thinking .cat-eyes {
+  transform: translate(2px, -3px);
+}
+
+.live-cat.is-thinking .cat-tail-wrap {
+  animation-duration: 0.9s;
+}
+
+// Asleep: slow, deep breaths, the tail rests.
+.live-cat.is-sleeping .cat-svg {
+  animation-duration: 5.5s;
+}
+
+.live-cat.is-sleeping .cat-tail-wrap {
+  animation: none;
+}
+
+// Reactions (short, started by js/live/makeAlive.js)
+.live-cat.react-happy .cat-svg {
+  animation: live-hop 0.6s ease-out 2;
+}
+
+.live-cat.react-surprised .cat-svg {
+  animation: live-jump 0.5s ease-out;
+}
+
+.live-cat.react-sad .cat-svg {
+  animation: live-droop 1.2s ease-in-out forwards;
+}
+
+.live-cat.react-open .cat-svg,
+.live-cat.react-sleep .cat-svg {
+  animation: live-tilt 1.2s ease-in-out;
+}
+
+.live-cat.is-petted .cat-svg {
+  animation: live-squish 0.45s ease-in-out 3;
+}
+
+.live-cat.is-petted .cat-tail-wrap {
+  animation-duration: 0.45s;
+}
+
+@keyframes live-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-9%) scale(0.98, 1.03); }
+}
+
+@keyframes live-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12%) scale(1.06); }
+}
+
+@keyframes live-droop {
+  0%, 100% { transform: none; }
+  40%, 70% { transform: translateY(3%) scale(1.02, 0.95); }
+}
+
+@keyframes live-tilt {
+  0%, 100% { transform: rotate(0); }
+  35%, 70% { transform: rotate(-6deg); }
+}
+
+@keyframes live-squish {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.05, 0.94); }
+}
+
+// Hearts, "z" and "…" float up and fade out (decoration only).
+.live-cat-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.live-fx {
+  position: absolute;
+  top: 18%;
+  left: var(--fx-x, 50%);
+  color: var(--accent-2);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  animation: live-fx-up 1.6s ease-out var(--fx-delay, 0s) forwards;
+}
+
+@keyframes live-fx-up {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-3.5rem) scale(1.1); }
+}
+
+// Animations paused: the cat keeps its face, but nothing moves.
+.motion-paused .live-cat,
+.motion-paused .live-cat * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.motion-paused .live-cat .cat-face,
+.motion-paused .live-cat .cat-eyes {
+  transform: none !important;
+}

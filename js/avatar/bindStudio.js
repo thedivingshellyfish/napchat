@@ -10,6 +10,7 @@ import { validateAvatar } from "./validateAvatar.js";
 import { moveItem } from "./moveItem.js";
 import { bindDrag } from "./bindDrag.js";
 import { bindTimer } from "./bindTimer.js";
+import { makeAlive } from "../live/makeAlive.js";
 
 /** Keys for the chosen extra → action. */
 const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up",
@@ -26,11 +27,15 @@ export function bindStudio(i) {
   const stage = document.getElementById("studio-stage");
   if (!stage) return;
   const area = document.getElementById("item-area");
+  const art = stage.querySelector(".studio-art");
+  const pet = document.getElementById("studio-pet");
   let avatar = loadAvatar(i);
   let selected = -1;
-  const draw = () => {
-    stage.innerHTML = drawAvatar(avatar, { selected, id: "studio" });
+  const draw = (mood) => {
+    art.innerHTML = drawAvatar(avatar, { selected, id: "studio", mood });
   };
+  const cat = makeAlive(stage, { draw, pet, name: t("live.yourCat"),
+    mood: () => avatar.mood });
   const list = (focus) => {
     area.innerHTML = itemList(avatar.items, selected) +
       itemControls(selected >= 0);
@@ -59,8 +64,14 @@ export function bindStudio(i) {
       const key = event.target.name.replace("av-", "");
       avatar[key] = event.target.value;
       save();
-      draw();
+      // The cat shows the new look or face with a little move.
+      cat.react(avatar.mood);
     });
+  // A click on the cat itself (not on an extra) pets it, too.
+  stage.addEventListener("click", (event) => {
+    if (event.target.closest(".av-item, .studio-pet")) return;
+    pet.click();
+  });
   document.querySelector(".item-picker").addEventListener("click",
     (event) => {
       const id = event.target.closest("[data-add-item]")?.dataset.addItem;

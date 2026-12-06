@@ -23,8 +23,8 @@ export function drawCatSit(mood, wave = false, pattern = "") {
        <circle class="cat-ear" cx="159" cy="105" r="2.4"/>`
     : "";
   return `
-    <ellipse class="cat-tail cat-outline" cx="172" cy="160"
-      rx="17" ry="14"/>
+    <g class="cat-tail-wrap"><ellipse class="cat-tail cat-outline"
+      cx="172" cy="160" rx="17" ry="14"/></g>
     <path class="cat-fur" d="${BODY}"/>
     ${pattern}
     <path class="cat-shade" d="${SHADE}"/>

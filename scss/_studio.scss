@@ -188,7 +188,7 @@
 
 .chat-avatar {
   flex-shrink: 0;
-  width: 7rem;
+  width: 8.5rem;
 
   svg {
     transition: transform 0.3s ease;
@@ -271,6 +271,13 @@
   .button {
     justify-self: start;
   }
+}
+
+// Paw button in the corner of the stage: pets the cat (js/live/).
+.studio-pet {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 // The sticky cat must not hide the focused control (WCAG 2.4.11):

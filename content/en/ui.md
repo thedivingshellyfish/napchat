@@ -309,6 +309,13 @@ How this file works:
 - avatar.done: Done – on to the chat
 - avatar.label: Avatar of {name}
 
+## Live cat
+
+- live.pet: Pet {name}
+- live.petStudio: Pet the cat
+- live.yourCat: Your cat
+- live.purr: {name} purrs.
+
 ## Timer
 
 - timer.start: Start timer

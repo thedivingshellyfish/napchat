@@ -18,6 +18,7 @@ index.html ── loads css/main.css and js/app/main.js
    ├── js/markdown/          small, safe Markdown renderer
    ├── js/scene/             sky (clouds, stars, jellyfish), meadow
    ├── js/cat/               cat drawings as SVG, in parts
+   ├── js/live/              live avatar: blink, look, pet, sleep
    ├── js/theme/             day/night, pause animations
    └── js/util/              tiny helpers (storage, fetch, announce)
 ```
@@ -105,6 +106,11 @@ the one ready-made method.
 - `js/chat/` – `sendChat.js` is the one connector for the
   OpenAI-compatible format; `guessMood.js` picks the avatar's face from
   word lists in `ui.md`.
+- `js/live/` – makes an avatar alive (`makeAlive.js`): it breathes,
+  blinks, looks at the pointer or the text box, thinks while the AI
+  answers, shows the mood with a little move, purrs when petted (a
+  real button) and falls asleep after 45 s without input. Moves are
+  CSS (`scss/_live.scss`) and stop with the pause button.
 - Avatars, chats and the API key live in `sessionStorage` only.
 
 ## Next rounds (plan)

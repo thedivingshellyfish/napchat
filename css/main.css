@@ -1769,7 +1769,7 @@ fieldset.field {
 
 .chat-avatar {
   flex-shrink: 0;
-  width: 7rem;
+  width: 8.5rem;
 }
 
 .chat-avatar svg {
@@ -1854,6 +1854,12 @@ fieldset.field {
   justify-self: start;
 }
 
+.studio-pet {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
 @media (max-width: 52rem) {
   html:has(.studio-stage) {
     scroll-padding-top: calc(var(--header-h, 0px) + 13rem);
@@ -1869,6 +1875,205 @@ fieldset.field {
   width: 11rem;
   height: auto;
   border-radius: 0.4rem;
+}
+
+.live-cat {
+  position: relative;
+  --look-x: 0;
+  --look-y: 0;
+}
+
+.live-cat-pet {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.live-cat .cat-svg {
+  transform-origin: 50% 92%;
+  animation: live-breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes live-breathe {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.025);
+  }
+}
+
+.live-cat .cat-face {
+  transform: translate(calc(var(--look-x) * 0.6px), calc(var(--look-y) * 0.5px));
+  transition: transform 0.25s ease-out;
+}
+
+.live-cat .cat-eyes {
+  transform: translate(calc(var(--look-x) * 0.7px), calc(var(--look-y) * 0.6px));
+  transition: transform 0.2s ease-out;
+}
+
+.live-cat .cat-lids {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 0.07s ease-in;
+}
+
+.live-cat.is-blinking .cat-lids {
+  transform: scaleY(0.1);
+}
+
+.live-cat .cat-tail-wrap {
+  transform-box: view-box;
+  transform-origin: 158px 166px;
+  animation: live-tail 3.2s ease-in-out infinite;
+}
+
+@keyframes live-tail {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.live-cat.is-thinking .cat-face {
+  transform: translate(1.5px, -3px);
+}
+
+.live-cat.is-thinking .cat-eyes {
+  transform: translate(2px, -3px);
+}
+
+.live-cat.is-thinking .cat-tail-wrap {
+  animation-duration: 0.9s;
+}
+
+.live-cat.is-sleeping .cat-svg {
+  animation-duration: 5.5s;
+}
+
+.live-cat.is-sleeping .cat-tail-wrap {
+  animation: none;
+}
+
+.live-cat.react-happy .cat-svg {
+  animation: live-hop 0.6s ease-out 2;
+}
+
+.live-cat.react-surprised .cat-svg {
+  animation: live-jump 0.5s ease-out;
+}
+
+.live-cat.react-sad .cat-svg {
+  animation: live-droop 1.2s ease-in-out forwards;
+}
+
+.live-cat.react-open .cat-svg,
+.live-cat.react-sleep .cat-svg {
+  animation: live-tilt 1.2s ease-in-out;
+}
+
+.live-cat.is-petted .cat-svg {
+  animation: live-squish 0.45s ease-in-out 3;
+}
+
+.live-cat.is-petted .cat-tail-wrap {
+  animation-duration: 0.45s;
+}
+
+@keyframes live-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-9%) scale(0.98, 1.03);
+  }
+}
+
+@keyframes live-jump {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-12%) scale(1.06);
+  }
+}
+
+@keyframes live-droop {
+  0%, 100% {
+    transform: none;
+  }
+  40%, 70% {
+    transform: translateY(3%) scale(1.02, 0.95);
+  }
+}
+
+@keyframes live-tilt {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  35%, 70% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes live-squish {
+  0%, 100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.05, 0.94);
+  }
+}
+
+.live-cat-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.live-fx {
+  position: absolute;
+  top: 18%;
+  left: var(--fx-x, 50%);
+  color: var(--accent-2);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  animation: live-fx-up 1.6s ease-out var(--fx-delay, 0s) forwards;
+}
+
+@keyframes live-fx-up {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.5rem) scale(1.1);
+  }
+}
+
+.motion-paused .live-cat,
+.motion-paused .live-cat * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.motion-paused .live-cat .cat-face,
+.motion-paused .live-cat .cat-eyes {
+  transform: none !important;
 }
 
 .prose {

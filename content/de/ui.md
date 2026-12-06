@@ -309,6 +309,13 @@ So funktioniert diese Datei:
 - avatar.done: Fertig – weiter zum Chat
 - avatar.label: Avatar von {name}
 
+## Lebendige Katze
+
+- live.pet: {name} streicheln
+- live.petStudio: Katze streicheln
+- live.yourCat: Deine Katze
+- live.purr: {name} schnurrt.
+
 ## Timer
 
 - timer.start: Timer starten
