@@ -107,8 +107,6 @@ So funktioniert diese Datei:
 - creator.step1: Methode wählen
 - creator.step1Text: Starte mit einer fertigen Methode oder schreib eigene Karten.
 - creator.method: Methode
-- creator.method.speed-dating: Speed-Dating mit Bots
-- creator.method.human-ai: Menschliche KI
 - creator.method.build-your-bot: Bau deinen Bot
 - creator.method.custom: Eigene Karten
 - creator.loadPreset: Karten dieser Methode einfüllen

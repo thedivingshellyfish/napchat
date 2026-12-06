@@ -5,7 +5,5 @@
  * To add a method: write the two Markdown files (en + de) and add the id.
  */
 export const METHODS = [
-  "speed-dating",
-  "human-ai",
   "build-your-bot",
 ];

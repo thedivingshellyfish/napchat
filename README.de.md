@@ -21,7 +21,7 @@ Perspektiven.
 | Teil | Stand |
 | --- | --- |
 | Startseite, Tag/Nacht-Look, Wiesen-Katzen, Himmel mit Qualle | ✅ fertig |
-| Drei fertige Methoden (geprüft und korrigiert) | ✅ fertig |
+| Fertige Methode (geprüft und korrigiert) | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
 | Creator (Rollenkarte, 1–10 Charakterkarten, Einstellungen, Export, Link) | ✅ fertig |
 | Fertige Kartensets für die drei Methoden | ✅ fertig |
@@ -74,10 +74,7 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 
 ## Methoden
 
-1. **Speed-Dating mit Chatbots** – 75 Min., Klasse 7–10
-2. **Die queersensible KI** – 45–90 Min., ab 10 Jahren, nach der
-   Spielidee „Menschliche KI“ von Daniel Aberl (JFF)
-3. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
+1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
 [docs/de/methoden-review.md](docs/de/methoden-review.md).

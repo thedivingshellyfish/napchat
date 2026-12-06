@@ -107,8 +107,6 @@ How this file works:
 - creator.step1: Choose a method
 - creator.step1Text: Start with a ready-made method, or write your own cards.
 - creator.method: Method
-- creator.method.speed-dating: Speed dating with bots
-- creator.method.human-ai: Human AI
 - creator.method.build-your-bot: Build your bot
 - creator.method.custom: My own cards
 - creator.loadPreset: Fill in the cards of this method

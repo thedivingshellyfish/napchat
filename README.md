@@ -20,7 +20,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Part | Status |
 | --- | --- |
 | Start page, day/night look, meadow cats, sky with jellyfish | ✅ ready |
-| Three ready-made methods (reviewed and corrected) | ✅ ready |
+| Ready-made method (reviewed and corrected) | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
 | Creator (role card, 1–10 character cards, settings, export, link) | ✅ ready |
 | Ready-made card sets for the three methods | ✅ ready |
@@ -73,10 +73,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 
 ## Methods
 
-1. **Speed dating with chatbots** – 75 min, grades 7–10
-2. **The queer-sensitive AI** – 45–90 min, age 10+, based on the game
-   idea "Menschliche KI" by Daniel Aberl (JFF)
-3. **Build the perfect queer AI** – 4.5 h workshop day
+1. **Build the perfect queer AI** – 4.5 h workshop day
 
 What we changed compared to the drafts and why:
 [docs/en/method-review.md](docs/en/method-review.md).
