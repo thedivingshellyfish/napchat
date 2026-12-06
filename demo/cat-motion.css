@@ -1,5 +1,6 @@
-/* Demo cat-motion: state animations for the side-view cat.
-   The cat colours come from ../css/main.css (.cat-* classes, .fur-*). */
+/* Demo cat-motion: the cat is composed from SVG parts
+   (assets/cat/parts/*.svg, see demo/cat-motion.js). Colours via the
+   app's CSS variables, like the cats in js/cat/. */
 
 .demo-page {
   min-height: 100vh;
@@ -45,6 +46,16 @@
   overflow: visible; }
 .demo-cat.face-left svg { transform: scaleX(-1); }
 
+/* part colours: fur via variables, details dark */
+.part-body path, .part-body circle, .part-face path,
+.part-face circle { fill: var(--fur); stroke: var(--line);
+  stroke-width: 2.5; stroke-linejoin: round; }
+.part-tail path, .part-tail circle { fill: var(--fur-shade);
+  stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.part-eye path, .part-eye circle { fill: var(--line); stroke: none; }
+.part-mouth path, .part-mouth circle { fill: var(--nose);
+  stroke: none; }
+
 .demo-controls {
   display: flex; flex-wrap: wrap; gap: 0.5rem;
   justify-content: center; margin-top: 1rem;
@@ -62,15 +73,20 @@
 }
 .demo-status { color: var(--muted, #626c88); min-height: 1.5em; }
 
-/* ---- poses: two groups, only one visible ---------------------- */
+/* ---- poses: only one visible ----------------------------------- */
 #pose-sit { display: none; }
 .demo-cat.st-sit #pose-stand { display: none; }
 .demo-cat.st-sit #pose-sit { display: block; }
 
-/* ---- idle: soft breathing ------------------------------------- */
-.st-idle #g-body { animation: breathe 3s ease-in-out infinite; }
-.st-idle #g-tail { animation: tail-idle 5s ease-in-out infinite; }
-
+/* ---- idle: soft breathing, slow tail wag ----------------------- */
+.st-idle .part-body, .st-idle .part-face {
+  animation: breathe 3s ease-in-out infinite;
+  transform-box: fill-box; transform-origin: 50% 100%;
+}
+.st-idle .part-tail {
+  animation: tail-idle 5s ease-in-out infinite;
+  transform-box: fill-box; transform-origin: 90% 90%;
+}
 @keyframes breathe {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.02, 0.99); }
@@ -80,15 +96,14 @@
   50% { transform: rotate(6deg); }
 }
 
-/* ---- walk: leg cycle, body bob, tail wag ---------------------- */
-.st-walk #g-body { animation: bob 0.24s ease-in-out infinite alternate; }
-.st-walk .leg { animation: step 0.48s ease-in-out infinite; }
-.st-walk .leg-far { animation-delay: 0.24s; }
-.st-walk #g-tail { animation: tail-wag 0.48s ease-in-out infinite; }
-
-@keyframes step {
-  0%, 100% { transform: rotate(18deg); }
-  50% { transform: rotate(-18deg); }
+/* ---- walk: body bob, tail wag ---------------------------------- */
+.st-walk .part-body, .st-walk .part-face {
+  animation: bob 0.24s ease-in-out infinite alternate;
+  transform-box: fill-box; transform-origin: 50% 100%;
+}
+.st-walk .part-tail {
+  animation: tail-wag 0.48s ease-in-out infinite;
+  transform-box: fill-box; transform-origin: 90% 90%;
 }
 @keyframes bob {
   from { transform: translateY(0); }
@@ -98,11 +113,6 @@
   0%, 100% { transform: rotate(-8deg); }
   50% { transform: rotate(10deg); }
 }
-.leg, #g-tail, #g-head, #g-paw { transform-box: fill-box; }
-.leg { transform-origin: 50% 8%; }
-#g-tail { transform-origin: 90% 90%; }
-#g-head { transform-origin: 20% 80%; }
-#g-paw { transform-origin: 50% 90%; }
 
 /* ---- jump ------------------------------------------------------ */
 .st-jump svg { animation: demo-jump 0.9s ease-out; }
@@ -114,43 +124,30 @@
 }
 
 /* ---- sit down: settle bounce ----------------------------------- */
-.st-sit #pose-sit { animation: settle 0.5s ease-out; }
+.st-sit #pose-sit {
+  animation: settle 0.5s ease-out;
+  transform-box: fill-box; transform-origin: 50% 100%;
+}
 @keyframes settle {
   0% { transform: translateY(-14px) scale(1.04, 0.96); }
   100% { transform: translateY(0) scale(1); }
 }
-.st-sit #g-tail-sit { animation: tail-idle 5s ease-in-out infinite;
-  transform-box: fill-box; transform-origin: 90% 90%; }
 
-/* ---- lick paw: head down, paw up, tongue ----------------------- */
-.st-lick #g-head { animation: head-down 2.4s ease-in-out; }
-.st-lick #g-paw { animation: paw-up 2.4s ease-in-out; }
-.st-lick #tongue { animation: lick 0.4s ease-in-out 5; }
+/* ---- lick/groom: head dips down --------------------------------- */
+.st-lick .part-face, .st-lick .part-eye, .st-lick .part-mouth {
+  animation: head-down 2.4s ease-in-out;
+  transform-box: fill-box; transform-origin: 20% 80%;
+}
 @keyframes head-down {
   0%, 100% { transform: rotate(0deg); }
-  30%, 70% { transform: rotate(38deg) translateY(10px); }
+  30%, 70% { transform: rotate(18deg) translateY(8px); }
 }
-@keyframes paw-up {
-  0%, 100% { transform: rotate(0deg); }
-  30%, 70% { transform: rotate(-70deg); }
-}
-@keyframes lick {
-  0%, 100% { transform: scaleY(0.2); opacity: 0; }
-  50% { transform: scaleY(1); opacity: 1; }
-}
-#tongue { transform-box: fill-box; transform-origin: 50% 0%;
-  opacity: 0; }
 
-/* ---- stretch: long body, tail up ------------------------------- */
+/* ---- stretch: long body ----------------------------------------- */
 .st-stretch svg { animation: demo-stretch 2s ease-in-out; }
 @keyframes demo-stretch {
   0%, 100% { transform: scaleX(1); }
-  45% { transform: scaleX(1.18) translateX(6px); }
-}
-.st-stretch #g-tail { animation: tail-up 2s ease-in-out; }
-@keyframes tail-up {
-  0%, 100% { transform: rotate(0deg); }
-  45% { transform: rotate(-35deg); }
+  45% { transform: scaleX(1.15) translateX(6px); }
 }
 
 /* ---- pause: freeze everything ---------------------------------- */
