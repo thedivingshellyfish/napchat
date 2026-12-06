@@ -51,6 +51,9 @@ export function chatPanel(config, messages, avatar, names) {
     </form>
     <p id="creator-status" class="status" role="status"></p>
     <div class="button-row">
+      ${config.settings.evaluation ? `<button type="button"
+        class="button" data-step="report">${t("report.open")}</button>`
+        : ""}
       <button type="button" class="button button--ghost"
         data-chat="export">${t("chat.export")}</button>
       <button type="button" class="button button--ghost"

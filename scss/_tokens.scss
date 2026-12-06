@@ -47,6 +47,11 @@
   --blush: #f7c1c8;
   --nose: #e0869a;
 
+  // Two series in the evaluation (you / the bot). Checked with the
+  // dataviz palette validator: colour-blind safe, 3:1 on cards.
+  --series-user: #5b34b8;
+  --series-bot: #c2336f;
+
 
   // Sizes
   --radius: 1rem;
@@ -88,4 +93,8 @@
   --tuft: #6f9a86;
 
   --line: #0d0b12;
+
+  // Own night steps (the day colours would be too dark here).
+  --series-user: #8b6cf0;
+  --series-bot: #e85d9f;
 }

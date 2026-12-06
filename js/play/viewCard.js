@@ -8,6 +8,8 @@ import { drawAvatar } from "../avatar/drawAvatar.js";
 import { loadAvatar } from "../avatar/loadAvatar.js";
 import { avatarStudio } from "../avatar/avatarStudio.js";
 import { chatPanel } from "../chat/chatPanel.js";
+import { reportPanel } from "../report/reportPanel.js";
+import { loadReport } from "../report/loadReport.js";
 import { chatNames } from "../chat/chatNames.js";
 import { loadChat } from "../chat/loadChat.js";
 import { cardColor } from "./cardColor.js";
@@ -17,9 +19,10 @@ import { noConfig } from "./noConfig.js";
 import { viewNotFound } from "../views/viewNotFound.js";
 
 /**
- * One character card, after a group tapped it. Two steps:
+ * One character card, after a group tapped it. Three steps:
  * 1. design the avatar (with the short card description, maybe a
- *    timer), 2. chat – built in, or copy & paste.
+ *    timer), 2. chat – built in, or copy & paste, 3. evaluation
+ *    (only with the built-in chat, if the creator switched it on).
  *
  * @param {string} id - card position, "0" = first card
  * @returns {{title: string, html: string, bind?: Function}}
@@ -33,15 +36,20 @@ export function viewCard(id) {
   const names = chatNames(card, config, i);
   const name = escapeHtml(names.bot);
   const avatar = loadAvatar(i);
-  const copy = AI_PRESETS.find((p) => p.id === config.ai.preset).mode
-    === "copy";
-  const step = sessionGet(`step.${i}`) === "chat" ? "chat" : "avatar";
+  const mode = AI_PRESETS.find((p) => p.id === config.ai.preset).mode;
+  const copy = mode === "copy";
+  const saved = sessionGet(`step.${i}`);
+  const canReport = !copy && config.settings.evaluation;
+  const step = saved === "report" && canReport ? "report"
+    : saved === "chat" || saved === "report" ? "chat" : "avatar";
   const role = config.role.name ? `<details class="panel role-card">
       <summary><h2>${t("play.roleTitle",
         { name: escapeHtml(config.role.name) })}</h2></summary>
       <div class="prose">${renderMarkdown(config.role.text).html}
       </div></details>` : "";
   const main = step === "avatar" ? avatarStudio(avatar, config.settings)
+    : step === "report" ? reportPanel(config, loadChat(i), names,
+      loadReport(i), mode === "local")
     : copy ? copyPanel(card, config)
     : chatPanel(config, loadChat(i), avatar, names);
   const html = `
