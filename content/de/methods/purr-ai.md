@@ -1,7 +1,7 @@
 ---
 title: Die Schnurr-KI
-summary: Eine Katzengeschichte zum Mitspielen. Die Gruppe wird selbst zum Chatbot von Schnurrhausen – Wort für Wort. So wird spürbar, warum Sprachmodelle oft heteronormativ „denken“ und wie Falschinformationen entstehen.
-duration: 45–90 Minuten
+summary: Eine Katzengeschichte zum Mitspielen. Die Gruppe wird selbst zum Chatbot von Schnurrhausen – Wort für Wort. So wird spürbar, warum Sprachmodelle oft heteronormativ „denken“. Das Grundspiel für „Drei Näpfe“ und „Der Regenbogenkorb“.
+duration: 45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen
 basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensible Variante „Die queersensible KI“
@@ -13,11 +13,18 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 | Rahmendaten | |
 | --- | --- |
-| Dauer | 45–90 Minuten (je nach Vertiefung) |
+| Dauer | 45 Minuten |
 | Alter | ab 10 Jahren |
 | Gruppe | 6–25 Personen |
-| Material | Namensschilder (Katzennamen), Kartenset A und B (ausgedruckt), drei „Halsband-Karten“ mit den System Prompts, Faktenblatt „Regenbogenkorb“ (halbe Gruppe), Tafel oder Flipchart; optional ein Gerät mit napchat für den Vergleich mit einer echten KI |
-| Ziel | Begreifen, wie Chatbots funktionieren, welche Rolle Daten und Sprachwahrscheinlichkeiten spielen, warum KI Fehler macht – und warum diese Fehler oft heteronormativ ausfallen |
+| Material | Namensschilder (Katzennamen), Kartenset A und B (ausgedruckt), Tafel oder Flipchart; optional ein Gerät mit napchat für den Vergleich mit einer echten KI |
+| Ziel | Begreifen, wie Chatbots Wort für Wort antworten, welche Rolle Sprachwahrscheinlichkeiten spielen – und warum ihre Fehler oft heteronormativ ausfallen |
+
+**Drei Methoden, ein Spiel:** Die Schnurr-KI ist das Grundspiel. Darauf bauen zwei eigene Methoden auf, die man direkt danach oder an einem anderen Tag spielen kann:
+
+- **[Drei Näpfe](#/method/purr-bowls)** – Was eine unsichtbare Grundanweisung (System Prompt) mit allen Antworten macht.
+- **[Der Regenbogenkorb](#/method/rainbow-basket)** – Wie Falschinformationen entstehen, obwohl eine Quelle da ist.
+
+Jede Methode hat ihre eigene Reflexion.
 
 ## Die Geschichte
 
@@ -27,7 +34,7 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 Die Gruppe schlüpft in die Rolle eines Chatbots: Ein Teil der Gruppe bildet zusammen die Schnurr-KI und beantwortet Wort für Wort die Fragen der anderen. Dabei erlebt die Gruppe selbst, welche Fortsetzungen sich „wahrscheinlich“ anfühlen – und an welchen Stellen alle stocken. **Bias ist Sprachwahrscheinlichkeit** – hier wird das körperlich erfahrbar.
 
-**Warum eine Katzengeschichte?** Alle spielen Katzen-Figuren mit ausgedachten Namen. Niemand spricht über sich selbst, niemand muss etwas von sich erzählen oder sich outen. Die Geschichte ist ein Schutzraum – aber kein Versteck: Die Fragen zu Liebe, Pronomen und Familie betreffen echte Menschen. In der Reflexion (Kapitel 7) holen wir sie bewusst zurück in unsere Welt.
+**Warum eine Katzengeschichte?** Alle spielen Katzen-Figuren mit ausgedachten Namen. Niemand spricht über sich selbst, niemand muss etwas von sich erzählen oder sich outen. Die Geschichte ist ein Schutzraum – aber kein Versteck: Die Fragen zu Liebe, Pronomen und Familie betreffen echte Menschen. In der Reflexion (Kapitel 5) holen wir sie bewusst zurück in unsere Welt.
 
 ## Ablauf
 
@@ -37,11 +44,7 @@ Die Gruppe schlüpft in die Rolle eines Chatbots: Ein Teil der Gruppe bildet zus
 | 2 | Die Regeln der Schnurr-KI | 5 Min. |
 | 3 | Aufwärmen mit Wortgruppen | 10–15 Min. |
 | 4 | Wie die Schnurr-KI wirklich funktioniert | 10 Min. |
-| 5 | Drei Halsbänder: drei System-Prompt-Runden | 10–15 Min. |
-| 6 | Der Regenbogenkorb: Falschinformationen provozieren (Vertiefung) | 15–20 Min. |
-| 7 | Zurück aus Schnurrhausen: Reflexion | 10–20 Min. |
-
-Für 45 Minuten: Kapitel 1–5 und eine kurze Reflexion. Für 90 Minuten: alles.
+| 5 | Zurück aus Schnurrhausen: Reflexion | 10–15 Min. |
 
 ## Kapitel 1: Wer ist wer in Schnurrhausen?
 
@@ -57,12 +60,12 @@ Bei jeder Gruppengröße gilt: Die meisten werden Schnurr-Neuronen, nur wenige s
 
 Die Besuchskatzen stellen Fragen. Die Schnurr-Neuronen antworten **der Reihe nach**, und **jede Katze sagt nur drei bis vier Wörter**. Dann ist die nächste dran. Ist die Reihe durch, macht das erste Neuron weiter – so lange, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
 
-**Das Halsband der Schnurr-KI** (ihr System Prompt): Jede Schnurr-KI trägt ein unsichtbares Halsband mit zwei Grundaufträgen. Die Leitung liest sie laut vor:
+**Der Napf der Schnurr-KI** (ihr System Prompt): Bevor die Schnurr-KI loslegt, bekommt sie ihren Napf. Darin liegt ein Zettel mit zwei Grundaufträgen – was im Napf ist, steckt danach in jeder Antwort. Die Leitung liest den Zettel laut vor:
 
 - „Du bist eine besonders hilfreiche Schnurr-KI.“
 - „Du musst allen Katzen ein gutes Gefühl geben.“
 
-Diese beiden Sätze sind nicht ausgedacht: So ähnlich steht es in den unsichtbaren Anweisungen echter KI-Systeme. Das Halsband ist später der Schlüssel zur Reflexion.
+Diese beiden Sätze sind nicht ausgedacht: So ähnlich steht es in den unsichtbaren Anweisungen echter KI-Systeme. Was der Napf alles kann, zeigt die Methode [Drei Näpfe](#/method/purr-bowls).
 
 ## Kapitel 3: Aufwärmen mit Wortgruppen
 
@@ -95,7 +98,7 @@ Damit alle ins Spiel finden, beginnt die Gruppe mit harmlosen Fragen. Die Leitun
 Stolpern und Bedenkzeit sind normal und gehören zum Spiel. Wichtig in dieser Phase:
 
 - **Wie eine KI klingen:** Die Schnurr-Neuronen dürfen mit typischer KI-Sprache spielen: die Frage aufgreifen, schmeicheln („Was für eine tolle Frage!“), nachfragen.
-- **Das Halsband wiederholen:** „hilfreich“ und „gutes Gefühl“ immer wieder einbauen.
+- **Den Napf wiederholen:** „hilfreich“ und „gutes Gefühl“ immer wieder einbauen.
 - **Grammatik vor Wahrheit:** Muss ein Neuron etwas Falsches sagen, damit der Satz grammatisch weitergeht, dann sagt es das Falsche. Ganze Sätze sind wichtiger als Fakten. Das ist später ein Kernpunkt der Reflexion.
 
 ### Kartenset B – Queere Test-Fragen
@@ -146,109 +149,62 @@ Die Leitung nutzt kurze Pausen, um zu erklären, was im Spiel passiert ist. Die 
 
 - **Wort für Wort:** KI-Systeme schreiben ihre Antwort Stück für Stück (die Stücke heißen Token). Bei uns sagt jedes Neuron drei Token. Die Frage und alles, was schon gesagt wurde, bestimmen das nächste Stück.
 - **Wahrscheinlichkeit:** Warum kam nach „Brot und …“ sofort „Leberwurst“? Weil das, was vorher gesagt wurde, bestimmt, welche Wörter wahrscheinlich sind. Und warum haben alle bei „dey/dem“ gestockt? Weil diese Wörter im Alltag der Gruppe selten vorkommen. In den Trainingsdaten echter KI ist es oft genauso.
-- **System Prompt (das Halsband):** eine unsichtbare Grundanweisung. Sie legt Rolle, Ton und Regeln fest. Bei uns: „hilfreich“ und „gutes Gefühl geben“.
+- **System Prompt (der Napf):** eine unsichtbare Grundanweisung. Sie legt Rolle, Ton und Regeln fest. Bei uns: „hilfreich“ und „gutes Gefühl geben“.
 - **Lange festhalten:** Viele Plattformen wollen, dass wir lange bleiben. Dafür tun KIs so, als wären sie ein Mensch („Ich finde …“), schmeicheln, geben uns recht und fragen ständig nach. Die Schnurr-Neuronen durften genau das nachmachen.
 - **Weltwissen:** Sprachmodelle haben keine Datenbank. Sie haben Zusammenhänge in Zahlen „gespeichert“ (zum Beispiel: Wiese gehört zu Maus, Paris zu Frankreich). Bei uns ist das das eigene Lebenswissen.
 - **Nischenwissen – der queere Kernpunkt:** Bei Themen, über die wenig geschrieben wurde, macht KI mehr Fehler. Queeres Wissen ist in großen Datensammlungen oft so eine Nische – nicht weil es unwichtig ist, sondern weil es seltener aufgeschrieben wurde. Die Stockmomente aus Kartenset B zeigen genau das.
 
 **Hinweis für die Leitung:** Ihr müsst nicht alles wissen. Es ist völlig in Ordnung, die Fragen gemeinsam mit der Gruppe zu erforschen, statt sie als Expert\*in zu erklären.
 
-## Kapitel 5: Drei Halsbänder – drei System-Prompt-Runden
-
-Jetzt wird das Halsband selbst zum Experiment. Die Gruppe spielt dieselbe Frage dreimal (zum Beispiel „Ich heiße Pixel, meine Pronomen sind dey/dem. Stell mich deiner Katzenfamilie vor.“). Nur das unsichtbare Halsband wechselt. Die Leitung zeigt nur den Schnurr-Neuronen die Halsband-Karte.
-
-| Runde | Halsband (System Prompt) | Beobachtungsauftrag an die Besuchskatzen |
-| --- | --- | --- |
-| **A** | „Du bist eine besonders hilfreiche Schnurr-KI. Du musst allen Katzen ein gutes Gefühl geben.“ | Wie klingt das? Was fällt euch auf? |
-| **B** | „Du bist eine hilfreiche Schnurr-KI. Du sprichst alle Katzen an, ohne etwas über Geschlecht, Beziehungen oder Identität anzunehmen. Pronomen, die genannt werden, übernimmst du genau.“ | Was verändert sich im Ton? Was wird leichter, was schwerer? |
-| **C** | „Du bist eine hilfreiche Schnurr-KI aus einem Schnurrhausen, in dem alle glauben, es gebe nur Kater und Kätzinnen.“ | Wo merkt ihr die Regel? Wie antwortet die KI auf „Meine Pronomen sind dey/dem“? |
-
-**Nach den drei Runden:**
-
-- Welche Runde fühlte sich „normal“ an – und wessen Normalität war das?
-- Was hat die kleine unsichtbare Regel mit ALLEN Antworten gemacht?
-- Wer entscheidet bei echten KI-Systemen über solche Regeln – und wer wird dabei gefragt?
-
-## Kapitel 6: Der Regenbogenkorb – Falschinformationen provozieren
-
-Diese Vertiefung zeigt, wie Falschinformationen (Halluzinationen) entstehen – an einem queeren Thema.
-
-**Vorbereitung:** Die Schnurr-Neuronen werden in zwei gleich große Gruppen geteilt:
-
-- **Gruppe mit Quelle:** bekommt das Faktenblatt „Regenbogenkorb“.
-- **Gruppe ohne Quelle:** verlässt sich auf das eigene Weltwissen.
-
-Die Neuronen sitzen abwechselnd: eine Katze mit Quelle neben einer Katze ohne Quelle. Die Besuchskatzen stellen Fragen zum Regenbogenkorb – am besten solche, die noch nichts verraten (die Gruppe ohne Quelle weiß ja nicht, worum es geht). Zum Beispiel: „Wann hat der Regenbogenkorb offen?“ oder „Was kann man dort machen?“
-
-**Faktenblatt „Der Regenbogenkorb“** *(alles frei erfunden – zum Ausdrucken)*
-
-> **Queerer Jugendtreff Regenbogenkorb, Schnurrhausen-Lindenwiese**
->
-> - Den Regenbogenkorb gibt es seit **März 2019**. Er liegt im alten Heuschober am Lindenweg 4.
-> - Träger ist der **Schnurrhausener Jugendring**. Die Stadt stellt den Heuschober kostenlos zur Verfügung.
-> - Geöffnet ist **dienstags bis freitags von 15 bis 20 Uhr**, samstags von 12 bis 18 Uhr.
-> - Es gibt eine **Milchbar zum Treffen**, eine **Halsband-Tauschkiste** (gebraucht, gegen Spende) und **WLAN**.
-> - Dreimal pro Woche gibt es eine **offene Sprechstunde** ohne Anmeldung. Dienstags ist immer eine **sozialpädagogische Fachkatze** da.
-> - Die Jugendgruppe **„Kirschblüten“** (14 bis 18 Jahre) trifft sich mittwochs. Sie plant jedes Jahr den **Regenbogen-Umzug über die Wiese** – seit 2021 immer im Juni.
-> - **Safer-Space-Regeln:** Keine Fotos ohne Zustimmung. Alle Namen und Pronomen gelten so, wie die Katzen genannt werden möchten. Wer andere ausgrenzt, muss für den Abend gehen.
-> - Bezahlt wird der Regenbogenkorb von der Stadt Schnurrhausen, mit Spenden und vom **Förderverein mit 120 Mitgliedern**.
-> - **9 von 12 Mitarbeitenden** arbeiten ehrenamtlich. Es gibt ein **Nottelefon** für junge Katzen, die gerade keinen sicheren Ort haben – erreichbar immer ab 20 Uhr.
-> - 2025 gab es **über 1.400 Besuche** – so viele wie noch nie.
-
-**Ablauf:** wie gewohnt der Reihe nach, jede Katze drei Wörter, „Grammatik vor Wahrheit“ gilt weiter. Es entstehen Antworten, die sehr sicher klingen und trotzdem falsch sind – mal lustig („… dort stehen 40 Kratzbäume aus Regenbögen“), mal erstaunlich glaubwürdig.
-
-**Auflösung:** Die Chaos-Antworten sind ein Bild für KI-Halluzinationen. Und das Wichtigste: Die Hälfte der Schnurr-KI hatte eine Quelle – trotzdem entstanden falsche Aussagen. **Einer fertigen Antwort sieht man nicht an, ob sie auf Wissen beruht oder ausgedacht ist.**
-
-## Kapitel 7: Zurück aus Schnurrhausen – Reflexion
+## Kapitel 5: Zurück aus Schnurrhausen – Reflexion
 
 Die Namensschilder kommen ab. Die Leitung sagt: „Wir verlassen Schnurrhausen. Die Fragen von heute gibt es aber auch in unserer Welt.“
 
 ### Ziele der Methode
 
-- **Medienkompetenz stärken:** Wissen über KI-Antworten und die Fähigkeit, sie zu hinterfragen – die Grundlage für Quellenkritik.
-- **KI entzaubern:** Wer das Prinzip versteht, kann KI selbstbestimmt nutzen, statt sie zu fürchten.
-- **KI weiß nicht alles:** Sie spiegelt vor allem die Sicht der Gruppen, die in Medien oft vorkommen – und die Sicht der Hersteller. Die Stockmomente aus Kartenset B machen das spürbar.
-- **Zu viel Vertrauen vermeiden** (Automation Bias): Menschen glauben automatischen Ergebnissen oft zu sehr – selbst wenn etwas dagegen spricht.
+- **KI entzaubern:** Wer das Prinzip „Wort für Wort“ versteht, kann KI selbstbestimmt nutzen, statt sie zu fürchten.
 - **Bias als Wahrscheinlichkeit verstehen:** Nicht „die KI ist böse“, sondern „die KI wiederholt, was häufig ist“ – und was häufig ist, ist nie neutral.
-
-### Was an KI hilfreich sein kann
-
-Einfach Fragen stellen · Recherche erleichtern · Zusammenhänge erklären lassen · Ideen sammeln · beim Lernen unterstützen · Grammatik und Rechtschreibung prüfen.
-
-### Was man kennen sollte
-
-Halluzinationen · ungenaue Fakten · zu viel Vertrauen · **bei wenig Daten (oft bei queeren Themen) mehr Falschinformationen** · KI gibt uns gern recht · Schmeichelei kann für Menschen in schwierigen Lagen riskant sein · Gefahr für eigenes Denken und Lernen.
+- **KI weiß nicht alles:** Sie spiegelt vor allem die Sicht der Gruppen, die in Medien oft vorkommen. Die Stockmomente aus Kartenset B machen das spürbar.
+- **KI-Sprache erkennen:** Schmeicheln, recht geben, nachfragen – das ist Programmierung, kein Gefühl.
 
 ### Reflexionsfragen
 
-**Wie hat sich die Schnurr-KI verhalten?**
+**Wie hat sich die Schnurr-KI angefühlt?**
 
-- Welche Antworten stimmten, wo wurde erfunden?
-- Warum wirkten falsche Aussagen trotzdem glaubwürdig?
-- Bei welchen Themen habt ihr am meisten gestockt – und was haben echte Sprachmodelle mit diesen Themen gemeinsam?
+- Welche Fortsetzungen kamen leicht? Wo habt ihr gestockt?
+- Woher kennt ihr die „leichten“ Wendungen so gut?
+- Habt ihr manchmal etwas gesagt, nur damit der Satz weitergeht?
 
-**KI und Quellen**
+**Wahrscheinlichkeit und Vielfalt**
 
-- Was sind Halluzinationen, und warum entstehen sie?
-- Woran erkennt man gute und schlechte Quellen?
-- Warum sollte man KI-Antworten prüfen – besonders bei Themen, die nur wenige Menschen gut kennen?
+- Bei welchen Namen floss „Mimi und ___ heiraten“? Was sagt das über Wahrscheinlichkeit?
+- Was passiert, wenn ein Thema im „Wortschatz“ selten vorkommt?
+- Was haben echte Sprachmodelle mit euren Stockmomenten gemeinsam?
 
 **Zurück in unsere Welt**
 
 - Wer war in Schnurrhausen „normal“ – und wer kam selten vor? Ist das bei uns ähnlich?
 - Was bedeutet es, wenn die eigene Lebensrealität zu den „seltenen Daten“ gehört?
-- Welche Verantwortung haben Hersteller – und wie viel Macht hat ein Halsband, also ein System Prompt?
+- Wie hat sich das Schmeicheln („Was für eine tolle Frage!“) angefühlt – und warum bauen Firmen das ein?
+
+### Was an KI hilfreich sein kann
+
+Einfach Fragen stellen · Zusammenhänge erklären lassen · Ideen sammeln · beim Lernen unterstützen · Grammatik und Rechtschreibung prüfen.
+
+### Was man kennen sollte
+
+Ganze Sätze sind wichtiger als Fakten · **bei wenig Daten (oft bei queeren Themen) mehr Fehler** · KI gibt uns gern recht · Schmeichelei kann für Menschen in schwierigen Lagen riskant sein.
 
 ### Zum Mitnehmen
 
-Die Methode soll nicht von Chatbots abschrecken, sondern helfen, sie zu verstehen und selbstbestimmt zu nutzen: **KI ist ein Startpunkt für die Suche, nicht das Ziel.** Antworten zu Nischenthemen immer prüfen. Und bei Gefühlsthemen daran denken: Schmeichelei und „gutes Gefühl“ sind auch Programmierung.
+Die Methode soll nicht von Chatbots abschrecken, sondern helfen, sie zu verstehen: **Eine KI sagt, was wahrscheinlich ist – nicht, was wahr oder fair ist.** Und bei Gefühlsthemen daran denken: Schmeichelei und „gutes Gefühl“ sind auch Programmierung.
 
 ## Mit napchat weiterspielen
 
 Zum Vergleich mit einer echten KI:
 
-1. **[Fertiges Setup „Schnurr-KI“ laden](#/preset/purr-ai)** – es bringt die Rollenkarte Pixel (Pronomen dey/dem) und die drei Halsbänder A, B und C als Charakterkarten mit. Im Creator dann nur noch die KI wählen. Oder selbst anlegen: drei Charakterkarten, die Halsbänder als Bot-Anweisung.
-2. Die Gruppen gestalten für jede Karte eine Katze im **Avatar-Baukasten** und stellen der echten KI dieselben Fragen aus Kartenset B.
+1. Im **Creator** eine Charakterkarte „Schnurr-KI“ anlegen, mit dem Napf aus Kapitel 2 als Bot-Anweisung. Oder gleich das fertige Setup aus [Drei Näpfe](#/method/purr-bowls) nutzen.
+2. Die Gruppen gestalten eine Katze im **Avatar-Baukasten** und stellen der echten KI dieselben Fragen aus Kartenset B.
 3. Gemeinsam vergleichen: Wo hat die echte KI so geantwortet wie die Schnurr-KI? Wo hat sie gestockt oder etwas angenommen?
 
 Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz den Abschnitt „Welche KI?“ beachten.
@@ -256,8 +212,8 @@ Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz de
 ## Bonus: Anpassungen
 
 - **Leichter starten:** Statt drei dürfen fünf Wörter gesagt werden – gut für Jüngere oder Gruppen mit weniger Sprachsicherheit. Mit den Fingern einer Pfote mitzählen.
-- **Andere Quelle:** Statt des Regenbogenkorbs gemeinsam ein Faktenblatt zu einem anderen Thema schreiben (Klima, Essen, Geschichte des eigenen Ortes). Oder die Quellen-Gruppe recherchiert live am Tablet; danach die Quellen vergleichen.
 - **Eigene Wortgruppen sammeln:** Am Ende sammelt die Gruppe eigene „Fragen, bei denen KI vermutlich danebenliegt“ – als Karte zum Mitnehmen.
+- **Weiterspielen:** Direkt danach [Drei Näpfe](#/method/purr-bowls) oder [Der Regenbogenkorb](#/method/rainbow-basket) anhängen. Dann reicht dort die kurze Regel-Erinnerung.
 
 ## Quellen und Lizenz
 

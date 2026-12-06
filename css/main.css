@@ -747,11 +747,11 @@ html:not(.motion-paused) .icon-play {
 }
 
 .walker.is-walking .cat-body {
-  animation: waddle 0.9s ease-in-out infinite;
+  animation: waddle 1.3s ease-in-out infinite;
 }
 
 .walker.is-sprinting .cat-body {
-  animation-duration: 0.35s;
+  animation-duration: 0.7s;
 }
 
 .walker.idle-hop .cat-body {

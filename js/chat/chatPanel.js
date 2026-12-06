@@ -22,12 +22,10 @@ import { helpDialog } from "./helpDialog.js";
 export function chatPanel(config, messages, avatar, names, prompt) {
   const preset = AI_PRESETS.find((p) => p.id === config.ai.preset);
   const last = [...messages].reverse().find((m) => m.mood);
-  const key = preset.mode === "api" ? `<div class="field">
-      <label for="chat-key">${t("chat.key")}</label>
-      <p class="field-hint" id="chat-key-hint">${t("chat.keyHint")}</p>
-      <input id="chat-key" type="password" autocomplete="off"
-        aria-describedby="chat-key-hint"
-        placeholder="${getApiKey() ? t("chat.keySaved") : ""}"></div>`
+  // The key is typed in once, in the creator (step "AI & settings").
+  const key = preset.mode === "api" && !getApiKey()
+    ? `<p class="note">${t("chat.keyMissing")}
+      <a href="#/creator" data-chat="to-key">${t("chat.keyGo")}</a></p>`
     : "";
   const user = escapeHtml(names.user);
   return `<section class="panel chat" aria-labelledby="chat-title">

@@ -12,6 +12,7 @@ import { importConfig } from "./importConfig.js";
 import { shareLink } from "./shareLink.js";
 import { bindQr } from "./bindQr.js";
 import { bindSteps } from "./bindSteps.js";
+import { bindApiKey } from "./bindApiKey.js";
 import { creatorNav } from "./creatorNav.js";
 import { renderRoute } from "../router/renderRoute.js";
 import { bindCards } from "./bindCards.js";
@@ -39,7 +40,9 @@ export function bindCreator() {
     updateQr();
   };
   let timer = 0;
-  form.addEventListener("input", () => {
+  form.addEventListener("input", (event) => {
+    // The API key is not part of the setup (see bindApiKey).
+    if (event.target.id.startsWith("c-ai-key")) return;
     window.clearTimeout(timer);
     timer = window.setTimeout(save, 400);
   });
@@ -49,11 +52,13 @@ export function bindCreator() {
       form.querySelector(".timer-minutes").hidden = !event.target.checked;
     }
     if (event.target.dataset.action === "import") return;
+    if (event.target.id.startsWith("c-ai-key")) return;
     save();
   });
   form.addEventListener("click", (event) => onAction(event, form, save));
   bindCards(form, () => renderRoute({ force: true, focus: false }));
   bindSteps(root);
+  bindApiKey(form);
   form.querySelector('[data-action="import"]')
     .addEventListener("change", (event) => onImport(event.target));
   updateQr();

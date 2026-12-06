@@ -96,19 +96,14 @@ export function bindChat(i, card, config, names) {
       form.requestSubmit();
     }
   });
-  document.getElementById("chat-key")?.addEventListener("change",
-    (event) => {
-      sessionSet("apikey", event.target.value.trim() || null);
-      event.target.value = "";
-      event.target.placeholder = getApiKey() ? t("chat.keySaved") : "";
-      showStatus(t(getApiKey() ? "chat.keyStored" : "chat.keyCleared"));
-    });
   document.getElementById("chat-help").addEventListener("close", () => {
     cat.lie(false);
     document.querySelector('[data-chat="help"]').focus();
   });
   document.querySelector(".chat").addEventListener("click", (event) => {
     const action = event.target.closest("[data-chat]")?.dataset.chat;
+    // Open the creator right at the step with the key field.
+    if (action === "to-key") sessionSet("creator.step", "ai");
     const file = slugify(names.bot) || "bot";
     if (action === "export") {
       downloadFile(`napchat-chat-${file}.md`,

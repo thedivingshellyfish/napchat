@@ -13,7 +13,7 @@ title: Credits & licence
 ## Thanks and foundations
 
 - **"Die perfekte Freundin\* selber bauen"** (open session, June 2026) – the framework behind the method "Build the perfect queer AI".
-- **"Menschliche KI"** (human AI) by Daniel Aberl, JFF Demokratie / project Spielräume ([demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/), CC BY-ND 4.0) – game idea of the method "The Purr AI". The original text was not changed; the Purr AI is a separate guide, developed from the version "Die queersensible KI".
+- **"Menschliche KI"** (human AI) by Daniel Aberl, JFF Demokratie / project Spielräume ([demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/), CC BY-ND 4.0) – game idea of the methods "The Purr AI", "Three Bowls" and "The Rainbow Basket". The original text was not changed; the Purr AI is a separate guide, developed from the version "Die queersensible KI".
 - **Cat drawings:** drawn for napchat as SVG code. The round, cosy style was inspired by the cat stickers of [musfirarusdi_ on Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/). No Pixabay image is included in napchat.
 - **jellyqda** – sister project, source of the legal pages and the glowing jellyfish. The cat "h" in the logo borrows the shape and colours of the jellyqda jellyfish.
 - **Meadow:** drawn for napchat as SVG code, in the style of classic cartoon landscapes with rolling hills.

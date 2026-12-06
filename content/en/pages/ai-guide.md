@@ -34,7 +34,7 @@ napchat speaks the widely used "OpenAI-compatible" chat format (`/v1/chat/comple
 ### Handling the API key safely
 
 - Create a **separate project key** with a **spending limit**, just for the workshop. Delete it afterwards.
-- The key stays in the browser's memory only for the session and is never exported.
+- Type the key in once, in the creator (step 4 "AI and settings"). All chats on this device use it. It stays in this browser tab only and is never exported, linked or put into a QR code.
 - Even better: a small **proxy** on the facilitator's laptop keeps the key, so it never reaches the workshop devices (planned as `tools/proxy.py`).
 
 ## Local models: three things to know

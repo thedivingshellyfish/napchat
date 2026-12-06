@@ -26,7 +26,7 @@ export function startWandering() {
       if (now < Number(walker.dataset.next || 0)) continue;
       if (walker.querySelector(".is-busy")) continue;
       const ms = wanderStep(walker);
-      walker.dataset.next = String(now + ms + 800 + Math.random() * 3500);
+      walker.dataset.next = String(now + ms + 3000 + Math.random() * 6000);
     }
   }, 400);
 }

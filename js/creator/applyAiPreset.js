@@ -3,7 +3,8 @@ import { AI_PRESETS } from "../config/aiPresets.js";
 
 /**
  * When another AI connection is picked: fill in its address and model,
- * show its note, hide the fields for copy & paste.
+ * show its note, hide the fields for copy & paste and the key field
+ * for AIs without a key.
  *
  * @param {HTMLFormElement} form - the creator form
  */
@@ -13,6 +14,9 @@ export function applyAiPreset(form) {
   form["c-ai-url"].value = preset.baseUrl;
   form["c-ai-model"].value = preset.model;
   form.querySelector(".ai-fields").hidden = preset.mode === "copy";
+  for (const field of form.querySelectorAll(".ai-key")) {
+    field.hidden = preset.mode !== "api";
+  }
   document.getElementById("c-ai-note").textContent =
     t("ai.preset." + preset.id);
 }
