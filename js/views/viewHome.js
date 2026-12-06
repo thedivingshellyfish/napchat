@@ -7,7 +7,7 @@ import { methodCard } from "./methodCard.js";
 const STEPS = ["create", "share", "play", "reflect"];
 
 /**
- * The start page: welcome, how it works, methods, privacy promise.
+ * The start page: welcome, how it works, methods, privacy note.
  *
  * @returns {Promise<{title: string, html: string}>}
  */
