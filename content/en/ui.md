@@ -315,6 +315,25 @@ How this file works:
 - live.petStudio: Pet the cat
 - live.yourCat: Your cat
 - live.purr: {name} purrs.
+- live.movesTitle: Try the moves
+- live.movesHint: How does your cat move? Press a move and watch.
+- live.move.jump: Jump
+- live.move.wave: Wave
+- live.move.step: Knead
+- live.move.groom: Wash a paw
+- live.move.yawn: Yawn
+- live.move.wag: Wag the tail
+- live.move.lie: Lie down
+- live.move.sleep: Sleep
+- live.did.jump: {name} jumps.
+- live.did.wave: {name} waves a paw.
+- live.did.step: {name} kneads with the paws.
+- live.did.groom: {name} washes a paw.
+- live.did.yawn: {name} yawns.
+- live.did.wag: {name} wags the tail.
+- live.did.lie: {name} lies down.
+- live.did.up: {name} sits up again.
+- live.did.sleep: {name} lies down and falls asleep.
 
 ## Timer
 

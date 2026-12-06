@@ -35,7 +35,9 @@ export function bindStudio(i) {
     art.innerHTML = drawAvatar(avatar, { selected, id: "studio", mood });
   };
   const cat = makeAlive(stage, { draw, pet, name: t("live.yourCat"),
-    mood: () => avatar.mood });
+    mood: () => avatar.mood,
+    onLie: (down) => document.querySelector('[data-move="lie"]')
+      ?.setAttribute("aria-pressed", String(down)) });
   const list = (focus) => {
     area.innerHTML = itemList(avatar.items, selected) +
       itemControls(selected >= 0);
@@ -66,6 +68,19 @@ export function bindStudio(i) {
       save();
       // The cat shows the new look or face with a little move.
       cat.react(avatar.mood);
+    });
+  // Try out the moves: jump, wave, step, groom, yawn, wag, lie, sleep.
+  document.querySelector(".move-buttons").addEventListener("click",
+    (event) => {
+      const button = event.target.closest("[data-move]");
+      if (!button) return;
+      const move = button.dataset.move;
+      const lying = stage.classList.contains("is-lying");
+      if (move === "lie") cat.lie(!lying);
+      else if (move === "sleep") cat.sleep();
+      else cat.act(move);
+      const did = move === "lie" && lying ? "up" : move;
+      announce(t(`live.did.${did}`, { name: t("live.yourCat") }));
     });
   // A click on the cat itself (not on an extra) pets it, too.
   stage.addEventListener("click", (event) => {

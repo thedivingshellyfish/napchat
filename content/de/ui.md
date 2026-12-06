@@ -315,6 +315,25 @@ So funktioniert diese Datei:
 - live.petStudio: Katze streicheln
 - live.yourCat: Deine Katze
 - live.purr: {name} schnurrt.
+- live.movesTitle: Bewegungen ausprobieren
+- live.movesHint: Wie bewegt sich eure Katze? Drückt eine Bewegung und schaut zu.
+- live.move.jump: Springen
+- live.move.wave: Winken
+- live.move.step: Treteln
+- live.move.groom: Pfote putzen
+- live.move.yawn: Gähnen
+- live.move.wag: Schwanz wedeln
+- live.move.lie: Hinlegen
+- live.move.sleep: Schlafen
+- live.did.jump: {name} springt.
+- live.did.wave: {name} winkt mit der Pfote.
+- live.did.step: {name} tretelt mit den Pfoten.
+- live.did.groom: {name} putzt sich die Pfote.
+- live.did.yawn: {name} gähnt.
+- live.did.wag: {name} wedelt mit dem Schwanz.
+- live.did.lie: {name} legt sich hin.
+- live.did.up: {name} setzt sich wieder auf.
+- live.did.sleep: {name} legt sich hin und schläft ein.
 
 ## Timer
 

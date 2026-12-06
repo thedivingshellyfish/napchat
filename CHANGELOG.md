@@ -22,6 +22,14 @@ All notable changes are listed here. Newest first.
   and wakes up again. The pause button stops every move.
 - Avatar builder: every chosen face is shown with its move, so the
   emotions can be tried out; a paw button pets the cat.
+- The avatar moves like a real cat: front legs with paws, a curling
+  tail, head and body move on their own joints. Moves: jump, wave
+  (pink paw pads), knead, wash a paw (tongue out), yawn, wag, tilt
+  the head, droop, lie down and sleep. The cat does small moves by
+  itself, kneads when petted, yawns and lies down to sleep when
+  nobody does anything; a click or key wakes it. In the avatar
+  builder, buttons let groups try every move (screen readers hear
+  what the cat does). Same drawing as the meadow cats.
 - Chat: waits at most 90 s for an answer, then explains it in plain
   language (before, a hanging AI blocked the chat).
 - The avatar's mood is found by whole words only ("cry" no longer
