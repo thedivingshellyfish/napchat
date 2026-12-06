@@ -49,10 +49,54 @@
   font-size: 1.2rem;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.paths-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+// Three ways to start. Each box is one big link (WCAG 2.5.8).
+.paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.path-icon {
+  grid-row: span 2;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.path-title {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.path-text {
+  color: var(--muted);
 }
 
 .cards,
@@ -103,6 +147,13 @@
     outline: none;
     box-shadow: none;
   }
+}
+
+.card-setup {
+  // Sits above the big card link, so it can be clicked on its own.
+  position: relative;
+  z-index: 1;
+  margin: 0.75rem 0 0.5rem;
 }
 
 .card-more {
