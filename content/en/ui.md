@@ -104,14 +104,8 @@ How this file works:
 
 - creator.heading: Creator – prepare your workshop
 - creator.lead: Six steps. Everything is saved automatically – only on this device. Nothing is sent anywhere.
-- creator.step1: Choose a method
-- creator.step1Text: Start with a ready-made method, or write your own cards.
-- creator.method: Method
-- creator.method.build-your-bot: Build your bot
-- creator.method.custom: My own cards
-- creator.loadPreset: Fill in the cards of this method
-- creator.confirmPreset: This replaces the role card and all character cards. Continue?
-- creator.presetLoaded: The cards of the method are filled in.
+- creator.step1: Name the workshop
+- creator.step1Text: The title shows up on the play screen and on the evaluation.
 - creator.title: Title of the workshop (shown on the play screen)
 - creator.step2: Role card
 - creator.step2Text: The fictional character everybody chats as. This keeps real personal data out of the chat. Leave it empty if your method has no role.

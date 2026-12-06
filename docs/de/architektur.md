@@ -87,9 +87,8 @@ Schema-Version `napchat: 1`). Alles, was hereinkommt – Datei, Link,
 Vorlage –, geht durch `config/validateConfig.js`: nur bekannte Felder,
 auf eine Höchstlänge gekürzt, Farben und Hintergründe aus festen Listen,
 Bilder nur als geprüfte `data:image/…`-URLs, Adressen nur http/https.
-Der API-Schlüssel ist nie Teil eines Setups. Vorlagen sind
-Markdown-Dateien in `content/<lang>/presets/`, gelesen von
-`config/parsePreset.js`.
+Der API-Schlüssel ist nie Teil eines Setups. Die Methode ist fest
+eingestellt: `app/methods.js` listet die eine fertige Methode.
 
 Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
 `#/play/<n>`, `#/load/<setup>`. Seiten mit Formularen geben eine

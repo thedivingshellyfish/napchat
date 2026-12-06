@@ -93,8 +93,8 @@ version `napchat: 1`). Everything that comes in – file, link, preset –
 goes through `config/validateConfig.js`: only known fields, cut to a
 maximum length, colours and backgrounds from fixed lists, pictures only
 as checked `data:image/…` URLs, addresses only http/https. The API key
-is never part of a setup. Presets are Markdown files in
-`content/<lang>/presets/`, read by `config/parsePreset.js`.
+is never part of a setup. The method is fixed: `app/methods.js` lists
+the one ready-made method.
 
 ## Avatar and chat (round 3)
 

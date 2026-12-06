@@ -1,4 +1,5 @@
 import { validateConfig } from "../config/validateConfig.js";
+import { METHODS } from "../app/methods.js";
 
 /**
  * Read all creator fields into a config.
@@ -15,7 +16,8 @@ export function readCreatorForm(form, current) {
   const get = (name) => String(data.get(name) ?? "");
   return validateConfig({
     title: get("c-title"),
-    method: get("c-method"),
+    // no method select any more: the one shipped method is the default
+    method: METHODS[0],
     role: { name: get("c-role-name"), text: get("c-role-text") },
     cards: cardNumbers(form).map((i) => ({
       name: get(`c-card${i}-name`),

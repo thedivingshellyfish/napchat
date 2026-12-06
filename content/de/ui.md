@@ -104,14 +104,8 @@ So funktioniert diese Datei:
 
 - creator.heading: Creator – bereite deinen Workshop vor
 - creator.lead: Sechs Schritte. Alles wird automatisch gespeichert – nur auf diesem Gerät. Nichts wird verschickt.
-- creator.step1: Methode wählen
-- creator.step1Text: Starte mit einer fertigen Methode oder schreib eigene Karten.
-- creator.method: Methode
-- creator.method.build-your-bot: Bau deinen Bot
-- creator.method.custom: Eigene Karten
-- creator.loadPreset: Karten dieser Methode einfüllen
-- creator.confirmPreset: Das ersetzt die Rollenkarte und alle Charakterkarten. Weiter?
-- creator.presetLoaded: Die Karten der Methode sind eingefüllt.
+- creator.step1: Workshop benennen
+- creator.step1Text: Der Titel steht auf dem Spielbildschirm und auf der Auswertung.
 - creator.title: Titel des Workshops (steht auf dem Spielbildschirm)
 - creator.step2: Rollenkarte
 - creator.step2Text: Die fiktive Figur, als die alle chatten. So bleiben echte persönliche Daten aus dem Chat. Leer lassen, wenn deine Methode keine Rolle hat.

@@ -1,7 +1,6 @@
 import { t } from "../i18n/t.js";
 import { loadConfig } from "../config/loadConfig.js";
 import { saveConfig } from "../config/saveConfig.js";
-import { loadPreset } from "../config/loadPreset.js";
 import { clearAllData } from "../config/clearAllData.js";
 import { makeEmptyConfig } from "../config/makeEmptyConfig.js";
 import { copyText } from "../util/copyText.js";
@@ -14,7 +13,6 @@ import { shareLink } from "./shareLink.js";
 import { qrSvg } from "../util/qrSvg.js";
 import { renderRoute } from "../router/renderRoute.js";
 import { bindCards } from "./bindCards.js";
-import { creatorState } from "./creatorState.js";
 
 /**
  * Make the creator work: save on every change, and the buttons for
@@ -66,15 +64,7 @@ export function bindCreator() {
  */
 async function onAction(event, form, save) {
   const action = event.target.closest("[data-action]")?.dataset.action;
-  if (action === "load-preset") {
-    if (!window.confirm(t("creator.confirmPreset"))) return;
-    const id = form["c-method"].value;
-    saveConfig(id === "custom" ? makeEmptyConfig() :
-      (await loadPreset(id)) || makeEmptyConfig());
-    creatorState.card = 0;
-    await renderRoute({ force: true, focus: false });
-    showStatus(t("creator.presetLoaded"));
-  } else if (action === "export") {
+  if (action === "export") {
     save();
     exportConfig(loadConfig());
     showStatus(t("creator.exported"));
