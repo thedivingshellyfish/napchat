@@ -67,6 +67,7 @@ design/             Entwurfs-Zeichnungen (lädt die Seite nicht)
 ```bash
 pip install libsass             # einmalig, für den SCSS-Build
 python3 tools/build_css.py      # SCSS → css/main.css
+python3 tools/build_preload.py  # JS-Dateiliste in index.html
 python3 tools/check_lines.py    # höchstens 80 Zeichen pro Zeile
 python3 tools/check_i18n.py     # alle Sprachen vollständig
 ```

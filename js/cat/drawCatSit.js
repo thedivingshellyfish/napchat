@@ -35,6 +35,8 @@ function leg(side) {
  * The parts are groups, so a live avatar (js/live/) can move them:
  * .cat-tail-wrap, .cat-torso (body and ears), .cat-leg--l/--r
  * (front legs with paws), .cat-head (the face).
+ * The legs come after the face, so a paw raised to wash the face
+ * lies in front of the cheeks, not behind them.
  *
  * @param {string} mood - face mood, see drawEyes
  * @param {boolean} [wave=false] - raise one paw to say hello
@@ -62,7 +64,7 @@ export function drawCatSit(mood, wave = false, pattern = "") {
       <path class="cat-ear" d="M145 40 L136 55 L150 62 Z"/>
       <path class="cat-chest" d="M90 126 Q100 134 110 126"/>
     </g>
-    ${leg("l")}${leg("r")}
     <g class="cat-head">${drawFace(100, 98, mood)}</g>
+    ${leg("l")}${leg("r")}
     ${paw}`;
 }

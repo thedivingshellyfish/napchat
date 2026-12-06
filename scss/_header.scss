@@ -133,8 +133,11 @@
   border: 2px solid var(--border);
   border-radius: 999px;
 
+  // The inner group has no own background or corners, so the round
+  // panel edge stays clean on both sides.
   .lang-switch {
     padding: 0 4px 0 0;
+    background: transparent;
     border: 0;
     border-right: 2px solid var(--border);
     border-radius: 0;

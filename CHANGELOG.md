@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Faster, calmer start.** All JavaScript files are asked for at
+  once (`modulepreload` list, written by `tools/build_preload.py`,
+  checked by the CI): in a test with network delay the text showed
+  after about 0.4 s instead of 1 s. Night mode, paused animations
+  and the language are set before the first paint (no white flash,
+  no English menu for a moment). A slow start shows "napchat is
+  waking up …".
+- Header panel: the left edge is clean now (the language buttons no
+  longer had their own square background).
+- Avatar: when the cat washes its face, the paw is in front of the
+  cheek, not behind the blush.
 - **Bug fixed: methods were missing on GitHub Pages.** Pages ran
   Jekyll, which turns Markdown files with front matter into HTML, so
   the method files were not found. An empty `.nojekyll` file turns

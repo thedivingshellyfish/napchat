@@ -21,10 +21,14 @@ import { renderRoute } from "../router/renderRoute.js";
  * then the decorations, then the page itself.
  */
 async function main() {
+  const lang = detectLanguage();
+  // Both text files load at the same time, not one after the other.
+  loadUiStrings(lang);
   state.fallback = await loadUiStrings("en");
   initTheme();
   initMotion();
-  await setLanguage(detectLanguage());
+  await setLanguage(lang);
+  document.documentElement.classList.remove("is-loading");
   initLanguageButtons();
   initSkipLink();
   initStickyHeader();

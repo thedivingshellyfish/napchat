@@ -74,3 +74,29 @@ h3 {
 [data-theme="light"] .night-only {
   display: none !important;
 }
+
+// Start: until the texts are loaded in the right language, the
+// words in menu and footer stay invisible (no English flash). The
+// class is set by js/app/earlyStart.js and removed by main.js.
+.is-loading [data-i18n] {
+  visibility: hidden;
+}
+
+// "napchat is waking up …": only if the start takes longer than
+// half a second, so a fast start shows nothing at all.
+.loading-note {
+  margin: 3rem 0;
+  text-align: center;
+  color: var(--muted);
+  opacity: 0;
+  animation: loading-in 0.3s ease 0.5s forwards;
+}
+
+html:not([lang="de"]) .loading-note [lang="de"],
+html[lang="de"] .loading-note [lang="en"] {
+  display: none;
+}
+
+@keyframes loading-in {
+  to { opacity: 1; }
+}

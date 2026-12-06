@@ -22,6 +22,10 @@ jobs:
           for f in $(git ls-files 'js/*.js'); do
             node --check "$f" || exit 1
           done
+      - name: JavaScript list in index.html is up to date
+        run: |
+          python3 tools/build_preload.py
+          git diff --exit-code index.html
       - name: Translations complete
         run: python3 tools/check_i18n.py
       - name: CSS is up to date with SCSS
