@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="60.2 257.8 33.2 10.0"><ns0:g xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" ns1:groupmode="layer" id="layer13" ns1:label="sad1-eye">
-    <ns0:path id="path1880" style="display:inline;stroke-width:0.226165" ns1:label="sad1-eye-right" d="m 122.65394,43.41103 c 0,3.830955 -3.1056,6.936557 -6.93656,6.936557 -3.83095,0 -6.93656,-3.105602 -6.93656,-6.936557 0,-3.830955 3.16957,-2.100956 7.00052,-2.100956 3.83096,0 6.8726,-1.729999 6.8726,2.100956 z" ns2:nodetypes="sssss" />
-    <ns0:circle style="display:inline;fill:#ffffff;stroke:none;stroke-width:0.0892304" id="circle1882" cx="115.47852" cy="47.098423" r="2.736706" ns1:label="sad1-inner-eye-right" />
-    <ns0:path id="circle1786" style="display:inline;stroke-width:0.226165" ns1:label="sad1-eye-left" d="m 96.195598,43.41103 c 0,3.830955 -3.105602,6.936557 -6.936557,6.936557 -3.830955,0 -6.936557,-3.105602 -6.936557,-6.936557 0,-3.830955 3.169564,-2.100956 7.000519,-2.100956 3.830954,0 6.872595,-1.729999 6.872595,2.100956 z" ns2:nodetypes="sssss" />
-    <ns0:circle style="display:inline;fill:#ffffff;stroke:none;stroke-width:0.0892304" id="circle1790" cx="89.020195" cy="47.098423" r="2.736706" ns1:label="sad1-inner-eye-left" />
-  </ns0:g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60.2 257.8 33.2 10.0"><g id="layer13">
+    <path id="path1880" style="display:inline;stroke-width:0.226165" d="m 122.65394,43.41103 c 0,3.830955 -3.1056,6.936557 -6.93656,6.936557 -3.83095,0 -6.93656,-3.105602 -6.93656,-6.936557 0,-3.830955 3.16957,-2.100956 7.00052,-2.100956 3.83096,0 6.8726,-1.729999 6.8726,2.100956 z" />
+    <circle style="display:inline;fill:#ffffff;stroke:none;stroke-width:0.0892304" id="circle1882" cx="115.47852" cy="47.098423" r="2.736706" />
+    <path id="circle1786" style="display:inline;stroke-width:0.226165" d="m 96.195598,43.41103 c 0,3.830955 -3.105602,6.936557 -6.936557,6.936557 -3.830955,0 -6.936557,-3.105602 -6.936557,-6.936557 0,-3.830955 3.169564,-2.100956 7.000519,-2.100956 3.830954,0 6.872595,-1.729999 6.872595,2.100956 z" />
+    <circle style="display:inline;fill:#ffffff;stroke:none;stroke-width:0.0892304" id="circle1790" cx="89.020195" cy="47.098423" r="2.736706" />
+  </g>
 </svg>

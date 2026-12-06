@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="58.2 217.2 37.0 13.5"><ns0:g xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" ns1:groupmode="layer" id="layer5" ns1:label="default1-eye" style="display:inline">
-    <ns0:circle style="fill:#000000;stroke:none;stroke-width:0.226165" id="circle1617" cx="86.706848" cy="97.267769" r="6.9365573" ns1:label="default1-eye-left" />
-    <ns0:circle style="fill:#000000;stroke:none;stroke-width:0.226165" id="circle1619" cx="117.92767" cy="97.267769" r="6.9365573" ns1:label="default1-eye-right" />
-    <ns0:circle style="fill:#ffffff;stroke:none;stroke-width:0.117487" id="circle1621" cx="86.699982" cy="97.286873" r="3.6033375" ns1:label="default1-inner-eye-left" />
-    <ns0:circle style="fill:#ffffff;stroke:none;stroke-width:0.117487" id="circle1625" cx="117.92078" cy="97.286873" r="3.6033375" ns1:label="default1-inner-eye-right" />
-  </ns0:g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58.2 217.2 37.0 13.5"><g id="layer5" style="display:inline">
+    <circle style="fill:#000000;stroke:none;stroke-width:0.226165" id="circle1617" cx="86.706848" cy="97.267769" r="6.9365573" />
+    <circle style="fill:#000000;stroke:none;stroke-width:0.226165" id="circle1619" cx="117.92767" cy="97.267769" r="6.9365573" />
+    <circle style="fill:#ffffff;stroke:none;stroke-width:0.117487" id="circle1621" cx="86.699982" cy="97.286873" r="3.6033375" />
+    <circle style="fill:#ffffff;stroke:none;stroke-width:0.117487" id="circle1625" cx="117.92078" cy="97.286873" r="3.6033375" />
+  </g>
   </svg>

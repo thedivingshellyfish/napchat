@@ -11,6 +11,7 @@ the cat from these parts.
 """
 import glob
 import os
+import re
 import xml.etree.ElementTree as ET
 
 SVG = "{http://www.w3.org/2000/svg}"
@@ -29,6 +30,18 @@ def find_groups(sheet):
             if g.get(INK + "label")]
 
 
+def sanitize(group):
+    """Strip namespaces/prefixes so the parts render when inlined via
+    innerHTML (prefixed SVG tags like ns0:path do not render there)."""
+    for e in group.iter():
+        if e.tag.startswith("{"):
+            e.tag = e.tag.split("}")[1]
+        for attr in list(e.attrib):
+            if attr.startswith("{") or ":ns" in attr:
+                del e.attrib[attr]
+    return group
+
+
 def render_bbox(group):
     """Render one group alone, return (minx, miny, w, h) in sheet units."""
     import io
@@ -36,10 +49,7 @@ def render_bbox(group):
     from reportlab.graphics import renderPDF
     from reportlab.pdfgen.canvas import Canvas
     from svglib.svglib import svg2rlg
-    for e in group.iter():
-        for ns in (INK, SOD):
-            if e.tag.startswith(ns):
-                e.tag = "x-" + e.tag.split("}")[1]
+    group = sanitize(group)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="210" '
            f'height="297" viewBox="0 0 210 297">'
            f'{ET.tostring(group, encoding="unicode")}</svg>')

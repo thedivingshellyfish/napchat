@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="35.2 77.8 13.5 46.2"><ns0:g xmlns:ns0="http://www.w3.org/2000/svg" xmlns:ns1="http://www.inkscape.org/namespaces/inkscape" xmlns:ns2="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" ns1:groupmode="layer" id="layer17" ns1:label="speaking-left-sided1-mouth">
-    <ns0:path id="circle1546" style="stroke-width:0.25415" ns1:label="speaking-left-sided1-step4-mouth" d="m 62.28447,239.3946 c 0,4.30499 -0.894192,6.75329 -3.91238,6.75329 -3.018189,-1e-5 -7.525408,2.18893 -7.017456,-6.75329 0.244143,-4.29805 1.060234,-6.69895 4.078412,-6.69895 3.0182,0 6.851424,2.39397 6.851424,6.69895 z" ns2:nodetypes="sssss" />
-    <ns0:path id="path3739" style="stroke-width:0.25415" ns1:label="speaking-left-sided1-step3-mouth" d="m 55.775918,266.15942 c 4.30499,0 6.75329,-0.89419 6.75329,-3.91238 -10e-6,-3.01819 2.18893,-7.52541 -6.75329,-7.01745 -4.29805,0.24414 -6.69895,1.06023 -6.69895,4.07841 0,3.0182 2.39397,6.85142 6.69895,6.85142 z" ns2:nodetypes="sssss" />
-    <ns0:rect style="fill:#000000;stroke-width:0.0522077" id="rect3741" width="6.0301361" height="9.0183735" x="269.4809" y="72.683311" ry="2.7078288" rx="3.0150681" transform="matrix(-0.07459532,0.9972139,0.9972139,0.07459532,0,0)" ns1:label="speaking-left-sided1-step2-mouth" />
-    <ns0:rect style="fill:#000000;stroke-width:0.0292848" id="rect3745" width="2.6899333" height="6.3610768" x="285.21771" y="87.339302" ry="1.9099571" rx="1.3449667" transform="matrix(-0.11814941,0.99299583,0.99889598,0.04697671,0,0)" ns1:label="speaking-left-sided1-step1-mouth" />
-  </ns0:g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35.2 77.8 13.5 46.2"><g id="layer17">
+    <path id="circle1546" style="stroke-width:0.25415" d="m 62.28447,239.3946 c 0,4.30499 -0.894192,6.75329 -3.91238,6.75329 -3.018189,-1e-5 -7.525408,2.18893 -7.017456,-6.75329 0.244143,-4.29805 1.060234,-6.69895 4.078412,-6.69895 3.0182,0 6.851424,2.39397 6.851424,6.69895 z" />
+    <path id="path3739" style="stroke-width:0.25415" d="m 55.775918,266.15942 c 4.30499,0 6.75329,-0.89419 6.75329,-3.91238 -10e-6,-3.01819 2.18893,-7.52541 -6.75329,-7.01745 -4.29805,0.24414 -6.69895,1.06023 -6.69895,4.07841 0,3.0182 2.39397,6.85142 6.69895,6.85142 z" />
+    <rect style="fill:#000000;stroke-width:0.0522077" id="rect3741" width="6.0301361" height="9.0183735" x="269.4809" y="72.683311" ry="2.7078288" rx="3.0150681" transform="matrix(-0.07459532,0.9972139,0.9972139,0.07459532,0,0)" />
+    <rect style="fill:#000000;stroke-width:0.0292848" id="rect3745" width="2.6899333" height="6.3610768" x="285.21771" y="87.339302" ry="1.9099571" rx="1.3449667" transform="matrix(-0.11814941,0.99299583,0.99889598,0.04697671,0,0)" />
+  </g>
   </svg>
