@@ -13,12 +13,15 @@ ROOT = Path(__file__).resolve().parent.parent
 LIMIT = 80
 SUFFIXES = {".js", ".scss", ".py", ".html"}
 SKIP = {".git", "css", "node_modules"}
+GENERATED = {"parts.js"}  # written by tools/extract_cat_parts.py
 
 
 def long_lines():
     """Yield (file, line number, length) for every line over LIMIT."""
     for path in sorted(ROOT.rglob("*")):
         if path.suffix not in SUFFIXES or SKIP & set(path.parts):
+            continue
+        if path.name in GENERATED:
             continue
         text = path.read_text(encoding="utf-8")
         for number, line in enumerate(text.splitlines(), start=1):

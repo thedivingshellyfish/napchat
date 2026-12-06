@@ -39,10 +39,20 @@ const STATUS = {
   random: "Zufallsmodus / random mode",
 };
 
-/** Fetch one part SVG: inner markup without inline styles + viewBox. */
+/** One part SVG: inner markup without inline styles + viewBox.
+ *  Tries fetch() first; over file:// that is blocked, then falls back
+ *  to the inlined copy in assets/cat/parts.js. */
 async function loadPart(name) {
-  const res = await fetch(PARTS + name + ".svg");
-  const text = await res.text();
+  let text = null;
+  try {
+    const res = await fetch(PARTS + name + ".svg");
+    if (res.ok) text = await res.text();
+  } catch (err) { /* file:// blocks fetch - use the inlined copy */ }
+  if (!text && window.CAT_PARTS && window.CAT_PARTS[name]) {
+    const p = window.CAT_PARTS[name];
+    return { vb: p.vb, inner: p.svg.replace(/ style="[^"]*"/g, "") };
+  }
+  if (!text) throw new Error("part not found: " + name);
   const vb = text.match(/viewBox="([^"]+)"/)[1];
   const inner = text.replace(/^.*?<svg[^>]*>/s, "").replace(/<\/svg>\s*$/, "")
     .replace(/ style="[^"]*"/g, "");
@@ -131,4 +141,7 @@ Promise.all([buildCat("stand"), buildCat("sit")]).then(([stand, sit]) => {
   cat.innerHTML = `<svg viewBox="0 0 160 145" aria-hidden="true">`
     + stand + sit + `</svg>`;
   cat.classList.add("st-idle");
+}).catch((err) => {
+  status.textContent = "Konnte die SVG-Teile nicht laden (" + err.message
+    + "). Bitte über python3 tools/serve.py oder die Pages-Adresse öffnen.";
 });
