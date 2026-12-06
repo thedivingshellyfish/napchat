@@ -23,7 +23,7 @@ Perspektiven.
 | Startseite, Tag/Nacht-Look, Wiesen-Katzen, Himmel mit Qualle | ✅ fertig |
 | Fertige Methoden: Workshop-Tag und „Die Schnurr-KI“ | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
-| Creator (Rollenkarte, 1–10 Charakterkarten, Einstellungen, Export, Link) | ✅ fertig |
+| Creator in 5 Schritten (Schnellstart, Rollenkarte, 1–10 Karten mit Bausteinen und Vorschau, KI, Teilen per Datei / Link / QR-Aushang) | ✅ fertig |
 | „Gleich testen“: Hintergrund, eigenes Bild, Kartenfarben | ✅ fertig |
 | Spielbildschirm für Gruppen, Copy & Paste der Bot-Anweisung | ✅ fertig |
 | Seite „Welche KI?“ (Datenschutz-Wegweiser) | ✅ fertig |

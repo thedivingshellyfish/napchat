@@ -10,7 +10,9 @@ import { applyAiPreset } from "./applyAiPreset.js";
 import { exportConfig } from "./exportConfig.js";
 import { importConfig } from "./importConfig.js";
 import { shareLink } from "./shareLink.js";
-import { qrSvg } from "../util/qrSvg.js";
+import { bindQr } from "./bindQr.js";
+import { bindSteps } from "./bindSteps.js";
+import { creatorNav } from "./creatorNav.js";
 import { renderRoute } from "../router/renderRoute.js";
 import { bindCards } from "./bindCards.js";
 
@@ -21,21 +23,19 @@ import { bindCards } from "./bindCards.js";
 export function bindCreator() {
   const form = document.getElementById("creator");
   if (!form) return;
+  const root = document.getElementById("creator-layout");
   const current = () => loadConfig() || makeEmptyConfig();
-  const updateQr = async () => {
-    const box = form.querySelector(".share-qr");
-    const slot = form.querySelector("[data-qr]");
-    if (!box || !slot) return;
-    const svg = qrSvg(await shareLink(current()));
-    if (!form.isConnected) return;
-    slot.innerHTML = svg;
-    box.hidden = !svg;
-  };
+  const updateQr = bindQr(root);
+  const nav = root.querySelector(".creator-nav");
   const save = () => {
     // A redrawn creator has a new form: never save the old one.
     if (!form.isConnected) return;
-    const ok = saveConfig(readCreatorForm(form, current()));
+    const config = readCreatorForm(form, current());
+    const ok = saveConfig(config);
     showStatus(t(ok ? "creator.saved" : "creator.saveFull"));
+    // The step list shows the new summaries (title, cards, AI).
+    const open = nav.querySelector("[aria-current]")?.dataset.stepGo;
+    nav.innerHTML = creatorNav(config, open);
     updateQr();
   };
   let timer = 0;
@@ -45,11 +45,15 @@ export function bindCreator() {
   });
   form.addEventListener("change", (event) => {
     if (event.target.name === "c-ai-preset") applyAiPreset(form);
+    if (event.target.name === "c-timer") {
+      form.querySelector(".timer-minutes").hidden = !event.target.checked;
+    }
     if (event.target.dataset.action === "import") return;
     save();
   });
   form.addEventListener("click", (event) => onAction(event, form, save));
   bindCards(form, () => renderRoute({ force: true, focus: false }));
+  bindSteps(root);
   form.querySelector('[data-action="import"]')
     .addEventListener("change", (event) => onImport(event.target));
   updateQr();
@@ -72,6 +76,11 @@ async function onAction(event, form, save) {
     save();
     const ok = await copyText(await shareLink(loadConfig()));
     showStatus(t(ok ? "creator.linkCopied" : "creator.linkFailed"));
+  } else if (action === "new") {
+    if (!window.confirm(t("creator.confirmNew"))) return;
+    saveConfig(makeEmptyConfig());
+    await renderRoute({ force: true, focus: false });
+    showStatus(t("creator.newDone"));
   } else if (action === "delete-all") {
     if (!window.confirm(t("creator.confirmDelete"))) return;
     clearAllData();

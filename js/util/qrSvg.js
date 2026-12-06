@@ -317,5 +317,5 @@ function renderSvg(matrix) {
   return `<svg xmlns="http://www.w3.org/2000/svg" ` +
     `viewBox="0 0 ${total} ${total}" aria-hidden="true">` +
     `<rect width="${total}" height="${total}" fill="#fff"/>` +
-    `<path d="${d}" fill="#111"/></svg>`;
+    `<path d="${d}" fill="#111" shape-rendering="crispEdges"/></svg>`;
 }

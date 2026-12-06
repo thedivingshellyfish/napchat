@@ -22,7 +22,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Start page, day/night look, meadow cats, sky with jellyfish | ✅ ready |
 | Ready-made methods: workshop day and "The Purr AI" | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
-| Creator (role card, 1–10 character cards, settings, export, link) | ✅ ready |
+| Creator in 5 steps (quick start, role card, 1–10 cards with building blocks and preview, AI, share by file / link / QR poster) | ✅ ready |
 | "Try it now": adjust background, own picture, card colours | ✅ ready |
 | Play screen for groups, copy & paste of the bot instruction | ✅ ready |
 | Page "Which AI?" (privacy guide) | ✅ ready |

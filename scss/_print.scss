@@ -56,3 +56,29 @@
     font-size: 0.85em;
   }
 }
+
+// QR poster: when the big QR window is open, print only that window
+// (title, big code, three steps) on one page.
+@media print {
+  html:has(.qr-dialog[open]) body > :not(main),
+  html:has(.qr-dialog[open]) main > :not(.qr-dialog) {
+    display: none !important;
+  }
+
+  .qr-dialog[open] {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  .qr-dialog .qr-big svg {
+    width: 15cm;
+  }
+
+  .qr-dialog .qr-actions {
+    display: none;
+  }
+}

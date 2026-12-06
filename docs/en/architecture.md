@@ -140,6 +140,21 @@ the one ready-made method.
   hidden bot instruction, folded away, in chat and evaluation).
 - Avatars, chats and the API key live in `sessionStorage` only.
 
+## Creator
+
+- `creator/viewCreator.js` shows five steps (`creatorSteps.js`):
+  start, role, cards, AI & settings, share. The list on the left
+  (`creatorNav.js`, with a summary per step) and "Back / Next"
+  (`stepPanel.js`) open one step at a time (`bindSteps.js`); all steps
+  stay in one form, so saving reads every field.
+- Cards: colour dots, building blocks for the instruction
+  (`promptSnippets.js`, texts in `ui.md`), "How the AI reads this
+  card" (`buildSystemPrompt`), copy and remove (`bindCards.js`).
+- Share: file, link, QR code (`bindQr.js`, `qrDialog.js`: big view
+  and a one-page poster in print). An unchanged ready-made setup is
+  shared as `#/preset/<id>` (`config/matchPreset.js`), which gives a
+  small QR code.
+
 ## Evaluation and ready-made setups
 
 - `js/report/` – the evaluation after the chat (setting

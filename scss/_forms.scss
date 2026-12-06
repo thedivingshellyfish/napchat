@@ -18,8 +18,308 @@
   }
 }
 
-.creator {
-  max-width: 48rem;
+// Creator: steps on the left (sticky), the open step on the right.
+.creator-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+
+  @media (max-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.creator-side {
+  // min-width 0: the swipeable step row must not widen the page
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--header-h, 0px) + 1rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+
+  // Small screens: the steps are one row of numbers you can swipe.
+  @media (max-width: 52rem) {
+    position: static;
+    margin-top: 1rem;
+  }
+}
+
+.creator-nav-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 52rem) {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+  }
+}
+
+.creator-nav-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--border);
+    background: var(--card);
+  }
+
+  // The open step: filled card and a bar at the side (not colour
+  // alone, WCAG 1.4.1).
+  &[aria-current="step"] {
+    border-color: var(--accent);
+    background: var(--card);
+    box-shadow: inset 4px 0 0 var(--accent);
+
+    .step-nr {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+
+  @media (max-width: 52rem) {
+    width: auto;
+    white-space: nowrap;
+
+    .creator-nav-sum {
+      display: none;
+    }
+  }
+}
+
+.creator-nav-text {
+  display: grid;
+  min-width: 0;
+}
+
+.creator-nav-title {
+  font-weight: 700;
+}
+
+.creator-nav-sum {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.creator-saved {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.creator-step {
+  margin-top: 1.5rem;
+
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+  }
+}
+
+.step-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border);
+}
+
+// Quick start: three big choices
+.quick-grid,
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.quick-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  .quick-text {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .quick-text span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.quick-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+// Name and colour of a card side by side on wide screens
+.card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  align-items: start;
+
+  @media (max-width: 40rem) {
+    grid-template-columns: 1fr;
+  }
+
+  .dots {
+    margin: 1rem 0;
+  }
+}
+
+.snippets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.4rem 0 1rem;
+
+  .chip-button {
+    min-height: 2.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+.prompt-preview {
+  margin: 0.5rem 0 1rem;
+
+  > summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+// Share: three ways side by side
+.share-way {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-small);
+
+  h3 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .button {
+    justify-self: start;
+  }
+}
+
+.danger-zone {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-small);
+
+  > summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    color: var(--danger);
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+// The big QR code: as large as the screen allows, black on white
+// with a white margin (phones need that), also in night mode.
+.qr-dialog {
+  overflow: auto;
+  width: #{"min(44rem, calc(100% - 2rem))"};
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: #1f1b2e;
+  text-align: center;
+
+  &::backdrop {
+    background: rgba(20, 16, 40, 0.7);
+  }
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
+.qr-big svg {
+  display: block;
+  width: #{"min(100%, 58vh)"};
+  height: auto;
+  margin: 0 auto;
+}
+
+.qr-steps {
+  display: inline-grid;
+  gap: 0.2rem;
+  margin: 1rem auto;
+  text-align: left;
+}
+
+.qr-actions {
+  justify-content: center;
 }
 
 .field {
@@ -292,21 +592,6 @@ fieldset.field {
   color: var(--accent);
   font-size: 1.4rem;
   font-weight: 800;
-}
-
-.card-pager {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-
-  .button--danger {
-    margin-left: auto;
-  }
-}
-
-.card-count {
-  font-weight: 700;
 }
 
 .button:disabled {

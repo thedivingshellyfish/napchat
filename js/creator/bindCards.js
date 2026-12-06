@@ -10,6 +10,7 @@ import { readCreatorForm } from "./readCreatorForm.js";
 import { cardTabLabel } from "./cardTabLabel.js";
 import { showCard } from "./showCard.js";
 import { creatorState } from "./creatorState.js";
+import { buildSystemPrompt } from "../config/buildSystemPrompt.js";
 
 /**
  * Make the card slide show work: menu buttons, back / forward,
@@ -23,15 +24,59 @@ export function bindCards(form, redraw) {
     const el = event.target.closest("button");
     if (!el) return;
     if (el.dataset.cardGo) openCard(form, Number(el.dataset.cardGo));
-    if (el.dataset.cardStep) {
-      openCard(form, creatorState.card + Number(el.dataset.cardStep));
-    }
+    if (el.dataset.snippet) addSnippet(el);
     if (el.hasAttribute("data-card-add")) await addCard(form, redraw);
+    if (el.hasAttribute("data-card-copy")) await copyCard(form, redraw);
     if (el.hasAttribute("data-card-remove")) {
       await removeCard(form, redraw);
     }
   });
   form.addEventListener("input", (event) => updateTab(form, event));
+  // The preview shows what the AI reads, built from the form now.
+  form.addEventListener("toggle", (event) => {
+    const box = event.target;
+    if (!box.open || !box.dataset?.preview) return;
+    const config = readCreatorForm(form, loadConfig() || makeEmptyConfig());
+    box.querySelector("pre").textContent = buildSystemPrompt(
+      config.cards[Number(box.dataset.preview)], config);
+  }, true);
+}
+
+/**
+ * Add a building block to the bot instruction: on a new line at the
+ * end, unless the sentence is there already. Saves like typing.
+ *
+ * @param {HTMLButtonElement} button - the building block button
+ */
+function addSnippet(button) {
+  const area = document.getElementById(button.dataset.for);
+  const text = t(`creator.snippetText.${button.dataset.snippet}`);
+  if (!area || area.value.includes(text)) {
+    announce(t("creator.snippetThere"));
+    return;
+  }
+  area.value = `${area.value.trimEnd()}${area.value.trim() ? "\n" : ""}` +
+    text;
+  area.dispatchEvent(new Event("input", { bubbles: true }));
+  announce(t("creator.snippetAdded", { text }));
+}
+
+/**
+ * Copy the open card (all texts), put the copy right after it and
+ * open it – handy for versions A / B / C of one bot.
+ */
+async function copyCard(form, redraw) {
+  const config = readCreatorForm(form, loadConfig() || makeEmptyConfig());
+  if (config.cards.length >= MAX_CARDS) return;
+  const i = creatorState.card;
+  const copy = { ...config.cards[i],
+    name: t("creator.copyName", { name: config.cards[i].name }) };
+  config.cards.splice(i + 1, 0, copy);
+  saveConfig(config);
+  creatorState.card = i + 1;
+  await redraw();
+  document.getElementById(`c-card${i + 1}-name`)?.focus();
+  announce(t("creator.cardCopied", { n: String(i + 2) }));
 }
 
 /**
@@ -47,7 +92,8 @@ function openCard(form, i) {
   if (document.activeElement?.disabled) {
     form.querySelector(`[data-card-go="${creatorState.card}"]`)?.focus();
   }
-  announce(form.querySelector("#card-count").textContent);
+  announce(t("creator.cardOf", { n: String(creatorState.card + 1),
+    total: String(form.querySelectorAll(".card-fieldset").length) }));
 }
 
 /**

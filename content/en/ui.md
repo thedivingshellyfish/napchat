@@ -110,22 +110,80 @@ How this file works:
 ## Creator
 
 - creator.heading: Creator – prepare your workshop
-- creator.lead: Six steps. Everything is saved automatically – only on this device. Nothing is sent anywhere.
-- creator.step1: Name the workshop
-- creator.step1Text: The title shows up on the play screen and on the evaluation.
+- creator.navLabel: Creator steps
+- creator.back: Back: {step}
+- creator.next: Next: {step}
+- creator.step.start: Start
+- creator.step.role: Role card
+- creator.step.cards: Character cards
+- creator.step.ai: AI and settings
+- creator.step.share: Share
+- creator.stepText.start: Give your workshop a title. It shows on the play screen and the evaluation. Or start with a template.
+- creator.stepText.role: The made-up person everybody chats as. This keeps real personal data out of the chat. Leave it empty if your method has no role.
+- creator.stepText.cards: Each card is a bot. Groups see name, description and colour. Only the AI gets the bot instruction.
+- creator.stepText.ai: Which AI do the groups chat with, and what is there on the workshop day?
+- creator.stepText.share: Bring the setup onto the workshop devices. Pick one way.
+- creator.sum.noTitle: no title yet
+- creator.sum.noRole: no role
+- creator.sum.card: 1 card
+- creator.sum.cards: {n} cards
+- creator.sum.share: file, link or QR code
+- creator.quick.title: Quick start
+- creator.quick.presetText: Load the ready-made setup of the method
+- creator.quick.importText: Go on with a saved setup
+- creator.quick.new: Start empty
+- creator.quick.newText: Clear all fields, one empty card
+- setup.purr-ai: The Purr AI (3 cards)
+- creator.confirmNew: Start empty? The current setup is replaced. Save it as a file first if you still need it.
+- creator.newDone: Empty setup – off you go.
+- creator.copyCard: Copy card
+- creator.copyName: {name} (copy)
+- creator.cardCopied: The copy is card {n}.
+- creator.snippetsLabel: Building blocks
+- creator.snippet.short: short
+- creator.snippet.simple: plain language
+- creator.snippet.notHuman: not a human
+- creator.snippet.noAssume: no assumptions
+- creator.snippet.oneQuestion: one question
+- creator.snippet.fiction: made-up data only
+- creator.snippetText.short: Answer briefly: 5 sentences at most.
+- creator.snippetText.simple: Use plain language with short sentences.
+- creator.snippetText.notHuman: You are a chatbot, not a human. Say so honestly if someone asks.
+- creator.snippetText.noAssume: Make no assumptions about gender, relationships, origin or identity. Ask if it matters.
+- creator.snippetText.oneQuestion: Ask at most one question per answer.
+- creator.snippetText.fiction: If someone shares real personal data, kindly remind them to use made-up details only.
+- creator.snippetAdded: Building block added: {text}
+- creator.snippetThere: This building block is already in the bot instruction.
+- creator.preview: How the AI reads this card
+- creator.previewHint: The whole instruction the bot gets before every answer – with role and support services.
+- creator.aiTitle: AI connection
+- creator.aiText: How do the bots talk? Copy & paste works at once. Help with choosing:
+- creator.settingsTitle: For the workshop day
+- creator.share.file: File
+- creator.share.fileText: Safest: save the file, bring it to the devices by USB stick or cloud, load it there in the creator.
+- creator.share.link: Link
+- creator.share.linkText: Copy the link and send it to the devices, e.g. by messenger.
+- creator.share.qr: QR code
+- creator.share.qrText: For tablets and phones in the room: show it big or print it as a poster.
+- creator.qrBig: Show big or print
+- creator.qrOk: Scan it with the camera app.
+- creator.qrFine: A lot of text, so a fine code ({n} × {n} squares). To scan, use "Show big" – best on a projector or printed.
+- creator.qrTooLong: Too much text for a QR code. Use the file or the link.
+- creator.qrStep1: Open the camera app on the tablet or phone.
+- creator.qrStep2: Point it at the code, from 20 to 50 cm away.
+- creator.qrStep3: Open the link – napchat loads the setup.
+- creator.qrPrint: Print as a poster
+- creator.qrClose: Close
+- creator.dangerTitle: Delete everything
+- creator.dangerText: Deletes setup, avatars, chats and settings on this device. This cannot be undone.
+- creator.lead: Five steps, always with an overview. Everything is saved automatically – only on this device. Nothing is sent.
 - creator.title: Title of the workshop (shown on the play screen)
-- creator.step2: Role card
-- creator.step2Text: The fictional character everybody chats as. This keeps real personal data out of the chat. Leave it empty if your method has no role.
 - creator.roleName: Name of the character
 - creator.roleText: Who is the character? What do they want to talk about?
 - creator.markdownHint: Simple formatting works: **bold**, *italic*, lists with "- ".
-- creator.step3: Character cards
-- creator.step3Text: Each card is one bot. The groups see name, description and colour. The bot instruction goes to the AI. Start with one card and add more with + (up to 10).
 - creator.cardMenu: Your cards
 - creator.addCard: Add a card
 - creator.cardsFull: That's 10 cards – the maximum.
-- creator.prevCard: Back
-- creator.nextCard: Next
 - creator.cardOf: Card {n} of {total}
 - creator.removeCard: Remove this card
 - creator.confirmRemove: Remove card {n}? Its texts are deleted.
@@ -138,7 +196,6 @@ How this file works:
 - creator.cardColor: Card colour
 - creator.cardPrompt: Bot instruction (for the AI)
 - creator.cardPromptHint: How should the bot talk and behave? Write it like a briefing.
-- creator.step4: Settings
 - creator.timer: Timer for designing the avatar
 - creator.minutes: Minutes for the avatar
 - creator.minutesHint: 1 to 30 minutes.
@@ -146,17 +203,12 @@ How this file works:
 - creator.groupName: Groups may enter a group name (title of the PDF)
 - creator.support: Support services in your region
 - creator.supportHint: e.g. a counselling hotline. All bots can point to these real offers.
-- creator.laterRounds: Evaluation and group name are used from round 4 on (PDF). You can set them already.
-- creator.step5: AI connection
-- creator.step5Text: How do the bots talk? Copy & paste works right away. Help with choosing:
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
 - creator.aiNoKey: An API key is never saved in the setup and never exported. It is entered on the device later, only for the session.
-- creator.step6: Share and test
-- creator.step6Text: Save the setup as a file or link, and load it on the workshop devices.
 - creator.export: Save setup as file
 - creator.exported: The setup file is downloaded.
 - creator.import: Load setup file
@@ -166,7 +218,6 @@ How this file works:
 - creator.linkCopied: The link is copied. Open it on the workshop devices.
 - creator.linkFailed: The link could not be copied.
 - creator.linkHint: The link contains the whole setup, but no background picture. It is never sent to a server.
-- creator.qrHint: Scan to open this setup on another device.
 - creator.try: Try it now
 - creator.deleteAll: Delete everything on this device
 - creator.confirmDelete: Delete the setup and all napchat settings on this device?
@@ -448,7 +499,7 @@ How this file works:
 - xray.question: Which sentences explain how the bot answered? What would you change?
 - chat.confirmClear: Delete this chat? It cannot be brought back.
 - chat.cleared: The chat is deleted.
-- chat.error.noaddress: No AI address is set. Add it in the creator, step 5.
+- chat.error.noaddress: No AI address is set. Add it in the creator, step 4 "AI and settings".
 - chat.error.network: The AI could not be reached. Is it running? For local models: is CORS allowed? See "Which AI?".
 - chat.error.timeout: The AI took too long to answer. Try again – or a smaller model.
 - chat.error.auth: The AI said no: the API key is missing or wrong.

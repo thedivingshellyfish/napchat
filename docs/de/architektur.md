@@ -141,6 +141,21 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   versteckte Bot-Anweisung, zugeklappt, in Chat und Auswertung).
 - Avatare, Chats und API-Schlüssel liegen nur im `sessionStorage`.
 
+## Creator
+
+- `creator/viewCreator.js` zeigt fünf Schritte (`creatorSteps.js`):
+  Start, Rolle, Karten, KI & Einstellungen, Teilen. Die Liste links
+  (`creatorNav.js`, mit Kurzfassung je Schritt) und „Zurück / Weiter“
+  (`stepPanel.js`) öffnen immer einen Schritt (`bindSteps.js`); alle
+  Schritte bleiben ein Formular, Speichern liest also jedes Feld.
+- Karten: Farbpunkte, Bausteine für die Anweisung
+  (`promptSnippets.js`, Texte in `ui.md`), „So liest die KI diese
+  Karte“ (`buildSystemPrompt`), kopieren und entfernen (`bindCards.js`).
+- Teilen: Datei, Link, QR-Code (`bindQr.js`, `qrDialog.js`: groß
+  zeigen und als einseitiger Aushang drucken). Ein unverändertes
+  fertiges Setup wird als `#/preset/<id>` geteilt
+  (`config/matchPreset.js`) – das gibt einen kleinen QR-Code.
+
 ## Auswertung und fertige Setups
 
 - `js/report/` – die Auswertung nach dem Chat (Einstellung
