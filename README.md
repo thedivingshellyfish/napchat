@@ -20,7 +20,7 @@ With a focus on diversity and queer-friendly perspectives.
 | Part | Status |
 | --- | --- |
 | Start page, day/night look, meadow cats, sky with jellyfish | ✅ ready |
-| Ready-made method (reviewed and corrected) | ✅ ready |
+| Ready-made methods: workshop day and "The Purr AI" | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
 | Creator (role card, 1–10 character cards, settings, export, link) | ✅ ready |
 | "Try it now": adjust background, own picture, card colours | ✅ ready |
@@ -74,6 +74,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 ## Methods
 
 1. **Build the perfect queer AI** – 4.5 h workshop day
+2. **The Purr AI** – 45–90 min cat story game: the group becomes a
+   chatbot, word by word (game idea: "Menschliche KI", JFF)
 
 What we changed compared to the drafts and why:
 [docs/en/method-review.md](docs/en/method-review.md).

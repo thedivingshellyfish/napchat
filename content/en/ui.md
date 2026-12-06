@@ -18,7 +18,7 @@ How this file works:
 - nav.label: Main menu
 - nav.logo: start page
 - nav.home: Home
-- nav.methods: Method
+- nav.methods: Methods
 - nav.creator: Creator
 - nav.play: Play
 - nav.about: About
@@ -73,8 +73,8 @@ How this file works:
 - home.step.play.text: Groups pick a character card, design their own cat avatar and then chat with the bot.
 - home.step.reflect.title: Reflect
 - home.step.reflect.text: A simple evaluation shows what the chat was about. Save chat, avatar and evaluation as an A4 PDF.
-- home.methodsTitle: Ready-made method
-- home.methodsLead: One method you can use right away. Read it, download it or print it.
+- home.methodsTitle: Ready-made methods
+- home.methodsLead: Methods you can use right away: a workshop day and a short game. Read, download or print them.
 - home.openMethod: Open method
 - home.promiseTitle: Information for you
 - home.promise.local: napchat runs in your browser. Your settings stay on your device.
@@ -86,7 +86,7 @@ How this file works:
 ## Content pages
 
 - content.toc: Contents
-- content.back: Back to the method
+- content.back: Back to the methods
 - content.download: Download (Markdown)
 - content.print: Print / save as PDF
 - content.fallback: This text is not translated yet, so it is shown in English.

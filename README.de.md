@@ -21,7 +21,7 @@ Perspektiven.
 | Teil | Stand |
 | --- | --- |
 | Startseite, Tag/Nacht-Look, Wiesen-Katzen, Himmel mit Qualle | ✅ fertig |
-| Fertige Methode (geprüft und korrigiert) | ✅ fertig |
+| Fertige Methoden: Workshop-Tag und „Die Schnurr-KI“ | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
 | Creator (Rollenkarte, 1–10 Charakterkarten, Einstellungen, Export, Link) | ✅ fertig |
 | „Gleich testen“: Hintergrund, eigenes Bild, Kartenfarben | ✅ fertig |
@@ -75,6 +75,9 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 ## Methoden
 
 1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
+2. **Die Schnurr-KI** – 45–90 Min., Katzengeschichte zum Mitspielen:
+   die Gruppe wird Wort für Wort zum Chatbot (Spielidee: „Menschliche
+   KI“, JFF)
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
 [docs/de/methoden-review.md](docs/de/methoden-review.md).

@@ -7,6 +7,13 @@ All notable changes are listed here. Newest first.
 - The menu stays at the top while you scroll (sticky header). Headings
   you jump to and focused things are never hidden behind it
   (WCAG 2.4.11). In very low windows it scrolls away again (1.4.10).
+- New method **"The Purr AI" / "Die Schnurr-KI"** (45–90 min, age
+  10+): a cat story in which the group becomes a chatbot word by word
+  and feels why AI often "thinks" heteronormatively. Card sets, word
+  group table, three system prompt rounds ("collars"), the made-up
+  fact sheet "Rainbow Basket" for hallucinations, reflection, and
+  how to compare with a real AI in napchat. Game idea: "Menschliche
+  KI" (JFF Demokratie, CC BY-ND 4.0), credited and not changed.
 - Tidy-up: the slow cat-motion demo and its generated part files are
   gone (the live avatar replaces it); the Inkscape sheets moved to
   `design/cat-sheets/`; stray test exports removed; outdated docs
