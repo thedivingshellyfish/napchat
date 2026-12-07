@@ -2,7 +2,18 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – rounds 19 to 22: stop and limit answers, find Ollama, real-computer test, credits
+## Unreleased – rounds 19 to 23: stop and limit answers, find Ollama, real-computer test, credits
+
+### Round 23: credit "Menschliche KI" at the top of the Purr AI methods
+
+- "The Purr AI", "Three Bowls" and "The Rainbow Basket" now say at
+  the very top that the game idea is not by napchat: it comes from
+  the method "Menschliche KI" (JFF Demokratie / project Spielräume).
+  The text parts (not the pictures) of the article by Daniel Aberl
+  are licensed under CC BY-ND 4.0. That licence allows no changes,
+  so napchat neither copied nor changed the original: the methods
+  are napchat's own texts under CC BY 4.0. Sources sections and
+  credits page use the same exact wording.
 
 ### Round 22: credit and licence of "Build the perfect queer AI"
 
