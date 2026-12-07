@@ -12,7 +12,7 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 # Three Bowls
 
-> **ℹ️ The game idea is not by napchat.** It comes from the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie / project Spielräume. The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). This licence allows no changes – so napchat neither copied nor changed the original text. This guide is napchat's own, newly written cat story and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More under [Sources and licence](#/method/purr-bowls/sources-and-licence).
+> **ℹ️ This method based on the concept 'Build the perfect queer AI'.** It is based on the concept **"Die perfekte Freundin\* selber bauen"** (build the perfect friend\* yourself) by [MEKO Neukölln](https://meko-neukoelln.de/), published under the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). napchat adapted it for the topic "diversity, queerness and AI" and for napchat. This version is under **CC BY-NC-SA 4.0**, too: you may share and change it – with attribution (MEKO Neukölln and napchat), non-commercially and under the same licence. More under [Sources and licence](#/method/build-your-bot/sources-and-licence).
 
 **A Purr AI story about invisible rules: who fills the bowl – and what ends up in every answer?**
 
