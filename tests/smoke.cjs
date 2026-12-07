@@ -6,10 +6,11 @@
 //
 // It checks: start page with methods, footer jellyfish, phone
 // menu, the ready-made setup, the
-// creator (steps, building blocks, QR code, copy a card), the
-// avatar builder (tabs, scene), the chat with a pretend AI (no
-// network: the answer is made up here), stop / help, x-ray view,
-// evaluation, language switch – and that no errors show up in the
+// creator (steps, building blocks, temperament, QR code, copy a
+// card), the avatar builder (tabs, scene), the chat with a pretend
+// AI (no network: the answer is made up here), mood as text, the
+// cat on the meadow, stop / help, x-ray view, evaluation, language
+// switch, the offline version – and that no errors show up in the
 // browser console. Exit code 1 if anything fails.
 // Optional: BASE=http://localhost:8000/ SHOTS=folder node tests/...
 // ---------------------------------------------------------------
@@ -88,6 +89,7 @@ async function main() {
   await page.click('.card-fieldset:not([hidden]) [data-snippet="short"]');
   check((await page.inputValue("#c-card0-prompt")).includes(
     "höchstens 5 Sätze"), "a building block lands in the instruction");
+  await page.check('input[name="c-card0-temper"][value="cheerful"]');
   await page.click('.creator-nav-step[data-step-go="share"]');
   await page.waitForSelector("[data-qr] svg");
   await page.click('[data-action="qr-big"]');
@@ -101,6 +103,7 @@ async function main() {
   check(true, "a card can be copied");
   const after = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("napchat.config")));
+  check(after.cards[0].temper === "cheerful", "a card keeps its temperament");
   config.cards = after.cards;
   // Use the built-in chat with a local AI (answered by fakeAi).
   // First leave the creator: it saves its own form when left.
@@ -133,6 +136,14 @@ async function main() {
   await page.waitForSelector(".msg--bot");
   check((await page.locator(".msg--bot").last().textContent())
     .includes("Wie schön"), "the bot answers");
+  check((await page.textContent("#mood-text")).trim().length > 2,
+    "the cat's mood shows as text");
+  await page.uncheck("#mood-toggle");
+  check(!(await page.locator("#mood-text").isVisible()),
+    "the mood text can be switched off");
+  await page.click('[data-chat="meadow"]');
+  check(await page.locator(".site-footer .cat-btn--guest").count() > 0,
+    "the group's cat moves to the meadow");
 
   // 5. Stop / help
   await page.click('[data-chat="help"]');
@@ -161,6 +172,19 @@ async function main() {
   await page.waitForFunction(() =>
     document.querySelector(".main-nav a").textContent === "Home");
   check(true, "language switches to English");
+
+  // 9. Offline version: once opened, the page loads without network.
+  const offline = await browser.newContext();
+  const tab = await offline.newPage();
+  tab.on("pageerror", (e) => errors.push(e.message));
+  await tab.goto(`${BASE}#/methods`);
+  await tab.waitForFunction(() => navigator.serviceWorker.controller,
+    null, { timeout: 20000 });
+  await offline.setOffline(true);
+  await tab.reload();
+  await tab.waitForSelector("#page-title");
+  check(true, "napchat opens without network (offline version)");
+  await offline.close();
 
   check(errors.length === 0, `no console errors ${errors.join(" | ")}`);
   await browser.close();

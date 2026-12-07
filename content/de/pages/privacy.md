@@ -17,6 +17,7 @@ napchat nutzt den lokalen Speicher des Browsers (`localStorage`) für wenige Ein
 | `napchat.lang` | deine Sprache (en / de) | damit die Seite beim nächsten Mal deine Sprache spricht |
 | `napchat.theme` | Tag- oder Nacht-Look | damit der Look so bleibt, wie du ihn gewählt hast |
 | `napchat.motion` | Animationen an oder pausiert | damit pausierte Animationen pausiert bleiben |
+| `napchat.moodText` | Stimmung der Katze als Text an oder aus | damit der Schalter im Chat so bleibt |
 | `napchat.config` | dein Workshop-Setup aus dem Creator (Karten, Einstellungen, Look, ggf. ein Hintergrundbild) | damit das Setup auf diesem Gerät bereit ist |
 
 Du kannst diese Einträge jederzeit in den Browser-Einstellungen löschen (Website-Daten). Oder nutze den Knopf **„Alles auf diesem Gerät löschen“** am Ende des [Creators](#/creator) – wichtig für geteilte Workshop-Geräte.
@@ -35,6 +36,11 @@ Avatare und Chats liegen im `sessionStorage`. Wer den Tab schließt, löscht sie
 | `napchat.chat.<n>` | der Chat zu Karte n |
 | `napchat.step.<n>` | ob Karte n bei „Avatar“ oder „Chat“ ist |
 | `napchat.apikey` | der API-Schlüssel, falls eingegeben – wird nie exportiert |
+| `napchat.meadow` | welche Katzen nach dem Chat auf die Wiese im Footer gezogen sind |
+
+### Offline-Kopie
+
+Damit napchat im Workshop-Raum auch ohne Internet läuft, legt der Browser eine Kopie der napchat-Dateien an (Seite, Texte, Bilder – ein „Service Worker“ im `Cache Storage`). Das passiert nur auf https-Seiten und auf `localhost`. In der Kopie liegen **keine Chats, keine Setups und kein API-Schlüssel**: Chats mit einer KI gehen immer direkt an die KI. Du kannst die Kopie in den Browser-Einstellungen löschen (Website-Daten).
 
 ## Hosting
 

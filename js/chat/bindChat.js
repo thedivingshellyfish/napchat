@@ -8,10 +8,16 @@ import { drawAvatar } from "../avatar/drawAvatar.js";
 import { loadAvatar } from "../avatar/loadAvatar.js";
 import { avatarFile } from "../avatar/avatarFile.js";
 import { makeAlive } from "../live/makeAlive.js";
+import { TEMPERAMENTS } from "../config/temperaments.js";
 import { loadChat } from "./loadChat.js";
 import { saveChat } from "./saveChat.js";
 import { sendChat } from "./sendChat.js";
 import { guessMood } from "./guessMood.js";
+import { guessCue } from "./guessCue.js";
+import { moodLabel } from "./moodLabel.js";
+import { storageSet } from "../util/storageSet.js";
+import { meadowGuests } from "../scene/meadowGuests.js";
+import { toggleMeadowGuest } from "../scene/toggleMeadowGuest.js";
 import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
 import { chatMarkdown } from "./chatMarkdown.js";
@@ -20,6 +26,7 @@ import { chatMarkdown } from "./chatMarkdown.js";
  * Make the built-in chat of card i work: send, show the answer, let
  * the avatar react; save chat and avatar; clear.
  * The avatar is alive: it looks at the text box while you type,
+ * reacts to what the group writes (thanks, hello, a question),
  * thinks while the AI answers and shows the mood of the answer.
  *
  * @param {number} i - card position
@@ -34,15 +41,28 @@ export function bindChat(i, card, config, names) {
   const input = document.getElementById("chat-input");
   const thinking = document.getElementById("chat-thinking");
   const box = document.getElementById("chat-avatar");
+  const moodText = document.getElementById("mood-text");
+  const meadowButton = document.querySelector('[data-chat="meadow"]');
+  meadowButton.setAttribute("aria-pressed",
+    String(meadowGuests().includes(i)));
+  document.getElementById("mood-toggle").addEventListener("change",
+    (event) => {
+      moodText.hidden = !event.target.checked;
+      storageSet("moodText", event.target.checked ? "on" : "off");
+    });
   // The normal face: the mood of the last answer, else the avatar's.
   let mood = [...loadChat(i)].reverse().find((m) => m.mood)?.mood ||
     loadAvatar(i).mood;
   const cat = makeAlive(box, {
     name: names.bot,
     mood: () => mood,
+    temper: TEMPERAMENTS.find((x) => x.id === card.temper),
     draw: (face) => {
       box.querySelector(".live-cat-art").innerHTML =
         drawAvatar(loadAvatar(i), { id: "chat", mood: face });
+      // The mood in words, too (switch below the cat).
+      const words = moodLabel(face);
+      if (words) moodText.textContent = words;
     },
   });
   const react = (next) => {
@@ -63,6 +83,12 @@ export function bindChat(i, card, config, names) {
     const messages = [...loadChat(i), { role: "user", text }];
     saveChat(i, messages);
     add(messages.at(-1));
+    // The cat reacts to the group too: purrs at "thanks", waves at
+    // "hello", tilts its head at a question.
+    const cue = guessCue(text);
+    if (cue === "thanks") cat.purr();
+    if (cue === "hello") cat.act("wave");
+    if (cue === "question") cat.act("tilt");
     input.value = "";
     thinking.hidden = false;
     cat.think(true);
@@ -104,6 +130,13 @@ export function bindChat(i, card, config, names) {
     const action = event.target.closest("[data-chat]")?.dataset.chat;
     // Open the creator right at the step with the key field.
     if (action === "to-key") sessionSet("creator.step", "ai");
+    // The group's cat moves to the meadow in the footer (or back).
+    if (action === "meadow") {
+      const on = toggleMeadowGuest(i);
+      meadowButton.setAttribute("aria-pressed", String(on));
+      showStatus(t(on ? "chat.meadowOn" : "chat.meadowOff",
+        { name: names.bot }));
+    }
     const file = slugify(names.bot) || "bot";
     if (action === "export") {
       downloadFile(`napchat-chat-${file}.md`,

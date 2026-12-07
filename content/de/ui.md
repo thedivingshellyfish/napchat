@@ -195,6 +195,14 @@ So funktioniert diese Datei:
 - creator.cardDesc: Kurze Beschreibung (das sieht die Gruppe)
 - creator.cardDescHint: Ein oder zwei Sätze.
 - creator.cardColor: Kartenfarbe
+- creator.temper: Temperament
+- creator.temperHint: Prägt die Katze im Chat (wie oft und wie sie sich bewegt) und fügt der Bot-Anweisung einen Satz hinzu.
+- temper.none: keins
+- temper.cheerful: fröhlich
+- temper.curious: neugierig
+- temper.calm: ruhig
+- temper.shy: schüchtern
+- temper.sceptical: skeptisch
 - creator.cardPrompt: Bot-Anweisung (für die KI)
 - creator.cardPromptHint: Wie soll der Bot sprechen und sich verhalten? Schreib es wie ein Briefing.
 - creator.timer: Timer für die Avatar-Gestaltung
@@ -237,12 +245,18 @@ So funktioniert diese Datei:
 - ai.mode.copy: ohne Verbindung
 - ai.preset.ollama: Läuft auf diesem Computer oder in eurem Netz. Nichts verlässt den Raum. Stärkster Datenschutz.
 - ai.preset.lmstudio: Läuft auf diesem Computer. Schalte CORS in den Server-Einstellungen von LM Studio ein.
+- ai.preset.proxy: Der API-Schlüssel bleibt auf dem Laptop der Leitung (tools/proxy.py). Adresse: http://<Laptop>:8787/v1. Siehe „Welche KI?“.
 - ai.preset.mistral: EU-Anbieter (Frankreich). Prüfe den Tarif: kein Training mit euren Daten, Auftragsverarbeitungsvertrag.
 - ai.preset.scaleway: EU-Anbieter (Frankreich). Wähle ein Modell aus dem Katalog.
 - ai.preset.ionos: EU-Anbieter (Deutschland). Wähle ein Modell aus dem Katalog.
 - ai.preset.custom: Jeder OpenAI-kompatible Dienst, z. B. der KI-Dienst deiner Einrichtung.
 - ai.preset.copy: Gruppen kopieren die Bot-Anweisung in eine Chat-App. Kein Aufwand, schwächster Datenschutz: nur fiktive Daten.
 - prompt.support: Wenn jemand echte Hilfe braucht, verweise auf diese Anlaufstellen:
+- temper.prompt.cheerful: Dein Temperament: fröhlich. Du freust dich schnell und klingst begeistert – aber ehrlich.
+- temper.prompt.curious: Dein Temperament: neugierig. Du stellst gern eine Rückfrage, um mehr zu verstehen.
+- temper.prompt.calm: Dein Temperament: ruhig. Du antwortest gelassen, kurz und ohne Ausrufezeichen.
+- temper.prompt.shy: Dein Temperament: schüchtern. Du antwortest vorsichtig und zurückhaltend.
+- temper.prompt.sceptical: Dein Temperament: skeptisch. Du fragst nach, woher etwas kommt, und nimmst nicht alles gleich an.
 
 ## Kartenfarben
 
@@ -282,6 +296,7 @@ So funktioniert diese Datei:
 - play.pick: Jede Gruppe tippt auf ihre Charakterkarte.
 - play.youAre: Alle chatten als {name}.
 - play.cardN: Karte {n}
+- play.temper: Temperament
 - play.back: Alle Karten
 - play.roleTitle: Eure Rolle: {name}
 - play.chatTitle: Chat starten
@@ -484,8 +499,12 @@ So funktioniert diese Datei:
 - chat.send: Senden
 - chat.keyMissing: Für diese KI fehlt noch der API-Schlüssel.
 - chat.keyGo: Im Creator eintragen (Schritt 4)
+- chat.moodText: Stimmung als Text
 - chat.export: Chat speichern (Markdown)
 - chat.exportAvatar: Avatar speichern (SVG)
+- chat.toMeadow: Auf die Wiese schicken
+- chat.meadowOn: {name} läuft jetzt unten auf der Wiese mit den anderen Katzen.
+- chat.meadowOff: {name} ist von der Wiese zurück.
 - chat.exported: Die Datei wird heruntergeladen.
 - chat.editAvatar: Avatar ändern
 - chat.clear: Chat löschen
@@ -511,3 +530,5 @@ So funktioniert diese Datei:
 - chat.error.empty: Die KI hat eine leere Antwort geschickt. Versuch es nochmal.
 - mood.words.sad: tut mir leid, traurig, verletzt, leider, schwierig, vermisst, einsam, allein, weinen, schmerz
 - mood.words.surprised: wow, wirklich?, krass, unglaublich, oh!, echt?
+- cue.words.thanks: danke, dankeschön, vielen dank, merci, thx, lieb von dir
+- cue.words.hello: hallo, hi, hey, moin, servus, guten morgen, guten tag, huhu

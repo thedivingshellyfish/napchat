@@ -23,7 +23,10 @@ export function catAction(button, quiet = false) {
   const body = button.querySelector(".cat-body");
   const bubble = button.querySelector(".cat-bubble");
   const before = body.innerHTML;
-  if (action === "wave" || action === "blink") {
+  // Guests are the groups' own drawings: they keep their look.
+  const swap = (action === "wave" || action === "blink") &&
+    !button.dataset.guest;
+  if (swap) {
     const pose = action === "wave" ? "wave" : "sit";
     body.innerHTML = drawCat({ pose, mood: "open" });
   }
@@ -37,6 +40,6 @@ export function catAction(button, quiet = false) {
   window.setTimeout(() => {
     button.classList.remove("is-busy", `act-${action}`);
     bubble.textContent = "";
-    if (action === "wave" || action === "blink") body.innerHTML = before;
+    if (swap) body.innerHTML = before;
   }, 1600);
 }

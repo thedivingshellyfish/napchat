@@ -3,6 +3,7 @@ import { MAX_CARDS } from "./maxCards.js";
 import { CARD_COLORS } from "./cardColors.js";
 import { BACKGROUNDS } from "./backgrounds.js";
 import { AI_PRESETS } from "./aiPresets.js";
+import { TEMPERAMENTS } from "./temperaments.js";
 import { cleanText } from "../util/cleanText.js";
 import { pickFrom } from "../util/pickFrom.js";
 import { clampNumber } from "../util/clampNumber.js";
@@ -42,6 +43,8 @@ export function validateConfig(input) {
         description: cleanText(card.description, 400),
         prompt: cleanText(card.prompt, 6000),
         color: pickFrom(card.color, colors, empty.color),
+        temper: pickFrom(card.temper, TEMPERAMENTS.map((x) => x.id),
+          "none"),
       };
     }),
     settings: {

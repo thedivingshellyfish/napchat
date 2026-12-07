@@ -1015,6 +1015,20 @@ html:not(.motion-paused) .icon-play {
   filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 14px #a78bfa);
 }
 
+.guest-name {
+  position: absolute;
+  bottom: -0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0.4rem;
+  background: var(--card);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .site-footer {
   color: var(--text);
 }
@@ -2249,6 +2263,17 @@ fieldset.field {
   margin: 0.75rem 0;
 }
 
+.temper-chip {
+  display: inline-block;
+  margin: 0.25rem 0 0;
+  padding: 0.15rem 0.6rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  color: #1f1b2e;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .av-line {
   stroke: var(--line);
   stroke-width: 3;
@@ -2778,6 +2803,24 @@ fieldset.field {
   font-size: 0.9rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.mood-text {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.mood-switch {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
 }
 
 .live-cat {

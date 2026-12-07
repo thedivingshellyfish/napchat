@@ -549,3 +549,22 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+// The cat's mood in words, with a switch to hide it (chatPanel.js)
+.mood-text {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.mood-switch {
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}

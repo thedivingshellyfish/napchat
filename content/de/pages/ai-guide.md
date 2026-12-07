@@ -35,12 +35,14 @@ napchat spricht das weit verbreitete „OpenAI-kompatible“ Chat-Format (`/v1/c
 
 - Einen **eigenen Projekt-Schlüssel** mit **Ausgabenlimit** nur für den Workshop anlegen. Danach löschen.
 - Den Schlüssel einmal im Creator eintragen (Schritt 4 „KI und Einstellungen“). Alle Chats auf diesem Gerät nutzen ihn. Er bleibt nur in diesem Browser-Tab und kommt nie in einen Export, Link oder QR-Code.
-- Noch besser: Ein kleiner **Proxy** auf dem Laptop der Leitung hält den Schlüssel, sodass er nie auf die Workshop-Geräte kommt (geplant als `tools/proxy.py`).
+- Noch besser: Der kleine **napchat-Proxy** (`tools/proxy.py`) auf dem Laptop der Leitung hält den Schlüssel, sodass er nie auf die Workshop-Geräte kommt. Im Creator dann KI „napchat proxy“ wählen. Anleitung: [Ollama im Schul-WLAN](#/page/school-network).
 
 ## Lokale Modelle: drei Dinge, die man wissen sollte
 
 1. **Gemischte Inhalte:** Eine Seite auf `https://` (GitHub Pages) darf mit `http://localhost` sprechen, aber nicht mit `http://192.168.…` im eigenen Netz. Lösung: napchat selbst auf dem Laptop starten mit `python3 tools/serve.py`. Die Geräte öffnen dann `http://<laptop>:8000`, und Seite und Modell nutzen beide einfaches http.
 2. **Browser-Freigabe (CORS):** Ollama muss der Seite erlauben, mit ihm zu sprechen. Starte es mit `OLLAMA_ORIGINS=*` (oder der genauen Adresse deines napchat). LM Studio hat dafür einen CORS-Schalter in den Server-Einstellungen. Manche Browser fragen außerdem um Erlaubnis, Geräte im lokalen Netz zu erreichen.
 3. **Modellgröße:** Kleine Modelle (1–4 Milliarden Parameter) laufen auf vielen Laptops, sind aber im Deutschen schwächer. Bot-Anweisungen vorher testen.
+
+Schritt für Schritt, zum Ausdrucken: **[Ollama im Schul-WLAN](#/page/school-network)**.
 
 Ein Modell, das **im Browser** läuft (WebLLM), braucht weder Schlüssel noch Server, lädt aber pro Gerät 1–2 GB von einem externen Server. Das schauen wir uns später als Experiment an.

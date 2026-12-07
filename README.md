@@ -8,37 +8,38 @@ chatbots as a fictional character, design cat avatars, write the rules
 for their own bots – and find out whose view of the world AI repeats.
 With a focus on diversity and intersectional perspectives.
 
-- 🐱 runs in the browser, **tracks nothing**, works offline
+- 🐱 runs in the browser, **tracks nothing**, works offline once
+  opened (installable app) or started locally
 - 🌍 English and German, all texts as Markdown
 - ♿ built for **WCAG 2.2 AA** from the start
 - 🔒 privacy-friendly AI: local models first (Ollama, LM Studio …),
   EU providers like Mistral AI as an option
 - 📦 export and import of every workshop setup
 
-## Status: round 3
+👉 **Try it:** <https://thedivingshellyfish.github.io/napchat/>
 
-| Part | Status |
+## What napchat can do
+
+| Area | What there is |
 | --- | --- |
-| Start page, day/night look, meadow cats, meadow jellyfish that plays with the cats | ✅ ready |
-| Ready-made methods: workshop day, "The Purr AI", "Three Bowls", "The Rainbow Basket" | ✅ ready |
-| Pages: about, privacy, accessibility, credits | ✅ ready |
-| Creator in 5 steps (quick start, role card, 1–10 cards with building blocks and preview, AI, share by file / link / QR poster) | ✅ ready |
-| "Try it now": adjust background, own picture, card colours | ✅ ready |
-| Play screen for groups, copy & paste of the bot instruction | ✅ ready |
-| Page "Which AI?" (privacy guide) | ✅ ready |
-| Avatar builder (fur, pattern, eyes, nose, 17 extras, drag + keys, faces) | ✅ ready |
-| Optional design timer | ✅ ready |
-| Built-in chat (local model / EU API / copy & paste), avatar reacts | ✅ ready |
-| Save chat (Markdown) and avatar (SVG) | ✅ ready |
-| Evaluation and A4 PDF (with group name, water / energy estimate) | ✅ ready |
-| Ready-made setup "Three Bowls" for the method | ✅ ready |
-| Avatar backgrounds, stop / help, x-ray view | ✅ ready |
+| Start page | Three ways to start, a card gallery of the methods, day/night look, a meadow with cats and a jellyfish that plays with them |
+| Menu | One row on desktop, a small "Menu" button on phones; current page marked |
+| Methods | Workshop day "Build the perfect queer AI", "The Purr AI", "Three Bowls", "The Rainbow Basket" – read, download, print |
+| Creator | 5 steps: quick start, role card, 1–10 character cards with building blocks, temperament and preview, AI and settings (API key only here), share by file / link / QR poster |
+| Play | Avatar builder (fur, pattern, eyes, nose, 17 extras, moving backgrounds), chat with a local model / EU API / copy & paste, stop / help, x-ray view, optional timer |
+| Live cat | Its temperament shapes how it moves; it reacts to the group (purrs at "thanks", waves at "hello"); its mood as text ("😊 happy", can be switched off); after the chat it may move to the meadow in the footer |
+| Workshop room | Offline version (PWA, installable), `tools/proxy.py` keeps the API key on the facilitator's laptop, guide "Ollama in the school Wi-Fi" |
+| Evaluation | A mirror, not a grade; A4 PDF with group name and water / energy estimate; save chat (Markdown) and avatar (SVG) |
+| Pages | About, Which AI?, Ollama in the school Wi-Fi, privacy, accessibility, credits |
+| Quality | CI checks: line length, translations, JavaScript, offline file list, browser test of the main paths |
 
-## Try it
+### Ideas for later
 
-On GitHub Pages: *address follows once the repository is public.*
+- Compare mode: two cards, the same question, answers side by side
 
-Locally (no internet needed):
+## Run it locally
+
+No internet needed:
 
 ```bash
 python3 tools/serve.py
@@ -68,6 +69,7 @@ design/             source drawings (not loaded by the page)
 pip install libsass             # once, for the SCSS build
 python3 tools/build_css.py      # SCSS → css/main.css
 python3 tools/build_preload.py  # JS file list in index.html
+python3 tools/build_offline.py  # file list for the offline version
 node tests/smoke.cjs            # browser test (server running,
                                 # npm install playwright once)
 python3 tools/check_lines.py    # max. 80 characters per line

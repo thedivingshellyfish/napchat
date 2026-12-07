@@ -17,6 +17,9 @@
   <!-- Stops browsers from sending our address to other sites. -->
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Offline version / "add to home screen" (see sw.js). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="stylesheet" href="css/main.css">
   <script src="js/app/earlyStart.js"></script>
   <script type="module" src="js/app/main.js"></script>
@@ -25,6 +28,7 @@
        Written by tools/build_preload.py – do not edit by hand. -->
   <!-- preload:start -->
   <link rel="modulepreload" href="js/app/initMenu.js">
+  <link rel="modulepreload" href="js/app/initOffline.js">
   <link rel="modulepreload" href="js/app/initPrintButtons.js">
   <link rel="modulepreload" href="js/app/initSkipLink.js">
   <link rel="modulepreload" href="js/app/initStickyHeader.js">
@@ -74,9 +78,11 @@
   <link rel="modulepreload" href="js/chat/chatNames.js">
   <link rel="modulepreload" href="js/chat/chatPanel.js">
   <link rel="modulepreload" href="js/chat/getApiKey.js">
+  <link rel="modulepreload" href="js/chat/guessCue.js">
   <link rel="modulepreload" href="js/chat/guessMood.js">
   <link rel="modulepreload" href="js/chat/helpDialog.js">
   <link rel="modulepreload" href="js/chat/loadChat.js">
+  <link rel="modulepreload" href="js/chat/moodLabel.js">
   <link rel="modulepreload" href="js/chat/renderMessage.js">
   <link rel="modulepreload" href="js/chat/saveChat.js">
   <link rel="modulepreload" href="js/chat/sendChat.js">
@@ -96,6 +102,7 @@
   <link rel="modulepreload" href="js/config/matchPreset.js">
   <link rel="modulepreload" href="js/config/maxCards.js">
   <link rel="modulepreload" href="js/config/saveConfig.js">
+  <link rel="modulepreload" href="js/config/temperaments.js">
   <link rel="modulepreload" href="js/config/validateConfig.js">
   <link rel="modulepreload" href="js/creator/applyAiPreset.js">
   <link rel="modulepreload" href="js/creator/bindApiKey.js">
@@ -179,6 +186,7 @@
   <link rel="modulepreload" href="js/play/noConfig.js">
   <link rel="modulepreload" href="js/play/playCard.js">
   <link rel="modulepreload" href="js/play/stageStyle.js">
+  <link rel="modulepreload" href="js/play/temperChip.js">
   <link rel="modulepreload" href="js/play/viewCard.js">
   <link rel="modulepreload" href="js/play/viewLoad.js">
   <link rel="modulepreload" href="js/play/viewPlay.js">
@@ -214,10 +222,13 @@
   <link rel="modulepreload" href="js/scene/drawMeadow.js">
   <link rel="modulepreload" href="js/scene/drawTuft.js">
   <link rel="modulepreload" href="js/scene/freezeWalkers.js">
+  <link rel="modulepreload" href="js/scene/guestButton.js">
   <link rel="modulepreload" href="js/scene/makeStars.js">
   <link rel="modulepreload" href="js/scene/meadowCats.js">
+  <link rel="modulepreload" href="js/scene/meadowGuests.js">
   <link rel="modulepreload" href="js/scene/startJelly.js">
   <link rel="modulepreload" href="js/scene/startWandering.js">
+  <link rel="modulepreload" href="js/scene/toggleMeadowGuest.js">
   <link rel="modulepreload" href="js/scene/wanderStep.js">
   <link rel="modulepreload" href="js/theme/applyMotion.js">
   <link rel="modulepreload" href="js/theme/applyTheme.js">

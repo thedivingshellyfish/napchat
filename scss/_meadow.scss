@@ -243,3 +243,19 @@
 [data-theme="dark"] .meadow-jelly .jelly-svg {
   filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 14px #a78bfa);
 }
+
+// A group's own cat on the meadow carries a small name tag
+// (js/scene/guestButton.js).
+.guest-name {
+  position: absolute;
+  bottom: -0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0.4rem;
+  background: var(--card);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

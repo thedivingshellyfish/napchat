@@ -170,9 +170,19 @@ the one ready-made method.
   character cards, settings), listed in `app/setups.js`. They are
   normal napchat config files, checked by `validateConfig`.
 
-## Next rounds (plan)
+## Helpers in tools/
 
-- QR code for the setup link.
-- `js/report/` – evaluation (most frequent words, longest prompt with
-  water use, follow-up questions of the bot) and A4 PDF with group name.
-- `tools/proxy.py` – optional local proxy that keeps the API key.
+- `serve.py` – serve napchat from your own computer, without
+  internet; tablets in the same network can open it.
+- `proxy.py` – optional local proxy that keeps the API key on the
+  facilitator's laptop. Passes on `POST /v1/chat/completions` only,
+  at most 64 KB and 30 chats per minute. Guide: page "Ollama in the
+  school Wi-Fi" (`content/*/pages/school-network.md`).
+- `build_offline.py` – writes the file list and a version (a
+  fingerprint of all files) into `sw.js`, the service worker of the
+  offline version. It asks the network first and falls back to its
+  copy; only napchat's own files, never chats. Registered by
+  `js/app/initOffline.js` on https and localhost; the app manifest
+  is `manifest.webmanifest`.
+- `build_css.py`, `build_preload.py`, `check_lines.py`,
+  `check_i18n.py` – build and check (they also run in the CI).

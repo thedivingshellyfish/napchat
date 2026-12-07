@@ -24,6 +24,7 @@ export function readCreatorForm(form, current) {
       name: get(`c-card${i}-name`),
       description: get(`c-card${i}-desc`),
       color: get(`c-card${i}-color`),
+      temper: get(`c-card${i}-temper`),
       prompt: get(`c-card${i}-prompt`),
     })),
     settings: {

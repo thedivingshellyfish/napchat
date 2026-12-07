@@ -171,9 +171,19 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   Charakterkarten, Einstellungen), gelistet in `app/setups.js`. Es sind
   normale napchat-Dateien, geprüft mit `validateConfig`.
 
-## Nächste Runden (Plan)
+## Helfer in tools/
 
-- QR-Code für den Setup-Link.
-- `js/report/` – Auswertung (häufigste Wörter, längster Prompt mit
-  Wasserverbrauch, Rückfragen des Bots) und A4-PDF mit Gruppenname.
-- `tools/proxy.py` – optionaler lokaler Proxy, der den API-Schlüssel hält.
+- `serve.py` – napchat auf dem eigenen Computer ausliefern, ohne
+  Internet; Tablets im selben Netz können es öffnen.
+- `proxy.py` – optionaler lokaler Proxy, der den API-Schlüssel auf dem
+  Laptop der Leitung hält. Gibt nur `POST /v1/chat/completions`
+  weiter, höchstens 64 KB und 30 Chats pro Minute. Anleitung: Seite
+  „Ollama im Schul-WLAN“ (`content/*/pages/school-network.md`).
+- `build_offline.py` – schreibt die Dateiliste und eine Version
+  (Fingerabdruck aller Dateien) in `sw.js`, den Service Worker der
+  Offline-Version. Er fragt zuerst das Netz, sonst seine Kopie; nur
+  napchats eigene Dateien, nie Chats. Angemeldet von
+  `js/app/initOffline.js` auf https und localhost; das App-Manifest
+  ist `manifest.webmanifest`.
+- `build_css.py`, `build_preload.py`, `check_lines.py`,
+  `check_i18n.py` – Bauen und Prüfen (laufen auch in der CI).

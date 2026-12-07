@@ -17,6 +17,7 @@ napchat uses the browser's local storage (`localStorage`) for a few settings. Th
 | `napchat.lang` | your language (en / de) | so the page speaks your language next time |
 | `napchat.theme` | day or night look | so the look stays as you chose it |
 | `napchat.motion` | animations on or paused | so the animations stay paused if you paused them |
+| `napchat.moodText` | the cat's mood as text on or off | so the switch in the chat stays as you set it |
 | `napchat.config` | your workshop setup from the creator (cards, settings, look, maybe a background picture) | so the setup is ready on this device |
 
 You can delete these entries at any time in your browser settings (site data). Or use the **"Delete everything on this device"** button at the end of the [creator](#/creator) – important for shared workshop devices.
@@ -35,6 +36,11 @@ Avatars and chats are kept in `sessionStorage`. Closing the tab deletes them.
 | `napchat.chat.<n>` | the chat of card n |
 | `napchat.step.<n>` | whether card n is at "avatar" or "chat" |
 | `napchat.apikey` | the API key, if one was typed in – never exported |
+| `napchat.meadow` | which cats moved to the meadow in the footer after the chat |
+
+### Offline copy
+
+So that napchat also runs in the workshop room without internet, the browser keeps a copy of napchat's files (page, texts, pictures – a "service worker" in `Cache Storage`). This only happens on https pages and on `localhost`. The copy holds **no chats, no setups and no API key**: chats with an AI always go straight to the AI. You can delete the copy in your browser settings (site data).
 
 ## Hosting
 

@@ -26,6 +26,10 @@ jobs:
         run: |
           python3 tools/build_preload.py
           git diff --exit-code index.html
+      - name: Offline file list in sw.js is up to date
+        run: |
+          python3 tools/build_offline.py
+          git diff --exit-code sw.js
       - name: Translations complete
         run: python3 tools/check_i18n.py
       - name: CSS is up to date with SCSS

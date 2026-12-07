@@ -6,6 +6,7 @@ import { cardFur } from "./cardFur.js";
 import { hasAvatar } from "../avatar/hasAvatar.js";
 import { loadAvatar } from "../avatar/loadAvatar.js";
 import { drawAvatar } from "../avatar/drawAvatar.js";
+import { temperChip } from "./temperChip.js";
 
 /**
  * One character card on the play screen: a big link that groups tap.
@@ -23,5 +24,6 @@ export function playCard(card, i) {
         : drawCat({ pose: "sit", mood: "happy" })}</span>
     <h2><a href="#/play/${i}">${name}</a></h2>
     <p>${escapeHtml(card.description)}</p>
+    ${temperChip(card.temper)}
   </li>`;
 }

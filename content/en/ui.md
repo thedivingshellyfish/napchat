@@ -195,6 +195,14 @@ How this file works:
 - creator.cardDesc: Short description (what the group sees)
 - creator.cardDescHint: One or two sentences.
 - creator.cardColor: Card colour
+- creator.temper: Temperament
+- creator.temperHint: Shapes the cat in the chat (how often and how it moves) and adds one sentence to the bot instruction.
+- temper.none: none
+- temper.cheerful: cheerful
+- temper.curious: curious
+- temper.calm: calm
+- temper.shy: shy
+- temper.sceptical: sceptical
 - creator.cardPrompt: Bot instruction (for the AI)
 - creator.cardPromptHint: How should the bot talk and behave? Write it like a briefing.
 - creator.timer: Timer for designing the avatar
@@ -237,12 +245,18 @@ How this file works:
 - ai.mode.copy: no connection
 - ai.preset.ollama: Runs on this computer or in your network. Nothing leaves the room. Strongest privacy.
 - ai.preset.lmstudio: Runs on this computer. Switch on CORS in the server settings of LM Studio.
+- ai.preset.proxy: The API key stays on the facilitator's laptop (tools/proxy.py). Address: http://<laptop>:8787/v1. See "Which AI?".
 - ai.preset.mistral: EU provider (France). Check the plan: no training on your data, data processing agreement.
 - ai.preset.scaleway: EU provider (France). Choose a model from their catalogue.
 - ai.preset.ionos: EU provider (Germany). Choose a model from their catalogue.
 - ai.preset.custom: Any OpenAI-compatible service, e.g. your institution's AI service.
 - ai.preset.copy: Groups copy the bot instruction into a chat app. Zero setup, weakest privacy: only fictional data.
 - prompt.support: If someone needs real help, point them to these support services:
+- temper.prompt.cheerful: Your temperament: cheerful. You get excited quickly and sound enthusiastic – but honest.
+- temper.prompt.curious: Your temperament: curious. You like to ask one question back to understand more.
+- temper.prompt.calm: Your temperament: calm. You answer in a relaxed, short way, without exclamation marks.
+- temper.prompt.shy: Your temperament: shy. You answer carefully and in a reserved way.
+- temper.prompt.sceptical: Your temperament: sceptical. You ask where something comes from and don't accept everything at once.
 
 ## Card colours
 
@@ -282,6 +296,7 @@ How this file works:
 - play.pick: Each group taps on its character card.
 - play.youAre: Everybody chats as {name}.
 - play.cardN: Card {n}
+- play.temper: Temperament
 - play.back: All cards
 - play.roleTitle: Your role: {name}
 - play.chatTitle: Start the chat
@@ -484,8 +499,12 @@ How this file works:
 - chat.send: Send
 - chat.keyMissing: This AI still needs the API key.
 - chat.keyGo: Add it in the creator (step 4)
+- chat.moodText: Mood as text
 - chat.export: Save chat (Markdown)
 - chat.exportAvatar: Save avatar (SVG)
+- chat.toMeadow: Send to the meadow
+- chat.meadowOn: {name} now walks on the meadow at the bottom, with the other cats.
+- chat.meadowOff: {name} is back from the meadow.
 - chat.exported: The file is downloaded.
 - chat.editAvatar: Change the avatar
 - chat.clear: Clear chat
@@ -511,3 +530,5 @@ How this file works:
 - chat.error.empty: The AI sent an empty answer. Try again.
 - mood.words.sad: sorry, sad, hurt, unfortunately, difficult, miss you, lonely, alone, cry, painful
 - mood.words.surprised: wow, really?, amazing, incredible, whoa, oh!
+- cue.words.thanks: thanks, thank you, thx, cheers, ty
+- cue.words.hello: hello, hi, hey, hiya, good morning, howdy

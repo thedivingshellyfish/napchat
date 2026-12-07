@@ -4,6 +4,28 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Temperament per card** (creator, step "Character cards"):
+  cheerful, curious, calm, shy or sceptical. It shapes how the live
+  cat moves and adds one sentence to the bot instruction. The play
+  card shows it as a chip.
+- **The cat reacts to the group:** it purrs at "thanks", waves at
+  "hello" and tilts its head at a question.
+- **Mood as text** under the cat ("😊 Happy"), with a switch to turn
+  it off (`napchat.moodText`).
+- **Own cat on the meadow:** after the chat, "To the meadow" sends
+  the group's avatar cat to the footer, with its name (only in this
+  tab, `napchat.meadow`).
+- **`tools/proxy.py`:** a small local proxy that keeps the API key on
+  the facilitator's laptop (chat requests only, size and rate
+  limit). New AI choice "napchat proxy" in the creator.
+- **New page "Ollama in the school Wi-Fi"**, one page to print.
+- **Offline version (PWA):** `manifest.webmanifest`, app icons and
+  a service worker (`sw.js`, network first, copy as fallback; file
+  list by `tools/build_offline.py`, checked in the CI). Once opened
+  on https or localhost, napchat also runs without internet and can
+  be installed as an app.
+- **README** shows the live address and what napchat can do.
+
 - **Calmer start page:** a short welcome, three ways to start (on
   phones as slim rows), then a gallery of colourful method cards to
   swipe through – picture, title, one sentence, duration. The last

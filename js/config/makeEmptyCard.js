@@ -13,7 +13,7 @@ const START_COLORS = ["pink", "sky", "mint", "lemon", "lavender",
 export function makeEmptyCard(i) {
   const id = START_COLORS[i % START_COLORS.length];
   return {
-    name: "", description: "", prompt: "",
+    name: "", description: "", prompt: "", temper: "none",
     color: CARD_COLORS.find((c) => c.id === id).id,
   };
 }

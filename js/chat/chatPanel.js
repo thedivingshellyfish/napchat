@@ -7,6 +7,8 @@ import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
 import { xrayBox } from "./xrayBox.js";
 import { helpDialog } from "./helpDialog.js";
+import { moodLabel } from "./moodLabel.js";
+import { storageGet } from "../util/storageGet.js";
 
 /**
  * The built-in chat: the avatar (alive, it reacts and can be petted,
@@ -32,6 +34,12 @@ export function chatPanel(config, messages, avatar, names, prompt) {
     <div class="chat-head">
       <div class="chat-avatar">${liveCat(drawAvatar(avatar,
         { id: "chat", mood: last?.mood }), names.bot, "chat-avatar")}
+        <p class="mood-text" id="mood-text"
+          ${storageGet("moodText") === "off" ? "hidden" : ""}>${
+          moodLabel(last?.mood || avatar.mood)}</p>
+        <label class="mood-switch"><input type="checkbox"
+          id="mood-toggle" ${storageGet("moodText") === "off" ? ""
+          : "checked"}> ${t("chat.moodText")}</label>
       </div>
       <div><h2 id="chat-title">${t("chat.title",
         { name: escapeHtml(names.bot) })}</h2>
@@ -65,6 +73,9 @@ export function chatPanel(config, messages, avatar, names, prompt) {
         data-chat="avatar">${t("chat.exportAvatar")}</button>
       <button type="button" class="button button--ghost"
         data-step="avatar">${t("chat.editAvatar")}</button>
+      <button type="button" class="button button--ghost"
+        data-chat="meadow" aria-pressed="false">
+        <span aria-hidden="true">🌿</span> ${t("chat.toMeadow")}</button>
       <button type="button" class="button button--danger"
         data-chat="clear">${t("chat.clear")}</button>
     </div>

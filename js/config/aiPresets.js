@@ -12,6 +12,10 @@ export const AI_PRESETS = [
     baseUrl: "http://localhost:11434/v1", model: "llama3.2" },
   { id: "lmstudio", mode: "local", name: "LM Studio",
     baseUrl: "http://localhost:1234/v1", model: "" },
+  // The key stays on the facilitator's laptop (tools/proxy.py), so
+  // the devices need none.
+  { id: "proxy", mode: "local", name: "napchat proxy",
+    baseUrl: "http://localhost:8787/v1", model: "" },
   { id: "mistral", mode: "api", name: "Mistral AI (EU)",
     baseUrl: "https://api.mistral.ai/v1", model: "mistral-small-latest" },
   { id: "scaleway", mode: "api", name: "Scaleway (EU)",

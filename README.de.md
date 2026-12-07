@@ -9,37 +9,38 @@ schreiben die Regeln für eigene Bots – und finden heraus, wessen
 Weltbild KI wiederholt. Mit Blick auf Vielfalt und intersektionale
 Perspektiven.
 
-- 🐱 läuft im Browser, **trackt nichts**, funktioniert offline
+- 🐱 läuft im Browser, **trackt nichts**, einmal geöffnet auch
+  offline (installierbare App) oder lokal gestartet
 - 🌍 Englisch und Deutsch, alle Texte als Markdown
 - ♿ von Anfang an für **WCAG 2.2 AA** gebaut
 - 🔒 datenschutzfreundliche KI: lokale Modelle zuerst (Ollama,
   LM Studio …), EU-Anbieter wie Mistral AI als Option
 - 📦 Export und Import jedes Workshop-Setups
 
-## Stand: Runde 3
+👉 **Ausprobieren:** <https://thedivingshellyfish.github.io/napchat/>
 
-| Teil | Stand |
+## Was napchat kann
+
+| Bereich | Was es gibt |
 | --- | --- |
-| Startseite, Tag/Nacht-Look, Wiesen-Katzen, Wiesen-Qualle, die mit den Katzen spielt | ✅ fertig |
-| Fertige Methoden: Workshop-Tag, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ | ✅ fertig |
-| Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
-| Creator in 5 Schritten (Schnellstart, Rollenkarte, 1–10 Karten mit Bausteinen und Vorschau, KI, Teilen per Datei / Link / QR-Aushang) | ✅ fertig |
-| „Gleich testen“: Hintergrund, eigenes Bild, Kartenfarben | ✅ fertig |
-| Spielbildschirm für Gruppen, Copy & Paste der Bot-Anweisung | ✅ fertig |
-| Seite „Welche KI?“ (Datenschutz-Wegweiser) | ✅ fertig |
-| Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, ziehen + Tasten, Gesichter) | ✅ fertig |
-| Optionaler Gestaltungs-Timer | ✅ fertig |
-| Eingebauter Chat (lokales Modell / EU-API / Copy & Paste), Avatar reagiert | ✅ fertig |
-| Chat (Markdown) und Avatar (SVG) speichern | ✅ fertig |
-| Auswertung und A4-PDF (mit Gruppenname, Wasser-/Strom-Schätzung) | ✅ fertig |
-| Fertiges Setup „Drei Näpfe“ zur Methode | ✅ fertig |
-| Avatar-Hintergründe, Stopp / Hilfe, Röntgenblick | ✅ fertig |
+| Startseite | Drei Wege zum Start, Karten-Galerie der Methoden, Tag/Nacht-Look, Wiese mit Katzen und einer Qualle, die mit ihnen spielt |
+| Menü | Eine Zeile am Desktop, auf dem Handy ein kleiner Knopf „Menü“; aktuelle Seite markiert |
+| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ – lesen, herunterladen, drucken |
+| Creator | 5 Schritte: Schnellstart, Rollenkarte, 1–10 Charakterkarten mit Bausteinen, Temperament und Vorschau, KI und Einstellungen (API-Schlüssel nur hier), Teilen per Datei / Link / QR-Aushang |
+| Spielen | Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, bewegte Hintergründe), Chat mit lokalem Modell / EU-API / Copy & Paste, Stopp / Hilfe, Röntgenblick, optionaler Timer |
+| Lebendige Katze | Ihr Temperament prägt, wie sie sich bewegt; sie reagiert auf die Gruppe (schnurrt bei „Danke“, winkt bei „Hallo“); Stimmung als Text („😊 Fröhlich“, abschaltbar); nach dem Chat darf sie auf die Wiese im Footer umziehen |
+| Workshop-Raum | Offline-Version (PWA, installierbar), `tools/proxy.py` hält den API-Schlüssel auf dem Laptop der Leitung, Anleitung „Ollama im Schul-WLAN“ |
+| Auswertung | Spiegel statt Note, A4-PDF mit Gruppenname und Wasser-/Strom-Schätzung; Chat (Markdown) und Avatar (SVG) speichern |
+| Seiten | Über, Welche KI?, Ollama im Schul-WLAN, Datenschutz, Barrierefreiheit, Credits |
+| Qualität | Prüfungen in der CI: Zeilenlänge, Übersetzungen, JavaScript, Offline-Dateiliste, Browser-Test der Hauptwege |
 
-## Ausprobieren
+### Ideen für später
 
-Auf GitHub Pages: *Adresse folgt, sobald das Repository öffentlich ist.*
+- Vergleichsmodus: zwei Karten, dieselbe Frage, Antworten nebeneinander
 
-Lokal (ohne Internet):
+## Lokal starten
+
+Ohne Internet:
 
 ```bash
 python3 tools/serve.py
@@ -69,6 +70,7 @@ design/             Entwurfs-Zeichnungen (lädt die Seite nicht)
 pip install libsass             # einmalig, für den SCSS-Build
 python3 tools/build_css.py      # SCSS → css/main.css
 python3 tools/build_preload.py  # JS-Dateiliste in index.html
+python3 tools/build_offline.py  # Dateiliste für die Offline-Version
 node tests/smoke.cjs            # Browser-Test (Server läuft,
                                 # einmalig npm install playwright)
 python3 tools/check_lines.py    # höchstens 80 Zeichen pro Zeile
