@@ -145,7 +145,10 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   (`stream: true`, gelesen von `readStream.js`); eine KI, die alles
   auf einmal schickt, geht auch. Solange die Antwort wächst, ist der
   Chatverlauf `aria-busy`: Screenreader lesen sie einmal, wenn sie
-  ganz ist. `listModels.js` fragt einen Server nach
+  ganz ist. „Antwort stoppen“ (oder Escape, oder „Stopp / Hilfe“)
+  bricht sie über ein AbortSignal ab; was schon kam, bleibt und endet
+  mit „ …“. Der Chat fragt höchstens 400 Tokens an (`max_tokens`).
+  `listModels.js` fragt einen Server nach
   seinen Modellen (`/v1/models`); `guessMood.js` wählt das Gesicht des
   Avatars über Wortlisten in `ui.md`.
 - `js/live/` – macht einen Avatar lebendig (`makeAlive.js`): er

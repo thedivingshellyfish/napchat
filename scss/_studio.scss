@@ -444,6 +444,13 @@
   }
 }
 
+// "Send" and, while an answer comes, "Stop the answer".
+.chat-send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 // Paw button in the corner of the stage: pets the cat (js/live/).
 .studio-pet {
   position: absolute;

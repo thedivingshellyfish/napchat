@@ -22,9 +22,13 @@ import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
 import { chatMarkdown } from "./chatMarkdown.js";
 
+/** Longest answer, in tokens (a few short paragraphs). */
+const ANSWER_TOKENS = 400;
+
 /**
  * Make the built-in chat of card i work: send, show the answer word
- * by word, let the avatar react; save chat and avatar; clear.
+ * by word, let the avatar react; stop a running answer; save chat
+ * and avatar; clear.
  * The avatar is alive: it looks at the text box while you type,
  * reacts to what the group writes (thanks, hello, a question),
  * thinks while the AI answers and shows the mood of the answer.
@@ -74,6 +78,16 @@ export function bindChat(i, card, config, names) {
       renderMessage(message, names));
     log.scrollTop = log.scrollHeight;
   };
+  const stopButton = document.getElementById("chat-stop");
+  // The running answer, while one comes: stop() ends it.
+  let running = null;
+  const stop = () => {
+    if (!running) return;
+    // The button goes away: keep the focus in the chat.
+    if (document.activeElement === stopButton) input.focus();
+    running.abort();
+  };
+  stopButton.addEventListener("click", stop);
   let busy = false;
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -90,6 +104,8 @@ export function bindChat(i, card, config, names) {
     if (cue === "hello") cat.act("wave");
     if (cue === "question") cat.act("tilt");
     input.value = "";
+    running = new AbortController();
+    stopButton.hidden = false;
     thinking.hidden = false;
     cat.think(true);
     // The answer appears word by word in its own bubble. The log is
@@ -118,14 +134,19 @@ export function bindChat(i, card, config, names) {
       const answer = await sendChat({ baseUrl: config.ai.baseUrl,
         model: config.ai.model, key: getApiKey(),
         system: buildSystemPrompt(card, config), messages,
-        onText: grow });
-      const reply = { role: "assistant", text: answer,
-        mood: guessMood(answer) };
+        onText: grow, signal: running.signal,
+        maxTokens: ANSWER_TOKENS });
+      // Stopped halfway: keep what came, and show it was cut.
+      const stopped = running.signal.aborted;
+      const text = stopped && !answer.endsWith("…") ? `${answer} …`
+        : answer;
+      const reply = { role: "assistant", text, mood: guessMood(text) };
       saveChat(i, [...messages, reply]);
       cancelAnimationFrame(growing.frame);
       growing.item?.remove();
       add(reply);
       react(reply.mood);
+      if (stopped) showStatus(t("chat.stopped"));
     } catch (error) {
       // Take the message back, so it can simply be sent again.
       cancelAnimationFrame(growing.frame);
@@ -133,12 +154,15 @@ export function bindChat(i, card, config, names) {
       saveChat(i, messages.slice(0, -1));
       log.firstElementChild.lastElementChild?.remove();
       input.value = text;
-      react("sad");
+      // Stopped on purpose: no sad face for that.
+      if (error.message !== "stopped") react("sad");
       // Behind the napchat proxy, "no" means: wrong room code.
       const code = error.message === "auth" &&
         config.ai.preset === "proxy" ? "authProxy" : error.message;
       showStatus(t(`chat.error.${code}`));
     }
+    running = null;
+    stopButton.hidden = true;
     log.removeAttribute("aria-busy");
     thinking.hidden = true;
     cat.think(false);
@@ -148,6 +172,11 @@ export function bindChat(i, card, config, names) {
   input.addEventListener("input", () => cat.watch(input));
   input.addEventListener("focus", () => cat.watch(input));
   input.addEventListener("keydown", (event) => {
+    // Escape in the text box stops a running answer.
+    if (event.key === "Escape" && running) {
+      event.preventDefault();
+      stop();
+    }
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       form.requestSubmit();
@@ -180,7 +209,8 @@ export function bindChat(i, card, config, names) {
       showStatus(t("chat.exported"));
     } else if (action === "help") {
       // Stop: the chat pauses behind the help window. The cat lies
-      // down quietly; a running answer is still saved.
+      // down quietly; a running answer stops (what came is kept).
+      stop();
       document.getElementById("chat-help").showModal();
       cat.lie(true);
     } else if (action === "clear") {

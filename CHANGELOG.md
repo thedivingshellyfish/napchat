@@ -2,6 +2,22 @@
 
 All notable changes are listed here. Newest first.
 
+## Unreleased – round 19: stop an answer, limit its length
+
+- **"Stop the answer"** appears next to "Send" while an answer
+  comes (also: Escape in the text box). What came so far stays in
+  the chat and ends with " …"; if nothing came yet, the message goes
+  back into the text box. No sad cat for stopping on purpose.
+- **"Stop / help" stops a running answer, too** – the bot no longer
+  writes on behind the help window.
+- **Shorter answers:** the chat asks for at most 400 tokens (a few
+  short paragraphs). An answer the AI cut off there ends with " …".
+- **napchat proxy:** every answer at most 600 tokens and only one
+  answer per request (`n = 1`), whatever the setup asks for, so a
+  rambling bot cannot run up the costs. Requests that are no chat
+  (no JSON object) are refused.
+- Tests: proxy caps and refusals; the smoke test stops an answer.
+
 ## 1.1.0 – rounds 17 and 18: local guide, word-by-word answers
 
 ### Round 18: answers word by word

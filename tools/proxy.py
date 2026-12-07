@@ -32,6 +32,9 @@ Safety, kept simple:
   Answers that come word by word ("stream") are passed on piece by
   piece, as they arrive.
 - Requests are at most 64 KB.
+- Every answer is at most 600 tokens (a few paragraphs) and comes
+  once (n = 1), whatever the setup asks for: a bot that rambles on
+  cannot run up the costs.
 - At most 10 requests per minute from one device and 30 per minute
   in total, so one busy group cannot block the others and the costs
   stay small. Wrong room codes count, too (no guessing).
@@ -45,6 +48,7 @@ files.
 from getpass import getpass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hmac
+import json
 import os
 import re
 import secrets
@@ -57,6 +61,7 @@ import urllib.request
 from lan_address import lan_address
 
 MAX_BODY = 64 * 1024
+MAX_TOKENS = 600
 PER_DEVICE = 10
 PER_MINUTE = 30
 WAIT = 90
@@ -139,6 +144,30 @@ def room_of(path):
     return rest[0] if len(rest) == 1 else ""
 
 
+def limit_answer(body):
+    """The chat request with a capped answer length, as bytes.
+
+    max_tokens (and max_completion_tokens, which newer models use) is
+    set to at most MAX_TOKENS, and only one answer is asked for.
+    Returns None if the body is no JSON object (no chat at all).
+    """
+    try:
+        chat = json.loads(body)
+    except ValueError:
+        return None
+    if not isinstance(chat, dict):
+        return None
+    names = [n for n in ("max_tokens", "max_completion_tokens")
+             if n in chat] or ["max_tokens"]
+    for name in names:
+        wanted = chat.get(name)
+        ok = isinstance(wanted, int) and not isinstance(wanted, bool)
+        chat[name] = min(wanted, MAX_TOKENS) \
+            if ok and wanted > 0 else MAX_TOKENS
+    chat["n"] = 1
+    return json.dumps(chat).encode()
+
+
 def make_handler(upstream, key, room, device, total, count):
     """Build the request handler for one provider, key and room.
 
@@ -191,9 +220,12 @@ def make_handler(upstream, key, room, device, total, count):
                 size = 0
             if size <= 0 or size > MAX_BODY:
                 return self.refuse(413, b'{"error":"too big"}')
+            body = limit_answer(self.rfile.read(size))
+            if body is None:
+                return self.refuse(400, b'{"error":"no chat"}')
             if not total.allow():
                 return self.refuse(429, b'{"error":"slow down"}')
-            self.forward(self.rfile.read(size))
+            self.forward(body)
 
         def forward(self, body):
             """Send the chat to the provider and pass the answer back."""

@@ -2760,6 +2760,12 @@ fieldset.field {
   justify-self: start;
 }
 
+.chat-send {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .studio-pet {
   position: absolute;
   top: 0.5rem;
