@@ -245,7 +245,7 @@ So funktioniert diese Datei:
 - ai.mode.copy: ohne Verbindung
 - ai.preset.ollama: Läuft auf diesem Computer oder in eurem Netz. Nichts verlässt den Raum. Stärkster Datenschutz.
 - ai.preset.lmstudio: Läuft auf diesem Computer. Schalte CORS in den Server-Einstellungen von LM Studio ein.
-- ai.preset.proxy: Der API-Schlüssel bleibt auf dem Laptop der Leitung (tools/proxy.py). Adresse: http://<Laptop>:8787/v1. Siehe „Welche KI?“.
+- ai.preset.proxy: Der API-Schlüssel bleibt auf dem Laptop der Leitung (tools/proxy.py). Die Adresse mit Raum-Code zeigt der Proxy beim Start, z. B. http://<Laptop>:8787/katze-7k3m/v1. Siehe „Welche KI?“.
 - ai.preset.mistral: EU-Anbieter (Frankreich). Prüfe den Tarif: kein Training mit euren Daten, Auftragsverarbeitungsvertrag.
 - ai.preset.scaleway: EU-Anbieter (Frankreich). Wähle ein Modell aus dem Katalog.
 - ai.preset.ionos: EU-Anbieter (Deutschland). Wähle ein Modell aus dem Katalog.

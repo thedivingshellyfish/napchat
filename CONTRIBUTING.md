@@ -27,6 +27,7 @@ python3 tools/build_css.py      # if you changed .scss files
 python3 tools/build_preload.py  # if you added/removed a .js file
 python3 tools/build_offline.py  # after any change (offline copy)
 node tests/smoke.cjs            # browser test, see the file's top
+python3 -m unittest discover -s tests  # proxy tests
 python3 tools/check_lines.py    # no line longer than 80
 python3 tools/check_i18n.py     # all languages complete
 ```

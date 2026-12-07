@@ -176,8 +176,10 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
 - `serve.py` – napchat auf dem eigenen Computer ausliefern, ohne
   Internet; Tablets im selben Netz können es öffnen.
 - `proxy.py` – optionaler lokaler Proxy, der den API-Schlüssel auf dem
-  Laptop der Leitung hält. Gibt nur `POST /v1/chat/completions`
-  weiter, höchstens 64 KB und 30 Chats pro Minute. Anleitung: Seite
+  Laptop der Leitung hält. Gibt nur
+  `POST /<raum>/v1/chat/completions` mit dem richtigen Raum-Code
+  weiter (zufällig beim Start oder aus `NAPCHAT_ROOM`), höchstens
+  64 KB, 10 Chats pro Minute je Gerät und 30 insgesamt. Getestet in `tests/test_proxy.py`. Anleitung: Seite
   „Ollama im Schul-WLAN“ (`content/*/pages/school-network.md`).
 - `build_offline.py` – schreibt die Dateiliste und eine Version
   (Fingerabdruck aller Dateien) in `sw.js`, den Service Worker der

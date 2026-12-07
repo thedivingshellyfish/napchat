@@ -175,9 +175,11 @@ the one ready-made method.
 - `serve.py` – serve napchat from your own computer, without
   internet; tablets in the same network can open it.
 - `proxy.py` – optional local proxy that keeps the API key on the
-  facilitator's laptop. Passes on `POST /v1/chat/completions` only,
-  at most 64 KB and 30 chats per minute. Guide: page "Ollama in the
-  school Wi-Fi" (`content/*/pages/school-network.md`).
+  facilitator's laptop. Passes on `POST /<room>/v1/chat/completions`
+  only, with the right room code (random at the start or from
+  `NAPCHAT_ROOM`), at most 64 KB, 10 chats per minute per device and
+  30 in total. Tested in `tests/test_proxy.py`. Guide: page
+  "Ollama in the school Wi-Fi" (`content/*/pages/school-network.md`).
 - `build_offline.py` – writes the file list and a version (a
   fingerprint of all files) into `sw.js`, the service worker of the
   offline version. It asks the network first and falls back to its

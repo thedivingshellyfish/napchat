@@ -50,6 +50,9 @@ Eine Seite auf `https://` darf nicht mit einer einfachen `http://`-Adresse im ei
 Wer ein Modell bei einem Anbieter nutzt, kann den API-Schlüssel ebenfalls auf dem Laptop lassen – mit dem kleinen **napchat-Proxy**:
 
 1. Im Terminal: `python3 tools/proxy.py https://api.mistral.ai/v1` – den Schlüssel verdeckt eintippen.
-2. Im Creator, Schritt 4: KI „napchat proxy“, Adresse `http://192.168.0.23:8787/v1`, Modell zum Beispiel `mistral-small-latest`.
+2. Der Proxy zeigt einen **Raum-Code** und die ganze Adresse, zum Beispiel `http://192.168.0.23:8787/katze-7k3m/v1`.
+3. Im Creator, Schritt 4: KI „napchat proxy“, genau diese Adresse, Modell zum Beispiel `mistral-small-latest`. Adresse und Raum-Code kommen mit dem Setup (Datei, Link, QR-Code) auf die Tablets.
 
-Der Proxy gibt nur Chats weiter (höchstens 30 pro Minute) und nichts sonst. Einen Projekt-Schlüssel mit Ausgabenlimit nutzen und nach dem Workshop löschen. Hier verlassen die Chats den Raum – nur ausgedachte Angaben verwenden.
+Ohne den richtigen Raum-Code antwortet der Proxy nicht – so können andere im WLAN und fremde Websites nicht auf euren Schlüssel chatten. Soll der Code nach einem Neustart gleich bleiben (alte QR-Codes gelten weiter), startet den Proxy mit `NAPCHAT_ROOM=katze-7k3m python3 tools/proxy.py …`.
+
+Der Proxy gibt nur Chats weiter – höchstens 10 pro Minute je Gerät und 30 pro Minute insgesamt – und nichts sonst. Beim Beenden (Strg+C) sagt er, wie viele Chats er weitergegeben hat. Einen Projekt-Schlüssel mit Ausgabenlimit nutzen und nach dem Workshop löschen. Hier verlassen die Chats den Raum – nur ausgedachte Angaben verwenden.

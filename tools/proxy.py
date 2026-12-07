@@ -13,22 +13,40 @@ The key is read from the environment variable NAPCHAT_KEY, or typed in
 when the proxy starts (hidden). Never put it on the command line:
 other programs on the computer could read it there.
 
-In the creator, step 4, choose "napchat proxy" and set the address to
-http://<this-laptop's-address>:8787/v1. Start napchat itself with
-tools/serve.py on the same laptop: a page from https (GitHub Pages)
-may not call a plain-http address in the local network.
+Room code: at the start the proxy makes a short random code, e.g.
+"katze-7k3m", and prints the full address with it:
+    http://<this-laptop's-address>:8787/katze-7k3m/v1
+Put exactly this address into the creator, step 4, AI "napchat
+proxy". It travels with the setup (file, link, QR code) to the
+devices. Requests without the right code are refused, so other
+people in the Wi-Fi and other websites cannot chat on your key.
+To keep the same code after a restart (old QR codes keep working),
+set NAPCHAT_ROOM, e.g. NAPCHAT_ROOM=katze-7k3m.
+
+Start napchat itself with tools/serve.py on the same laptop: a page
+from https (GitHub Pages) may not call a plain-http address in the
+local network.
 
 Safety, kept simple:
-- Only POST /v1/chat/completions is passed on, nothing else.
-- Requests are at most 64 KB; at most 30 chats per minute in total.
+- Only POST <room>/v1/chat/completions is passed on, nothing else.
+- Requests are at most 64 KB.
+- At most 10 requests per minute from one device and 30 per minute
+  in total, so one busy group cannot block the others and the costs
+  stay small. Wrong room codes count, too (no guessing).
 - Use a project key with a spending limit, only for the workshop,
   and delete it afterwards.
-Only standard Python, nothing to install. Nothing is logged to files.
+When you stop the proxy (Ctrl+C), it says how many chats it passed
+on. Only standard Python, nothing to install. Nothing is logged to
+files.
 """
 
 from getpass import getpass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hmac
 import os
+import re
+import secrets
+import socket
 import sys
 import threading
 import time
@@ -36,8 +54,14 @@ import urllib.error
 import urllib.request
 
 MAX_BODY = 64 * 1024
+PER_DEVICE = 10
 PER_MINUTE = 30
 WAIT = 90
+# Room codes: small letters, digits and "-" (safe in a link).
+ROOM_PATTERN = re.compile(r"^[a-z0-9-]{6,40}$")
+# No 0/o and 1/l/i: easy to read out and to type.
+ROOM_LETTERS = "abcdefghjkmnpqrstuvwxyz23456789"
+ROOM_WORDS = ["katze", "pfote", "miau", "kater", "tatze", "nap"]
 
 CORS = {
     "Access-Control-Allow-Origin": "*",
@@ -48,26 +72,75 @@ CORS = {
 
 
 class Limit:
-    """At most PER_MINUTE requests in any 60 seconds (all devices)."""
+    """At most `per_minute` requests in any 60 seconds, per name."""
 
-    def __init__(self):
-        """Start with an empty list of request times."""
-        self.times = []
+    def __init__(self, per_minute):
+        """Start with no requests for anybody."""
+        self.per_minute = per_minute
+        self.times = {}
         self.lock = threading.Lock()
 
-    def allow(self):
-        """True if one more request fits into the last minute."""
+    def allow(self, who="all"):
+        """True if one more request from `who` fits into the minute."""
         with self.lock:
             now = time.monotonic()
-            self.times = [t for t in self.times if now - t < 60]
-            if len(self.times) >= PER_MINUTE:
+            # Forget old times, and devices that have been quiet.
+            for name in list(self.times):
+                self.times[name] = [t for t in self.times[name]
+                                    if now - t < 60]
+                if not self.times[name]:
+                    del self.times[name]
+            recent = self.times.setdefault(who, [])
+            if len(recent) >= self.per_minute:
                 return False
-            self.times.append(now)
+            recent.append(now)
             return True
 
 
-def make_handler(upstream, key, limit):
-    """Build the request handler for one provider and key."""
+class Count:
+    """How many chats were passed on and refused (shown at the end)."""
+
+    def __init__(self):
+        """Start at zero."""
+        self.passed = 0
+        self.refused = 0
+        self.lock = threading.Lock()
+
+    def add(self, passed):
+        """Count one request: passed on (True) or refused (False)."""
+        with self.lock:
+            if passed:
+                self.passed += 1
+            else:
+                self.refused += 1
+
+
+def make_room():
+    """A short random room code that is easy to read, e.g. katze-7k3m."""
+    tail = "".join(secrets.choice(ROOM_LETTERS) for _ in range(6))
+    return f"{secrets.choice(ROOM_WORDS)}-{tail}"
+
+
+def room_of(path):
+    """The room code in a chat path, "" if it has none, None if the
+    path is no chat path at all.
+
+    Accepted: /<room>/v1/chat/completions and /<room>/chat/completions.
+    """
+    parts = path.split("?", 1)[0].strip("/").split("/")
+    if parts[-2:] != ["chat", "completions"]:
+        return None
+    rest = parts[:-2]
+    if rest[-1:] == ["v1"]:
+        rest = rest[:-1]
+    return rest[0] if len(rest) == 1 else ""
+
+
+def make_handler(upstream, key, room, device, total, count):
+    """Build the request handler for one provider, key and room.
+
+    `device` and `total` are Limit objects, `count` is a Count.
+    """
 
     class Handler(BaseHTTPRequestHandler):
         """Pass chats on to the provider, with the key added."""
@@ -82,38 +155,60 @@ def make_handler(upstream, key, limit):
             self.end_headers()
             self.wfile.write(body)
 
+        def refuse(self, status, body):
+            """Say no, and count it."""
+            count.add(False)
+            self.send(status, body)
+
         def do_OPTIONS(self):
             """The browser asks first whether it may send (CORS)."""
             self.send(204)
 
         def do_GET(self):
-            """A short sign of life, e.g. to test the address."""
+            """A short sign of life, e.g. to test the address.
+
+            It never shows the room code.
+            """
             self.send(200, b"napchat proxy is running\n", "text/plain")
 
         def do_POST(self):
             """Check the request, add the key, forward, answer."""
-            if self.path.rstrip("/") not in ("/v1/chat/completions",
-                                             "/chat/completions"):
-                return self.send(404, b'{"error":"only chat"}')
-            size = int(self.headers.get("Content-Length") or 0)
+            given = room_of(self.path)
+            if given is None:
+                return self.refuse(404, b'{"error":"only chat"}')
+            # Before the code check: guessing codes costs requests.
+            if not device.allow(self.client_address[0]):
+                return self.refuse(429, b'{"error":"slow down"}')
+            if not hmac.compare_digest(given.encode(), room.encode()):
+                # 403: napchat says "check the key / address".
+                return self.refuse(403, b'{"error":"room code"}')
+            try:
+                size = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                size = 0
             if size <= 0 or size > MAX_BODY:
-                return self.send(413, b'{"error":"too big"}')
-            if not limit.allow():
-                return self.send(429, b'{"error":"slow down"}')
-            body = self.rfile.read(size)
+                return self.refuse(413, b'{"error":"too big"}')
+            if not total.allow():
+                return self.refuse(429, b'{"error":"slow down"}')
+            self.forward(self.rfile.read(size))
+
+        def forward(self, body):
+            """Send the chat to the provider and pass the answer back."""
             request = urllib.request.Request(
                 upstream + "/chat/completions", data=body, method="POST",
                 headers={"Content-Type": "application/json",
                          "Authorization": f"Bearer {key}"})
             try:
                 with urllib.request.urlopen(request, timeout=WAIT) as reply:
+                    count.add(True)
                     self.send(reply.status, reply.read())
             except urllib.error.HTTPError as error:
                 # Pass the status on (401, 404, 429 …): napchat
-                # explains it in plain words.
-                self.send(error.code, b'{"error":"provider"}')
+                # explains it in plain words. The provider's text is
+                # not passed on: it could repeat parts of the key.
+                self.refuse(error.code, b'{"error":"provider"}')
             except (urllib.error.URLError, TimeoutError):
-                self.send(502, b'{"error":"no answer"}')
+                self.refuse(502, b'{"error":"no answer"}')
 
         def log_message(self, format, *args):
             """No access log: chats stay private."""
@@ -121,8 +216,32 @@ def make_handler(upstream, key, limit):
     return Handler
 
 
+def lan_address():
+    """This laptop's address in the local network, or a placeholder.
+
+    Opening a UDP socket sends nothing; it only asks the computer
+    which network card it would use.
+    """
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("10.255.255.255", 1))
+            return probe.getsockname()[0]
+    except OSError:
+        return "<this-laptop>"
+
+
+def read_room():
+    """The room code from NAPCHAT_ROOM, or a new random one."""
+    room = os.environ.get("NAPCHAT_ROOM", "").strip().lower()
+    if not room:
+        return make_room()
+    if not ROOM_PATTERN.match(room):
+        sys.exit("NAPCHAT_ROOM: 6 to 40 small letters, digits or '-'.")
+    return room
+
+
 def main():
-    """Read provider, port and key; start the proxy."""
+    """Read provider, port, key and room code; start the proxy."""
     if len(sys.argv) < 2 or not sys.argv[1].startswith("https://"):
         sys.exit("Usage: python3 tools/proxy.py https://<provider>/v1 "
                  "[port]")
@@ -131,15 +250,21 @@ def main():
     key = os.environ.get("NAPCHAT_KEY") or getpass("API key (hidden): ")
     if not key.strip():
         sys.exit("No key given.")
-    handler = make_handler(upstream, key.strip(), Limit())
+    room = read_room()
+    count = Count()
+    handler = make_handler(upstream, key.strip(), room,
+                           Limit(PER_DEVICE), Limit(PER_MINUTE), count)
     server = ThreadingHTTPServer(("0.0.0.0", port), handler)
-    print(f"napchat proxy runs on http://localhost:{port}/v1 → {upstream}")
-    print("In the creator: AI 'napchat proxy', address "
-          f"http://<this-laptop>:{port}/v1   (stop: Ctrl+C)")
+    print(f"napchat proxy → {upstream}")
+    print(f"Room code: {room}")
+    print("In the creator, step 4: AI 'napchat proxy', address")
+    print(f"    http://{lan_address()}:{port}/{room}/v1")
+    print("Stop: Ctrl+C")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nStopped.")
+        print(f"\nStopped. {count.passed} chat(s) passed on, "
+              f"{count.refused} refused or failed.")
 
 
 if __name__ == "__main__":
