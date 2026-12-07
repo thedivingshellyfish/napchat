@@ -2,7 +2,17 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – rounds 19 to 21: stop and limit answers, find Ollama, real-computer test
+## Unreleased – rounds 19 to 22: stop and limit answers, find Ollama, real-computer test, credits
+
+### Round 22: credit and licence of "Build the perfect queer AI"
+
+- The method now says at the very top that it is not by napchat: it
+  is based on the concept "Die perfekte Freundin\* selber bauen" by
+  [MEKO Neukölln](https://meko-neukoelln.de/), CC BY-NC-SA 4.0.
+- Because of "share alike", napchat's version is CC BY-NC-SA 4.0,
+  too (not CC BY 4.0 like the other texts). New section "Sources
+  and licence" at the end; credits page, README and method review
+  say the same.
 
 ### Round 21: checklist for testing on real computers
 

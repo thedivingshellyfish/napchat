@@ -47,6 +47,11 @@ bleiben.
 
 ## Die perfekte Queer-KI selbst bauen
 
+Vorlage: „Die perfekte Freundin\* selber bauen“ von
+[MEKO Neukölln](https://meko-neukoelln.de/), CC BY-NC-SA 4.0. Die
+Änderungen unten sind die Bearbeitung durch napchat; die Methode steht
+deshalb ebenfalls unter CC BY-NC-SA 4.0.
+
 | Was | Problem | Änderung |
 | --- | --- | --- |
 | Geräte | „1 pro Zweiteam“, aber Teams à 3–4 | 1 Gerät pro Team |

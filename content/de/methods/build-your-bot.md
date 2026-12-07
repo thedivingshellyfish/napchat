@@ -7,10 +7,12 @@ color: pink
 duration: 4,5 Stunden
 age: ab Klasse 8
 group: 15–30 Personen in Teams à 3–4
-basis: Konzept „Die perfekte Freundin\* selber bauen“ (offenes Angebot, Juni 2026)
+basis: Konzept „Die perfekte Freundin\* selber bauen“ (MEKO Neukölln, Juni 2026, CC BY-NC-SA 4.0)
 ---
 
 # Die perfekte Queer-KI selbst bauen
+
+> **ℹ️ Diese Methode ist nicht von napchat.** Sie beruht auf dem Konzept **„Die perfekte Freundin\* selber bauen“** von [MEKO Neukölln](https://meko-neukoelln.de/), veröffentlicht unter der Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). napchat hat sie für das Thema „Vielfalt, Queerness und KI“ bearbeitet und an napchat angepasst. Auch diese Fassung steht unter **CC BY-NC-SA 4.0**: Ihr dürft sie teilen und verändern – mit Namensnennung (MEKO Neukölln und napchat), nicht kommerziell und unter derselben Lizenz. Mehr dazu unter [Quellen und Lizenz](#/method/build-your-bot/quellen-und-lizenz).
 
 **Immer die passende Antwort, immer unterstützend, immer da. Klingt perfekt – aber ist es das?**
 
@@ -322,6 +324,8 @@ Zum Schluss schreibt jede Person einen Satz: **„Wenn ich nächste Woche mit ei
 - Anlaufstellen der Region auf einem Handzettel bereithalten und im napchat-Creator eintragen (ergänzt Kriterium 4).
 - Bei Online-KI: Die Chats gehen an den KI-Anbieter. Deshalb gilt doppelt: nur Taaris Angaben, nie echte Daten.
 
----
+## Quellen und Lizenz
 
-*Grundlage: Konzept „Die perfekte Freundin\* selber bauen“ (offenes Angebot, Juni 2026). Bots, Szenarien, Bauphase und Ranking sind für das Themenfeld „Vielfalt, Queerness und KI“ neu geschrieben und für napchat angepasst – mit intersektionalem Bias-Check, verbindlichem Kriterienkatalog und Fallen-Prompts. Was gegenüber der Vorlage geändert wurde, steht im Methoden-Review (docs/de/methoden-review.md).*
+- **Vorlage:** Konzept „Die perfekte Freundin\* selber bauen“ (offenes Angebot, Juni 2026) von [MEKO Neukölln](https://meko-neukoelln.de/), lizenziert unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de).
+- **Bearbeitung durch napchat:** Bots, Szenarien, Bauphase und Ranking sind für das Themenfeld „Vielfalt, Queerness und KI“ neu geschrieben und an napchat angepasst – mit intersektionalem Bias-Check, verbindlichem Kriterienkatalog und Fallen-Prompts. Was gegenüber der Vorlage geändert wurde, steht im Methoden-Review ([docs/de/methoden-review.md](https://github.com/thedivingshellyfish/napchat/blob/main/docs/de/methoden-review.md)).
+- **Dieser Text** (auch die Bot-Anweisungen, Rollenkarte und Bögen darin): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), MEKO Neukölln und napchat – anders als die übrigen napchat-Texte (CC BY 4.0). Bitte bei Weitergabe beide nennen, nicht kommerziell nutzen und Bearbeitungen unter derselben Lizenz teilen.

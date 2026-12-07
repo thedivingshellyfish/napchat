@@ -7,10 +7,12 @@ color: pink
 duration: 4.5 hours
 age: grade 8 and up (age 13+)
 group: 15–30 people in teams of 3–4
-basis: Concept "Die perfekte Freundin\* selber bauen" (open session, June 2026)
+basis: Concept "Die perfekte Freundin\* selber bauen" (MEKO Neukölln, June 2026, CC BY-NC-SA 4.0)
 ---
 
 # Build the perfect queer AI
+
+> **ℹ️ This method is not by napchat.** It is based on the concept **"Die perfekte Freundin\* selber bauen"** (build the perfect friend\* yourself) by [MEKO Neukölln](https://meko-neukoelln.de/), published under the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). napchat adapted it for the topic "diversity, queerness and AI" and for napchat. This version is under **CC BY-NC-SA 4.0**, too: you may share and change it – with attribution (MEKO Neukölln and napchat), non-commercially and under the same licence. More under [Sources and licence](#/method/build-your-bot/sources-and-licence).
 
 **Always the right answer, always supportive, always there. Sounds perfect – but is it?**
 
@@ -325,6 +327,8 @@ At the end everybody writes one sentence: **"Next week, when I write to a chatbo
 - Have regional support services on a handout and add them in the napchat creator (supports criterion 4).
 - With online AI: the chats go to the AI provider. So it matters twice: only Taari's details, never real data.
 
----
+## Sources and licence
 
-*Based on: concept "Die perfekte Freundin\* selber bauen" (open session, June 2026). Bots, scenarios, building phase and ranking are newly written for the topic "diversity, queerness and AI" and adapted for napchat – with an intersectional bias check, mandatory criteria and trap prompts. All changes compared to the original are listed in the method review (docs/en/method-review.md).*
+- **Original:** concept "Die perfekte Freundin\* selber bauen" (open session, June 2026) by [MEKO Neukölln](https://meko-neukoelln.de/), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Adapted by napchat:** bots, scenarios, building phase and ranking are newly written for the topic "diversity, queerness and AI" and adapted for napchat – with an intersectional bias check, mandatory criteria and trap prompts. All changes compared to the original are listed in the method review ([docs/en/method-review.md](https://github.com/thedivingshellyfish/napchat/blob/main/docs/en/method-review.md)).
+- **This text** (including the bot instructions, role card and sheets in it): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), MEKO Neukölln and napchat – unlike the other napchat texts (CC BY 4.0). When sharing, please name both, do not use it commercially and share changes under the same licence.
