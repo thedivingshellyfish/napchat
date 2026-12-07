@@ -119,7 +119,8 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   `bindStudio.js`, `bindDrag.js`), Timer. Jedes Ziehen geht auch mit
   Pfeiltasten und Knöpfen (WCAG 2.5.7).
 - `js/chat/` – `sendChat.js` ist die eine Verbindung für das
-  OpenAI-kompatible Format; `guessMood.js` wählt das Gesicht des
+  OpenAI-kompatible Format; `listModels.js` fragt einen Server nach
+  seinen Modellen (`/v1/models`); `guessMood.js` wählt das Gesicht des
   Avatars über Wortlisten in `ui.md`.
 - `js/live/` – macht einen Avatar lebendig (`makeAlive.js`): er
   atmet, blinzelt, schaut zum Mauszeiger oder zum Textfeld, denkt
@@ -149,6 +150,15 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   (`creatorNav.js`, mit Kurzfassung je Schritt) und „Zurück / Weiter“
   (`stepPanel.js`) öffnen immer einen Schritt (`bindSteps.js`); alle
   Schritte bleiben ein Formular, Speichern liest also jedes Feld.
+- KI & Einstellungen: „Verbindung testen“ (`bindAiTest.js`,
+  `testConnection.js`) prüft die Adresse (Raum-Code beim Proxy:
+  `proxyLacksRoom.js`; https-Seite und http-Adresse im WLAN:
+  `blockedByPage.js`), fragt nach den Modellen und schickt einen
+  winzigen Chat. Fehler kommen als klarer Rat je KI zurück
+  (UI-Schlüssel `test.*`); das Modellfeld schlägt dann die Modelle
+  des Servers vor (`<datalist>`). Für eine lokale KI auf einer
+  https-Seite zeigt `needsLocalStart.js` den Weg zu „Herunterladen &
+  lokal nutzen“.
 - Karten: Farbpunkte, Bausteine für die Anweisung
   (`promptSnippets.js`, Texte in `ui.md`), „So liest die KI diese
   Karte“ (`buildSystemPrompt`), kopieren und entfernen (`bindCards.js`).

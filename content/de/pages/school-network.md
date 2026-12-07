@@ -41,6 +41,7 @@ Eine Seite auf `https://` darf nicht mit einer einfachen `http://`-Adresse im ei
 
 ## Wenn es klemmt
 
+- **Zuerst:** im Creator, Schritt 4, auf **„Verbindung testen“** klicken. napchat sagt dann in klaren Worten, was fehlt – und schlägt die Modelle vor, die Ollama hat.
 - **„Die KI war nicht erreichbar“:** Läuft `ollama serve` mit `OLLAMA_HOST=0.0.0.0`? Stimmt die Adresse? Blockiert die Firewall des Laptops die Ports 8000 und 11434?
 - **Antwort kommt, aber langsam:** ein kleineres Modell nehmen (zum Beispiel `llama3.2:1b`) oder weniger Gruppen gleichzeitig chatten lassen.
 - **Browser fragt nach „Geräten im lokalen Netzwerk“:** erlauben.

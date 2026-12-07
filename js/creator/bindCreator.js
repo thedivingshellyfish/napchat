@@ -7,6 +7,7 @@ import { copyText } from "../util/copyText.js";
 import { readCreatorForm } from "./readCreatorForm.js";
 import { showStatus } from "./showStatus.js";
 import { applyAiPreset } from "./applyAiPreset.js";
+import { bindAiTest } from "./bindAiTest.js";
 import { exportConfig } from "./exportConfig.js";
 import { importConfig } from "./importConfig.js";
 import { shareLink } from "./shareLink.js";
@@ -56,6 +57,7 @@ export function bindCreator() {
     save();
   });
   form.addEventListener("click", (event) => onAction(event, form, save));
+  bindAiTest(form);
   bindCards(form, () => renderRoute({ force: true, focus: false }));
   bindSteps(root);
   bindApiKey(form);

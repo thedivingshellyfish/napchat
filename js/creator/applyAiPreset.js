@@ -1,10 +1,12 @@
 import { t } from "../i18n/t.js";
 import { AI_PRESETS } from "../config/aiPresets.js";
+import { needsLocalStart } from "./needsLocalStart.js";
 
 /**
  * When another AI connection is picked: fill in its address and model,
  * show its note, hide the fields for copy & paste and the key field
- * for AIs without a key.
+ * for AIs without a key. For local AIs on an https page, show the
+ * hint to start napchat on the laptop.
  *
  * @param {HTMLFormElement} form - the creator form
  */
@@ -19,4 +21,5 @@ export function applyAiPreset(form) {
   }
   document.getElementById("c-ai-note").textContent =
     t("ai.preset." + preset.id);
+  document.getElementById("c-ai-local").hidden = !needsLocalStart(preset);
 }

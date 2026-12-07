@@ -8,6 +8,12 @@
   box-sizing: border-box;
 }
 
+// "hidden" always hides – also elements whose class sets a display
+// (flex, grid …), which would otherwise win over the attribute.
+[hidden] {
+  display: none !important;
+}
+
 html {
   // 100% keeps the user's own font size setting (WCAG 1.4.4)
   font-size: 100%;

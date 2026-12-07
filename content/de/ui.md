@@ -220,8 +220,25 @@ So funktioniert diese Datei:
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
+- creator.localHint: Lokale KI mit Tablets im WLAN? Dann napchat vom Laptop aus starten. Von dieser Website aus blockiert der Browser die Verbindung zu Adressen im eigenen Netz.
+- creator.localButton: Herunterladen & lokal starten
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
+- creator.aiTest: Verbindung testen
+- test.running: Teste die Verbindung … Lokale Modelle brauchen beim ersten Mal etwas länger.
+- test.ok: ✓ Die KI antwortet: „{answer}“
+- test.noaddress: Bitte zuerst die Adresse der KI eintragen.
+- test.room: Der Raum-Code fehlt in der Adresse. Nimm die ganze Adresse, die der Proxy beim Start zeigt, z. B. http://192.168.0.23:8787/katze-7k3m/v1.
+- test.mixed: Von dieser Website (https) aus blockiert der Browser http-Adressen im eigenen Netz. Startet napchat vom Laptop – siehe „Herunterladen & lokal nutzen“.
+- test.noModel: Bitte einen Modellnamen eintragen.
+- test.model: Das Modell „{model}“ gibt es dort nicht. Vorhanden: {list}
+- test.pullTip: Auf dem Laptop laden: ollama pull {model}
+- test.network.ollama: Ollama antwortet nicht. Läuft „ollama serve“? Für diese Seite und die Tablets mit OLLAMA_ORIGINS=* (und OLLAMA_HOST=0.0.0.0) starten – siehe „Ollama im Schul-WLAN“. Stimmt die Adresse?
+- test.network.lmstudio: LM Studio antwortet nicht. Ist der Server in LM Studio gestartet und CORS eingeschaltet? Stimmt die Adresse?
+- test.network.proxy: Der napchat-Proxy antwortet nicht. Läuft „python3 tools/proxy.py …“ auf dem Laptop? Stimmt die Adresse?
+- test.network.api: Der Dienst ist nicht erreichbar. Stimmt die Adresse? Gibt es Internet?
+- test.auth: Der API-Schlüssel fehlt oder wird abgelehnt. Trag ihn oben ein und teste noch einmal.
+- test.authProxy: Der Proxy lehnt ab: Der Raum-Code in der Adresse stimmt nicht – oder der Schlüssel im Proxy-Fenster ist falsch.
 - creator.aiKey: API-Schlüssel
 - creator.aiKeyHint: Einmal hier eintragen, dann nutzen ihn alle Chats. Er bleibt nur in diesem Browser-Tab und kommt nie ins Setup, in den Export, den Link oder den QR-Code. Andere Geräte tragen ihn hier selbst ein.
 - creator.aiKeyShow: Schlüssel zeigen
@@ -528,6 +545,7 @@ So funktioniert diese Datei:
 - chat.error.noaddress: Es ist keine KI-Adresse eingetragen. Trag sie im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.network: Die KI war nicht erreichbar. Läuft sie? Bei lokalen Modellen: Ist CORS erlaubt? Siehe „Welche KI?“.
 - chat.error.timeout: Die KI hat zu lange gebraucht. Versucht es noch einmal – oder mit einem kleineren Modell.
+- chat.error.authProxy: Der napchat-Proxy hat abgelehnt: Der Raum-Code in der Adresse stimmt nicht. Im Creator, Schritt 4, die Adresse aus dem Proxy-Fenster eintragen und „Verbindung testen“.
 - chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch. Trag ihn im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.

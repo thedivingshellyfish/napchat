@@ -231,6 +231,54 @@
   border-radius: var(--radius-small);
 }
 
+// A warning note (e.g. "the room code is missing").
+.note--warn {
+  border-left-color: var(--danger);
+}
+
+// "Test the connection": button, then the result in plain words.
+.ai-test {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.ai-test-result {
+  margin: 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ai-test-result--ok,
+.ai-test-result--fail {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border-left: 4px solid var(--accent);
+}
+
+.ai-test-result--fail {
+  border-left-color: var(--danger);
+}
+
+// Hint with a button, e.g. "start napchat on the laptop" (creator).
+.local-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+
+  p {
+    flex: 1 1 18rem;
+    margin: 0;
+  }
+}
+
 .crumb {
   margin-top: 0;
 }
