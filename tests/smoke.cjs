@@ -90,6 +90,13 @@ async function main() {
   check((await page.inputValue("#c-card0-prompt")).includes(
     "höchstens 5 Sätze"), "a building block lands in the instruction");
   await page.check('input[name="c-card0-temper"][value="cheerful"]');
+  // Local AI while napchat already runs locally (http): no hint to
+  // download napchat (it shows only on https, e.g. GitHub Pages).
+  await page.click('.creator-nav-step[data-step-go="ai"]');
+  await page.selectOption("#c-ai-preset", "ollama");
+  check(await page.locator("#c-ai-local").count() === 1 &&
+    !(await page.locator("#c-ai-local").isVisible()),
+    "no download hint when napchat runs locally");
   await page.click('.creator-nav-step[data-step-go="share"]');
   await page.waitForSelector("[data-qr] svg");
   await page.click('[data-action="qr-big"]');

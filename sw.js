@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "2902cc055db7";
+const VERSION = "d12e870f62c6";
 const FILES = [
   "./",
   "index.html",
@@ -149,6 +149,7 @@ const FILES = [
   "js/creator/fieldSwatches.js",
   "js/creator/fieldText.js",
   "js/creator/importConfig.js",
+  "js/creator/needsLocalStart.js",
   "js/creator/promptSnippets.js",
   "js/creator/qrDialog.js",
   "js/creator/readCreatorForm.js",

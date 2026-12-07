@@ -220,6 +220,8 @@ How this file works:
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)
+- creator.localHint: A local AI with tablets in the Wi-Fi? Then start napchat from the laptop. From this website, the browser blocks the connection to addresses in your own network.
+- creator.localButton: Download & run locally
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
 - creator.aiKey: API key

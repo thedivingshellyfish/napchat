@@ -220,6 +220,8 @@ So funktioniert diese Datei:
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
+- creator.localHint: Lokale KI mit Tablets im WLAN? Dann napchat vom Laptop aus starten. Von dieser Website aus blockiert der Browser die Verbindung zu Adressen im eigenen Netz.
+- creator.localButton: Herunterladen & lokal starten
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
 - creator.aiKey: API-Schlüssel

@@ -1316,6 +1316,22 @@ html:not(.motion-paused) .icon-play {
   border-radius: var(--radius-small);
 }
 
+.local-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.local-hint p {
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.local-hint[hidden] {
+  display: none;
+}
+
 .crumb {
   margin-top: 0;
 }

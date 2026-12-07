@@ -231,6 +231,23 @@
   border-radius: var(--radius-small);
 }
 
+// Hint with a button, e.g. "start napchat on the laptop" (creator).
+.local-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+
+  p {
+    flex: 1 1 18rem;
+    margin: 0;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 .crumb {
   margin-top: 0;
 }

@@ -4,6 +4,12 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Creator, step 4:** when a local AI is chosen (Ollama, LM Studio,
+  napchat proxy) while napchat comes from an https website, a hint
+  explains why the browser blocks it and a button leads to
+  "Download & run locally". When napchat already runs locally, the
+  hint stays hidden.
+
 - **Download & run locally:** new page (footer link) with the ZIP
   download from GitHub, start files to double-click for Windows,
   macOS and Linux (`start-napchat-*.bat/.command/.sh`), Python
