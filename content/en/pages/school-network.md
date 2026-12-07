@@ -57,4 +57,4 @@ If you use a model from a provider, the API key can stay on the laptop too – w
 
 Without the right room code the proxy does not answer – so other people in the Wi-Fi and other websites cannot chat on your key. To keep the same code after a restart (old QR codes keep working), start the proxy with `NAPCHAT_ROOM=katze-7k3m python3 tools/proxy.py …`.
 
-The proxy passes on chats only – at most 10 per minute per device and 30 per minute in total – and nothing else. When you stop it (Ctrl+C), it says how many chats it passed on. Use a project key with a spending limit and delete it after the workshop. Here the chats leave the room – use made-up details only.
+The proxy passes on chats only – at most 10 per minute per device and 30 per minute in total, each answer at most about 600 tokens (a few paragraphs) – and nothing else. When you stop it (Ctrl+C), it says how many chats it passed on. Use a project key with a spending limit and delete it after the workshop. Here the chats leave the room – use made-up details only.

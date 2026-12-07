@@ -145,6 +145,9 @@ the one ready-made method.
   by word (`stream: true`, read by `readStream.js`); an AI that sends
   it all at once works, too. The chat log is `aria-busy` while the
   answer grows, so screen readers read it once, when it is whole.
+  "Stop the answer" (or Escape, or "Stop / help") aborts it through
+  an AbortSignal; what came so far is kept and ends with " …". The
+  chat asks for at most 400 tokens (`max_tokens`).
   `listModels.js` asks a server for its
   models (`/v1/models`); `guessMood.js` picks the avatar's face from
   word lists in `ui.md`.

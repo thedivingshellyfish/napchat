@@ -5,8 +5,9 @@
  *
  * Calls `onText` with the whole text so far after every piece and
  * `alive` whenever bytes arrive (to restart the waiting time).
- * If the connection breaks after some text came, that text is
- * kept: half an answer is better than none.
+ * If the connection breaks (or the group stops the answer) after
+ * some text came, that text is kept: half an answer is better than
+ * none. An answer the AI cut off at its length limit ends with " …".
  *
  * @param {Response} response - the open fetch response
  * @param {(text: string) => void} onText - the text so far
@@ -18,6 +19,7 @@ export async function readStream(response, onText, alive) {
   const decoder = new TextDecoder();
   let rest = "";
   let text = "";
+  let cut = false;
   try {
     for (;;) {
       const { done, value } = await reader.read();
@@ -37,6 +39,7 @@ export async function readStream(response, onText, alive) {
           continue;
         }
         if (piece.error && !text) throw new Error("server");
+        if (piece.choices?.[0]?.finish_reason === "length") cut = true;
         const more = piece.choices?.[0]?.delta?.content;
         if (typeof more === "string" && more) {
           text += more;
@@ -47,5 +50,5 @@ export async function readStream(response, onText, alive) {
   } catch (error) {
     if (!text) throw error;
   }
-  return text;
+  return cut && text.trim() ? `${text.trimEnd()} …` : text;
 }

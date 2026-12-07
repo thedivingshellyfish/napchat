@@ -66,15 +66,26 @@ async function a11y(page, name) {
 
 /**
  * The pretend AI: answers every chat request at once – word by word
- * (as a stream, in pieces) when napchat asks for that.
+ * (as a stream, in pieces) when napchat asks for that. A message
+ * with "SLOW" waits 5 s before the answer (to test "Stop").
  */
+/** The max_tokens of the last chat (napchat limits the answer). */
+let seenMaxTokens = 0;
+
 async function fakeAi(route) {
   const cors = { "access-control-allow-origin": "*",
     "access-control-allow-headers": "*" };
   if (route.request().method() === "OPTIONS") {
     return route.fulfill({ status: 204, headers: cors });
   }
-  if (route.request().postDataJSON()?.stream) {
+  const chat = route.request().postDataJSON();
+  if (chat?.max_tokens) seenMaxTokens = chat.max_tokens;
+  if (JSON.stringify(chat?.messages?.at(-1)).includes("SLOW")) {
+    await new Promise((done) => setTimeout(done, 5000));
+    // The page stopped waiting already: nobody takes the answer.
+    return route.abort().catch(() => {});
+  }
+  if (chat?.stream) {
     const pieces = ANSWER.match(/\S+\s*/g).map((word) => "data: " +
       JSON.stringify({ choices: [{ delta: { content: word } }] }));
     return route.fulfill({ status: 200, headers: cors,
@@ -260,6 +271,19 @@ async function main() {
   check((await page.locator(".msg--bot").last().textContent())
     .includes(ANSWER) && await page.locator(".msg--bot").count() === 1,
   "the answer, word by word, ends as one whole message");
+  check(seenMaxTokens > 0 && seenMaxTokens <= 600,
+    `the chat limits the answer length (${seenMaxTokens} tokens)`);
+  // "Stop the answer": the message comes back to the text box.
+  await page.fill("#chat-input", "Erzähl was – SLOW");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#chat-stop:not([hidden])");
+  await page.click("#chat-stop");
+  await page.waitForSelector("#chat-stop[hidden]", { state: "attached" });
+  check(await page.inputValue("#chat-input") === "Erzähl was – SLOW" &&
+    await page.locator(".msg--user").count() === 1 &&
+    await page.evaluate(() => document.activeElement.id) ===
+      "chat-input", "a running answer can be stopped");
+  await page.fill("#chat-input", "");
   check((await page.textContent("#mood-text")).trim().length > 2,
     "the cat's mood shows as text");
   await page.uncheck("#mood-toggle");

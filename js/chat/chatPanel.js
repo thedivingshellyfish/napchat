@@ -59,7 +59,12 @@ export function chatPanel(config, messages, avatar, names, prompt) {
       <textarea id="chat-input" rows="3" maxlength="2000"
         aria-describedby="chat-input-hint"></textarea>
       <p class="field-hint" id="chat-input-hint">${t("chat.inputHint")}</p>
-      <button type="submit" class="button">${t("chat.send")}</button>
+      <div class="chat-send">
+        <button type="submit" class="button">${t("chat.send")}</button>
+        <button type="button" class="button button--ghost" id="chat-stop"
+          aria-keyshortcuts="Escape" hidden><span aria-hidden="true">⏹
+          </span> ${t("chat.stop")}</button>
+      </div>
     </form>
     <p id="page-status" class="status" role="status"></p>
     ${xrayBox(prompt, names.bot)}

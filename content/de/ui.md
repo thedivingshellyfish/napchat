@@ -528,6 +528,8 @@ So funktioniert diese Datei:
 - chat.input: Eure Nachricht (als {name})
 - chat.inputHint: Enter schickt ab. Umschalt + Enter macht eine neue Zeile.
 - chat.send: Senden
+- chat.stop: Antwort stoppen
+- chat.stopped: Antwort gestoppt.
 - chat.keyMissing: Für diese KI fehlt noch der API-Schlüssel.
 - chat.keyGo: Im Creator eintragen (Schritt 4)
 - chat.moodText: Stimmung als Text
@@ -559,6 +561,7 @@ So funktioniert diese Datei:
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.
 - chat.error.server: Die KI hatte ein Problem. Versuch es gleich nochmal.
+- chat.error.stopped: Gestoppt, bevor eine Antwort kam. Ihr könnt die Nachricht nochmal schicken.
 - chat.error.empty: Die KI hat eine leere Antwort geschickt. Versuch es nochmal.
 - mood.words.sad: tut mir leid, traurig, verletzt, leider, schwierig, vermisst, einsam, allein, weinen, schmerz
 - mood.words.surprised: wow, wirklich?, krass, unglaublich, oh!, echt?

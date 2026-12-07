@@ -5,6 +5,7 @@ The test starts a pretend AI provider on this computer and the proxy
 in front of it, then checks that the proxy:
 - passes chats on with the key added, only with the right room code,
 - passes word-by-word answers (stream) on piece by piece,
+- caps the answer length and asks for one answer only,
 - refuses other paths, empty and too big requests,
 - keeps the limits per device and in total,
 - never shows the key or the room code in an answer.
@@ -144,6 +145,31 @@ class ProxyTest(unittest.TestCase):
                              "text/event-stream")
             self.assertEqual(reply.read(), b"".join(PIECES))
         self.assertEqual(self.seen[0]["auth"], f"Bearer {KEY}")
+
+    def test_answer_length_is_capped(self):
+        """max_tokens is set, lowered, kept or fixed; n is always 1."""
+        path = f"/{ROOM}/v1/chat/completions"
+        cases = [(b'{"model":"m"}', {"max_tokens": proxy.MAX_TOKENS}),
+                 (b'{"max_tokens":99999,"n":5}',
+                  {"max_tokens": proxy.MAX_TOKENS}),
+                 (b'{"max_tokens":50}', {"max_tokens": 50}),
+                 (b'{"max_tokens":"lots"}',
+                  {"max_tokens": proxy.MAX_TOKENS}),
+                 (b'{"max_completion_tokens":5000}',
+                  {"max_completion_tokens": proxy.MAX_TOKENS})]
+        for body, wanted in cases:
+            self.assertEqual(self.post(path, body)[0], 200, body)
+            sent = json.loads(self.seen[-1]["body"])
+            for name, value in wanted.items():
+                self.assertEqual(sent[name], value, body)
+            self.assertEqual(sent["n"], 1, body)
+
+    def test_no_json_is_refused(self):
+        """A body that is no chat (no JSON object) does not go on."""
+        path = f"/{ROOM}/v1/chat/completions"
+        for body in (b"hello", b"[1,2]", b'"text"'):
+            self.assertEqual(self.post(path, body)[0], 400, body)
+        self.assertEqual(self.seen, [])
 
     def test_path_without_v1(self):
         """/<room>/chat/completions works, too."""

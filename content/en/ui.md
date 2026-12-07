@@ -528,6 +528,8 @@ How this file works:
 - chat.input: Your message (as {name})
 - chat.inputHint: Enter sends. Shift + Enter makes a new line.
 - chat.send: Send
+- chat.stop: Stop the answer
+- chat.stopped: Answer stopped.
 - chat.keyMissing: This AI still needs the API key.
 - chat.keyGo: Add it in the creator (step 4)
 - chat.moodText: Mood as text
@@ -559,6 +561,7 @@ How this file works:
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.
 - chat.error.server: The AI had a problem. Try again in a moment.
+- chat.error.stopped: Stopped before an answer came. You can send the message again.
 - chat.error.empty: The AI sent an empty answer. Try again.
 - mood.words.sad: sorry, sad, hurt, unfortunately, difficult, miss you, lonely, alone, cry, painful
 - mood.words.surprised: wow, really?, amazing, incredible, whoa, oh!
