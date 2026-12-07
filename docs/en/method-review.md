@@ -45,6 +45,11 @@ we changed and **why**, so every change can be traced and undone.
 
 ## Build the perfect queer AI
 
+Original: "Die perfekte Freundin\* selber bauen" by
+[MEKO Neukölln](https://meko-neukoelln.de/), CC BY-NC-SA 4.0. The
+changes below are napchat's adaptation; the method is therefore under
+CC BY-NC-SA 4.0, too.
+
 | What | Problem | Change |
 | --- | --- | --- |
 | Devices | "1 per pair", but teams of 3–4 | 1 device per team |

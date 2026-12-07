@@ -110,6 +110,8 @@ pages. napchat's own privacy page explains what is stored on the device.
 ## Licence
 
 Code: [MIT](LICENSE). Texts and drawings: CC BY 4.0, unless stated
-otherwise. Cat style inspired by
+otherwise. Exception: the method "Build the perfect queer AI"
+(`content/*/methods/build-your-bot.md`) is based on a concept by
+[MEKO Neukölln](https://meko-neukoelln.de/) and is CC BY-NC-SA 4.0. Cat style inspired by
 [musfirarusdi_ on Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/);
 all drawings are napchat's own SVG code.
