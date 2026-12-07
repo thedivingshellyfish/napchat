@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Proxy with room code:** `tools/proxy.py` makes a short room code
+  at the start (or takes `NAPCHAT_ROOM`) and only passes on chats
+  whose address carries it, e.g. `http://<laptop>:8787/katze-7k3m/v1`.
+  The code travels with the setup and the QR code, so other people
+  in the Wi-Fi and other websites cannot chat on the key. Limits per
+  device (10 per minute) and in total (30); wrong codes count, too.
+  The provider's error texts are not passed on. At the end the proxy
+  says how many chats it passed on. It prints the laptop's address.
+- **Proxy tests** (`tests/test_proxy.py`, standard Python, no
+  internet), run in the CI.
+
 - **Temperament per card** (creator, step "Character cards"):
   cheerful, curious, calm, shy or sceptical. It shapes how the live
   cat moves and adds one sentence to the bot instruction. The play

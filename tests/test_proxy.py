@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Tests for tools/proxy.py – no internet needed.
+
+The test starts a pretend AI provider on this computer and the proxy
+in front of it, then checks that the proxy:
+- passes chats on with the key added, only with the right room code,
+- refuses other paths, empty and too big requests,
+- keeps the limits per device and in total,
+- never shows the key or the room code in an answer.
+
+    python3 -m unittest discover -s tests
+"""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import json
+import sys
+import threading
+import unittest
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import proxy  # noqa: E402  (after the path is set)
+
+KEY = "sk-test-secret-1234"
+ROOM = "katze-abc234"
+ANSWER = {"choices": [{"message": {"content": "Miau!"}}]}
+
+
+def pretend_provider(seen):
+    """A tiny AI provider that remembers what it got.
+
+    Path /bad answers with an error that repeats the key, like a
+    careless provider could.
+    """
+
+    class Provider(BaseHTTPRequestHandler):
+        """Answer every chat with ANSWER (or an error, see above)."""
+
+        def do_POST(self):
+            """Remember the request, then answer."""
+            size = int(self.headers.get("Content-Length") or 0)
+            seen.append({"path": self.path,
+                         "auth": self.headers.get("Authorization"),
+                         "body": self.rfile.read(size)})
+            if self.path.startswith("/bad"):
+                body = f"wrong key {KEY}".encode()
+                self.send_response(401)
+            else:
+                body = json.dumps(ANSWER).encode()
+                self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format, *args):
+            """Keep the test output calm."""
+
+    return Provider
+
+
+def start(handler):
+    """Run a server on a free port; return it and its base address."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f"http://127.0.0.1:{server.server_address[1]}"
+
+
+class ProxyTest(unittest.TestCase):
+    """The proxy between a pretend device and a pretend provider."""
+
+    def setUp(self):
+        """Start provider and proxy (fresh limits for every test)."""
+        self.seen = []
+        self.provider, provider_url = start(pretend_provider(self.seen))
+        self.make_proxy(provider_url + "/v1")
+
+    def make_proxy(self, upstream, device=10, total=30):
+        """(Re)start the proxy with the given limits."""
+        if getattr(self, "proxy", None):
+            self.proxy.shutdown()
+            self.proxy.server_close()
+        self.count = proxy.Count()
+        handler = proxy.make_handler(
+            upstream, KEY, ROOM, proxy.Limit(device),
+            proxy.Limit(total), self.count)
+        self.proxy, self.url = start(handler)
+
+    def tearDown(self):
+        """Stop both servers."""
+        for server in (self.proxy, self.provider):
+            server.shutdown()
+            server.server_close()
+
+    def post(self, path, body=b'{"model":"m","messages":[]}'):
+        """Send a request like napchat does; return (status, body)."""
+        request = urllib.request.Request(
+            self.url + path, data=body, method="POST",
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=10) as reply:
+                return reply.status, reply.read()
+        except urllib.error.HTTPError as error:
+            return error.code, error.read()
+
+    def test_chat_passes_with_room_code(self):
+        """Right code: the chat arrives with the key, answer comes back."""
+        status, body = self.post(f"/{ROOM}/v1/chat/completions")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(body), ANSWER)
+        self.assertEqual(self.seen[0]["auth"], f"Bearer {KEY}")
+        self.assertEqual(self.seen[0]["path"], "/v1/chat/completions")
+        self.assertEqual(self.count.passed, 1)
+
+    def test_path_without_v1(self):
+        """/<room>/chat/completions works, too."""
+        status, _ = self.post(f"/{ROOM}/chat/completions")
+        self.assertEqual(status, 200)
+
+    def test_wrong_or_missing_room_code(self):
+        """Without the right code nothing reaches the provider."""
+        for path in ("/v1/chat/completions", "/chat/completions",
+                     "/katze-wrong1/v1/chat/completions",
+                     f"/{ROOM}x/v1/chat/completions",
+                     f"/a/{ROOM}/v1/chat/completions"):
+            status, body = self.post(path)
+            self.assertEqual(status, 403, path)
+            self.assertNotIn(ROOM.encode(), body)
+        self.assertEqual(self.seen, [])
+
+    def test_only_chat_paths(self):
+        """Other paths are refused, even with the right code."""
+        for path in (f"/{ROOM}/v1/models", f"/{ROOM}/v1/embeddings",
+                     "/", f"/{ROOM}"):
+            status, _ = self.post(path)
+            self.assertEqual(status, 404, path)
+        self.assertEqual(self.seen, [])
+
+    def test_size_limits(self):
+        """Empty and too big requests are refused."""
+        path = f"/{ROOM}/v1/chat/completions"
+        self.assertEqual(self.post(path, b"")[0], 413)
+        big = b"x" * (proxy.MAX_BODY + 1)
+        self.assertEqual(self.post(path, big)[0], 413)
+        self.assertEqual(self.seen, [])
+
+    def test_limit_per_device(self):
+        """One device gets at most its share per minute."""
+        self.make_proxy(self.seen_url(), device=3, total=30)
+        path = f"/{ROOM}/v1/chat/completions"
+        codes = [self.post(path)[0] for _ in range(5)]
+        self.assertEqual(codes, [200, 200, 200, 429, 429])
+
+    def test_wrong_codes_count_for_the_device(self):
+        """Guessing room codes uses up the device's requests."""
+        self.make_proxy(self.seen_url(), device=3, total=30)
+        for _ in range(3):
+            self.post("/guess-123456/v1/chat/completions")
+        status, _ = self.post(f"/{ROOM}/v1/chat/completions")
+        self.assertEqual(status, 429)
+
+    def test_limit_in_total(self):
+        """All devices together get at most the total per minute."""
+        self.make_proxy(self.seen_url(), device=10, total=2)
+        path = f"/{ROOM}/v1/chat/completions"
+        codes = [self.post(path)[0] for _ in range(3)]
+        self.assertEqual(codes, [200, 200, 429])
+
+    def test_provider_error_hides_key(self):
+        """The provider's error text is not passed on (it has the key)."""
+        provider = self.seen_url().replace("/v1", "/bad")
+        self.make_proxy(provider)
+        status, body = self.post(f"/{ROOM}/v1/chat/completions")
+        self.assertEqual(status, 401)
+        self.assertNotIn(KEY.encode(), body)
+        self.assertEqual(self.count.refused, 1)
+
+    def test_get_and_options_show_no_secrets(self):
+        """Sign of life and CORS answer: no key, no room code."""
+        with urllib.request.urlopen(self.url + "/", timeout=10) as reply:
+            body = reply.read()
+        self.assertNotIn(KEY.encode(), body)
+        self.assertNotIn(ROOM.encode(), body)
+        request = urllib.request.Request(
+            self.url + f"/{ROOM}/v1/chat/completions", method="OPTIONS")
+        with urllib.request.urlopen(request, timeout=10) as reply:
+            self.assertEqual(reply.status, 204)
+
+    def seen_url(self):
+        """The pretend provider's address (with /v1)."""
+        port = self.provider.server_address[1]
+        return f"http://127.0.0.1:{port}/v1"
+
+
+class RoomTest(unittest.TestCase):
+    """Room codes and paths, without any server."""
+
+    def test_new_codes_are_valid_and_differ(self):
+        """New codes fit the pattern and are not the same each time."""
+        codes = {proxy.make_room() for _ in range(50)}
+        self.assertGreater(len(codes), 45)
+        for code in codes:
+            self.assertRegex(code, proxy.ROOM_PATTERN)
+
+    def test_room_of(self):
+        """The code is read from the path; other paths give None."""
+        self.assertEqual(proxy.room_of("/ab/v1/chat/completions"), "ab")
+        self.assertEqual(proxy.room_of("/ab/chat/completions/"), "ab")
+        self.assertEqual(proxy.room_of("/v1/chat/completions"), "")
+        self.assertEqual(proxy.room_of("/a/b/v1/chat/completions"), "")
+        self.assertIsNone(proxy.room_of("/ab/v1/models"))
+
+
+if __name__ == "__main__":
+    unittest.main()

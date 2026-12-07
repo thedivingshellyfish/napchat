@@ -30,6 +30,8 @@ jobs:
         run: |
           python3 tools/build_offline.py
           git diff --exit-code sw.js
+      - name: Proxy tests (no internet, pretend provider)
+        run: python3 -m unittest discover -s tests -v
       - name: Translations complete
         run: python3 tools/check_i18n.py
       - name: CSS is up to date with SCSS

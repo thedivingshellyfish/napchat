@@ -50,6 +50,9 @@ Open napchat once with internet at <https://thedivingshellyfish.github.io/napcha
 If you use a model from a provider, the API key can stay on the laptop too – with the small **napchat proxy**:
 
 1. In a terminal: `python3 tools/proxy.py https://api.mistral.ai/v1` – type the key in (hidden).
-2. In the creator, step 4: AI "napchat proxy", address `http://192.168.0.23:8787/v1`, model for example `mistral-small-latest`.
+2. The proxy shows a **room code** and the full address, for example `http://192.168.0.23:8787/katze-7k3m/v1`.
+3. In the creator, step 4: AI "napchat proxy", exactly this address, model for example `mistral-small-latest`. Address and room code travel with the setup (file, link, QR code) to the tablets.
 
-The proxy passes on chats only (at most 30 per minute) and nothing else. Use a project key with a spending limit and delete it after the workshop. Here the chats leave the room – use made-up details only.
+Without the right room code the proxy does not answer – so other people in the Wi-Fi and other websites cannot chat on your key. To keep the same code after a restart (old QR codes keep working), start the proxy with `NAPCHAT_ROOM=katze-7k3m python3 tools/proxy.py …`.
+
+The proxy passes on chats only – at most 10 per minute per device and 30 per minute in total – and nothing else. When you stop it (Ctrl+C), it says how many chats it passed on. Use a project key with a spending limit and delete it after the workshop. Here the chats leave the room – use made-up details only.
