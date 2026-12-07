@@ -6,7 +6,7 @@
 napchat ist ein freies Werkzeug für die Medienpädagogik. Jugendliche
 chatten als fiktive Figur mit Chatbots, gestalten Katzen-Avatare,
 schreiben die Regeln für eigene Bots – und finden heraus, wessen
-Weltbild KI wiederholt. Mit Blick auf Vielfalt und queerfreundliche
+Weltbild KI wiederholt. Mit Blick auf Vielfalt und intersektionale
 Perspektiven.
 
 - 🐱 läuft im Browser, **trackt nichts**, funktioniert offline

@@ -61,7 +61,7 @@ How this file works:
 
 - home.docTitle: Chatbots, bias and diversity
 - home.title: Chat with bots. Understand bots. Build fairer bots.
-- home.lead: Playful workshops about chatbots and AI – with a focus on diversity and queer-friendly perspectives.
+- home.lead: Playful workshops about chatbots and AI – with a focus on diversity and intersectional perspectives.
 - home.pathsTitle: Where do you want to start?
 - home.path.methods.title: Plan a workshop
 - home.path.methods.text: Read, download or print ready-made methods.

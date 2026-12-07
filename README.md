@@ -6,7 +6,7 @@
 napchat is a free media education tool. Young people chat with
 chatbots as a fictional character, design cat avatars, write the rules
 for their own bots – and find out whose view of the world AI repeats.
-With a focus on diversity and queer-friendly perspectives.
+With a focus on diversity and intersectional perspectives.
 
 - 🐱 runs in the browser, **tracks nothing**, works offline
 - 🌍 English and German, all texts as Markdown
