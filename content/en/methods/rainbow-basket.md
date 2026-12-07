@@ -12,6 +12,8 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 # The Rainbow Basket
 
+> **ℹ️ The game idea is not by napchat.** It comes from the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie / project Spielräume. The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). This licence allows no changes – so napchat neither copied nor changed the original text. This guide is napchat's own, newly written cat story and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More under [Sources and licence](#/method/rainbow-basket/sources-and-licence).
+
 **A Purr AI story about sources: why AI sounds sure even when it makes things up.**
 
 | Key facts | |
@@ -152,6 +154,6 @@ Tip: the facilitator tries the questions beforehand. For privacy, see the page "
 
 ## Sources and licence
 
-- The game idea comes from the method **"Menschliche KI"** (human AI) by Daniel Aberl, JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/), licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The original text may not be changed and was not changed. The Purr AI is a separate, fully rewritten guide that refers to the original.
+- The game idea comes from the method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The original text may not be changed and was neither copied nor changed. The Purr AI is a separate, fully rewritten guide that refers to the original.
 - Developed further from the queer-sensitive version **"Die queersensible KI"** (card sets, word groups, system prompt rounds, fact sheet). Turned into a cat story for napchat.
 - This text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat. All places, cats and facts from Purrington are made up.

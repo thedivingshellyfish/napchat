@@ -12,6 +12,8 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 # Der Regenbogenkorb
 
+> **ℹ️ Die Spielidee ist nicht von napchat.** Sie stammt aus der Methode [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von JFF Demokratie / Projekt Spielräume. Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Diese Lizenz erlaubt keine Bearbeitung – deshalb hat napchat den Originaltext weder übernommen noch verändert. Diese Anleitung ist eine eigene, neu geschriebene Katzengeschichte von napchat und steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Mehr dazu unter [Quellen und Lizenz](#/method/rainbow-basket/quellen-und-lizenz).
+
 **Eine Schnurr-KI-Geschichte über Quellen: Warum KI sicher klingt, auch wenn sie sich etwas ausdenkt.**
 
 | Rahmendaten | |
@@ -152,6 +154,6 @@ Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz de
 
 ## Quellen und Lizenz
 
-- Die Spielidee stammt aus der Methode **„Menschliche KI“** von Daniel Aberl, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/), lizenziert unter [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Der Originaltext darf nicht verändert werden und wurde nicht verändert. Die Schnurr-KI ist eine eigene, vollständig neu geschriebene Anleitung, die auf das Original verweist.
+- Die Spielidee stammt aus der Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Der Originaltext darf nicht verändert werden und wurde weder übernommen noch verändert. Die Schnurr-KI ist eine eigene, vollständig neu geschriebene Anleitung, die auf das Original verweist.
 - Weiterentwickelt aus der queersensiblen Variante **„Die queersensible KI“** (Kartensets, Wortgruppen, System-Prompt-Runden, Faktenblatt). Für napchat in eine Katzengeschichte übertragen.
 - Dieser Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.
