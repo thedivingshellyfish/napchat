@@ -107,7 +107,10 @@ export function bindChat(i, card, config, names) {
       log.firstElementChild.lastElementChild?.remove();
       input.value = text;
       react("sad");
-      showStatus(t(`chat.error.${error.message}`));
+      // Behind the napchat proxy, "no" means: wrong room code.
+      const code = error.message === "auth" &&
+        config.ai.preset === "proxy" ? "authProxy" : error.message;
+      showStatus(t(`chat.error.${code}`));
     }
     thinking.hidden = true;
     cat.think(false);

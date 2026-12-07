@@ -224,6 +224,21 @@ How this file works:
 - creator.localButton: Download & run locally
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
+- creator.aiTest: Test the connection
+- test.running: Testing the connection … Local models take a little longer the first time.
+- test.ok: ✓ The AI answers: "{answer}"
+- test.noaddress: Please enter the address of the AI first.
+- test.room: The room code is missing in the address. Use the full address the proxy shows when it starts, e.g. http://192.168.0.23:8787/katze-7k3m/v1.
+- test.mixed: From this website (https), the browser blocks http addresses in your own network. Start napchat from the laptop – see "Download & run locally".
+- test.noModel: Please enter a model name.
+- test.model: There is no model "{model}" there. Available: {list}
+- test.pullTip: Load it on the laptop: ollama pull {model}
+- test.network.ollama: Ollama does not answer. Is "ollama serve" running? For this page and the tablets, start it with OLLAMA_ORIGINS=* (and OLLAMA_HOST=0.0.0.0) – see "Ollama in the school Wi-Fi". Is the address right?
+- test.network.lmstudio: LM Studio does not answer. Is the server started in LM Studio, with CORS switched on? Is the address right?
+- test.network.proxy: The napchat proxy does not answer. Is "python3 tools/proxy.py …" running on the laptop? Is the address right?
+- test.network.api: The service cannot be reached. Is the address right? Is there internet?
+- test.auth: The API key is missing or refused. Enter it above and test again.
+- test.authProxy: The proxy says no: the room code in the address is wrong – or the key in the proxy window is.
 - creator.aiKey: API key
 - creator.aiKeyHint: Type it in here once, then all chats use it. It stays in this browser tab only and never goes into the setup, the export, the link or the QR code. Other devices type it in here themselves.
 - creator.aiKeyShow: Show key
@@ -530,6 +545,7 @@ How this file works:
 - chat.error.noaddress: No AI address is set. Add it in the creator, step 4 "AI and settings".
 - chat.error.network: The AI could not be reached. Is it running? For local models: is CORS allowed? See "Which AI?".
 - chat.error.timeout: The AI took too long to answer. Try again – or a smaller model.
+- chat.error.authProxy: The napchat proxy said no: the room code in the address is wrong. In the creator, step 4, enter the address from the proxy window and use "Test the connection".
 - chat.error.auth: The AI said no: the API key is missing or wrong. Add it in the creator, step 4 "AI and settings".
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.

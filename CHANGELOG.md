@@ -4,6 +4,20 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **"Test the connection"** in the creator, step 4: checks the
+  address, asks the server for its models and sends one tiny chat.
+  The answer is plain advice per AI – e.g. "Ollama does not answer:
+  is `ollama serve` running, with `OLLAMA_ORIGINS=*`?", "There is no
+  model … – `ollama pull …`", "the room code is missing", "the
+  browser blocks http addresses from this https page".
+- **Model names to choose:** after the test, the model field
+  suggests the models the server has; an empty field gets the first.
+- **napchat proxy:** a warning under the address while the room code
+  is missing; in the chat, a refusal by the proxy now says "room
+  code wrong" instead of "API key wrong".
+- **Fix:** elements with `hidden` stay hidden even when their class
+  sets a display (e.g. "Show key" showed for local AIs).
+
 - **Creator, step 4:** when a local AI is chosen (Ollama, LM Studio,
   napchat proxy) while napchat comes from an https website, a hint
   explains why the browser blocks it and a button leads to

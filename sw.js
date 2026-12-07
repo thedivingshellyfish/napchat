@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "d12e870f62c6";
+const VERSION = "2e5b77a94a45";
 const FILES = [
   "./",
   "index.html",
@@ -105,6 +105,7 @@ const FILES = [
   "js/chat/guessCue.js",
   "js/chat/guessMood.js",
   "js/chat/helpDialog.js",
+  "js/chat/listModels.js",
   "js/chat/loadChat.js",
   "js/chat/moodLabel.js",
   "js/chat/renderMessage.js",
@@ -129,11 +130,13 @@ const FILES = [
   "js/config/temperaments.js",
   "js/config/validateConfig.js",
   "js/creator/applyAiPreset.js",
+  "js/creator/bindAiTest.js",
   "js/creator/bindApiKey.js",
   "js/creator/bindCards.js",
   "js/creator/bindCreator.js",
   "js/creator/bindQr.js",
   "js/creator/bindSteps.js",
+  "js/creator/blockedByPage.js",
   "js/creator/cardFieldset.js",
   "js/creator/cardTabLabel.js",
   "js/creator/cardTabs.js",
@@ -151,6 +154,7 @@ const FILES = [
   "js/creator/importConfig.js",
   "js/creator/needsLocalStart.js",
   "js/creator/promptSnippets.js",
+  "js/creator/proxyLacksRoom.js",
   "js/creator/qrDialog.js",
   "js/creator/readCreatorForm.js",
   "js/creator/sectionActions.js",
@@ -163,6 +167,7 @@ const FILES = [
   "js/creator/showCard.js",
   "js/creator/showStatus.js",
   "js/creator/stepPanel.js",
+  "js/creator/testConnection.js",
   "js/creator/viewCreator.js",
   "js/i18n/applyTranslations.js",
   "js/i18n/detectLanguage.js",

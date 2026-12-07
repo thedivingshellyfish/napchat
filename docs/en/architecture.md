@@ -120,7 +120,8 @@ the one ready-made method.
   `bindStudio.js`, `bindDrag.js`), timer. Every drag also works with
   arrow keys and buttons (WCAG 2.5.7).
 - `js/chat/` – `sendChat.js` is the one connector for the
-  OpenAI-compatible format; `guessMood.js` picks the avatar's face from
+  OpenAI-compatible format; `listModels.js` asks a server for its
+  models (`/v1/models`); `guessMood.js` picks the avatar's face from
   word lists in `ui.md`.
 - `js/live/` – makes an avatar alive (`makeAlive.js`): it breathes,
   blinks, looks at the pointer or the text box, thinks while the AI
@@ -148,6 +149,14 @@ the one ready-made method.
   (`creatorNav.js`, with a summary per step) and "Back / Next"
   (`stepPanel.js`) open one step at a time (`bindSteps.js`); all steps
   stay in one form, so saving reads every field.
+- AI & settings: "Test the connection" (`bindAiTest.js`,
+  `testConnection.js`) checks the address (room code for the proxy:
+  `proxyLacksRoom.js`; https page and http address in the Wi-Fi:
+  `blockedByPage.js`), asks for the models and sends one tiny chat.
+  Errors come back as plain advice per AI (UI keys `test.*`); the
+  model field then suggests the server's models (`<datalist>`).
+  For a local AI on an https page, `needsLocalStart.js` shows the way
+  to "Download & run locally".
 - Cards: colour dots, building blocks for the instruction
   (`promptSnippets.js`, texts in `ui.md`), "How the AI reads this
   card" (`buildSystemPrompt`), copy and remove (`bindCards.js`).

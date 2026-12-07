@@ -4,6 +4,7 @@ import { fieldSelect } from "./fieldSelect.js";
 import { fieldText } from "./fieldText.js";
 import { fieldApiKey } from "./fieldApiKey.js";
 import { needsLocalStart } from "./needsLocalStart.js";
+import { proxyLacksRoom } from "./proxyLacksRoom.js";
 
 /**
  * The AI connection (part of the step "AI & settings"): which AI the
@@ -11,6 +12,7 @@ import { needsLocalStart } from "./needsLocalStart.js";
  * For AIs with a key, the key is typed in here (see fieldApiKey).
  * For local AIs on an https page, a hint leads to the page
  * "Download & run locally" (see needsLocalStart).
+ * "Test the connection" tries the AI at once (see bindAiTest).
  *
  * @param {object} config - current setup
  * @returns {string} HTML
@@ -35,8 +37,19 @@ export function sectionAi(config) {
       ${fieldText({ id: "c-ai-url", label: t("creator.aiUrl"),
         value: config.ai.baseUrl, type: "url",
         hint: t("creator.aiUrlHint") })}
+      <p class="note note--warn" id="c-ai-room"
+        ${proxyLacksRoom(preset.id, config.ai.baseUrl) ? "" : "hidden"}>
+        ${t("test.room")}</p>
       ${fieldText({ id: "c-ai-model", label: t("creator.aiModel"),
-        value: config.ai.model, max: 80 })}
+        value: config.ai.model, max: 80, list: "c-ai-models" })}
+      <datalist id="c-ai-models"></datalist>
     </div>
-    ${fieldApiKey(preset.mode !== "api")}`;
+    ${fieldApiKey(preset.mode !== "api")}
+    <div class="ai-test" id="c-ai-testbox"
+      ${preset.mode === "copy" ? "hidden" : ""}>
+      <button type="button" class="button button--ghost button--small"
+        data-ai-test><span aria-hidden="true">🔌</span>
+        ${t("creator.aiTest")}</button>
+      <p class="ai-test-result" id="c-ai-test" role="status"></p>
+    </div>`;
 }

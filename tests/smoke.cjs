@@ -7,7 +7,7 @@
 // It checks: start page with methods, footer jellyfish, phone
 // menu, the ready-made setup, the
 // creator (steps, building blocks, temperament, QR code, copy a
-// card), the page "Download & run locally" (copy button), the avatar builder (tabs, scene), the chat with a pretend
+// card, test the AI connection), the page "Download & run locally" (copy button), the avatar builder (tabs, scene), the chat with a pretend
 // AI (no network: the answer is made up here), mood as text, the
 // cat on the meadow, stop / help, x-ray view, evaluation, language
 // switch, the offline version – and that no errors show up in the
@@ -47,6 +47,11 @@ async function main() {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.route("**/chat/completions", fakeAi);
+  // The pretend AI's list of models (creator: "Test the connection").
+  await page.route("**/v1/models", (route) => route.fulfill({
+    status: 200, contentType: "application/json",
+    headers: { "access-control-allow-origin": "*" },
+    body: JSON.stringify({ data: [{ id: "llama3.2:latest" }] }) }));
   const shot = (name) => SHOTS &&
     page.screenshot({ path: `${SHOTS}/${name}.png` });
 
@@ -97,6 +102,18 @@ async function main() {
   check(await page.locator("#c-ai-local").count() === 1 &&
     !(await page.locator("#c-ai-local").isVisible()),
     "no download hint when napchat runs locally");
+  // "Test the connection": a tiny chat with the pretend AI.
+  check(!(await page.locator(".ai-key").first().isVisible()),
+    "a local AI shows no key field");
+  await page.click("[data-ai-test]");
+  await page.waitForSelector("#c-ai-test.ai-test-result--ok");
+  check(await page.locator("#c-ai-models option").count() === 1,
+    "the connection test works and suggests the models");
+  // napchat proxy without room code: a warning at once.
+  await page.selectOption("#c-ai-preset", "proxy");
+  check(await page.locator("#c-ai-room").isVisible(),
+    "the proxy address without room code shows a warning");
+  await page.selectOption("#c-ai-preset", "ollama");
   await page.click('.creator-nav-step[data-step-go="share"]');
   await page.waitForSelector("[data-qr] svg");
   await page.click('[data-action="qr-big"]');

@@ -14,11 +14,14 @@ import { escapeHtml } from "../markdown/escapeHtml.js";
  * @param {number} [o.rows] - if set: a multi-line field
  * @param {number} [o.max] - maximum length
  * @param {string} [o.type="text"] - input type (text, url, number)
+ * @param {string} [o.list] - id of a <datalist> with suggestions
  * @returns {string} HTML
  */
-export function fieldText({ id, label, value, hint, rows, max, type }) {
+export function fieldText({ id, label, value, hint, rows, max, type,
+  list }) {
   const describe = hint ? ` aria-describedby="${id}-hint"` : "";
-  const limit = max ? ` maxlength="${max}"` : "";
+  const limit = (max ? ` maxlength="${max}"` : "") +
+    (list ? ` list="${list}" autocomplete="off"` : "");
   const safe = escapeHtml(value ?? "");
   const input = rows
     ? `<textarea id="${id}" name="${id}" rows="${rows}"${limit}` +
