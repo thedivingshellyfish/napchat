@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "9cb213abdc10";
+const VERSION = "90484e2ad8fb";
 const FILES = [
   "./",
   "index.html",
@@ -132,6 +132,7 @@ const FILES = [
   "js/config/temperaments.js",
   "js/config/validateConfig.js",
   "js/creator/applyAiPreset.js",
+  "js/creator/bindAiFind.js",
   "js/creator/bindAiTest.js",
   "js/creator/bindApiKey.js",
   "js/creator/bindCards.js",
@@ -153,6 +154,7 @@ const FILES = [
   "js/creator/fieldSelect.js",
   "js/creator/fieldSwatches.js",
   "js/creator/fieldText.js",
+  "js/creator/findOllama.js",
   "js/creator/importConfig.js",
   "js/creator/needsLocalStart.js",
   "js/creator/promptSnippets.js",

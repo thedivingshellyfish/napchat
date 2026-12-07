@@ -28,7 +28,7 @@ An AI model runs on **one laptop of the facilitator**. The groups' tablets chat 
    If Ollama already runs as an app in the background, quit the app first.
 2. **Start napchat:** double-click the start file in the napchat folder, or `python3 tools/serve.py` – see [Download & run locally](#/page/local).
 3. **The laptop's address:** the start window shows it under "Tablets in the same Wi-Fi", for example `http://192.168.0.23:8000`.
-4. **In the creator, step 4:** AI "Ollama", address `http://192.168.0.23:11434/v1` (use your address), model `llama3.2`.
+4. **In the creator, step 4:** napchat usually finds Ollama by itself – then just click **"Use Ollama"**. Otherwise by hand: AI "Ollama", address `http://192.168.0.23:11434/v1` (use your address), model `llama3.2`. If the hint says "only for itself", Ollama was started without `OLLAMA_HOST=0.0.0.0` (step 1).
 5. **Tablets:** open `http://192.168.0.23:8000` in the browser and load the setup – by file, link or QR code.
 
 ## Why not via GitHub Pages?

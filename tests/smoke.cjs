@@ -6,11 +6,11 @@
 //   (needs: npm install --no-save playwright@1 axe-core@4)
 //
 // It checks: start page with methods, footer jellyfish, phone
-// menu, the ready-made setup, the
-// creator (steps, building blocks, temperament, QR code, copy a
-// card, test the AI connection), the page "Download & run locally"
-// (copy button, ZIP of the latest release, step-by-step guides,
-// problem cards), the version in the footer, the avatar builder
+// menu, the ready-made setup, the creator (steps, building blocks,
+// temperament, QR code, copy a card, find Ollama, test the AI
+// connection), the page "Download & run locally" (copy button,
+// ZIP of the latest release, step-by-step guides, problem cards),
+// the version in the footer, the avatar builder
 // (tabs, scene), the chat with a pretend AI (no network: the answer
 // is made up here, word by word), mood as text, the cat on the
 // meadow, stop / help, x-ray view, evaluation, language switch,
@@ -166,6 +166,12 @@ async function main() {
   check(await page.locator("#c-ai-local").count() === 1 &&
     !(await page.locator("#c-ai-local").isVisible()),
     "no download hint when napchat runs locally");
+  // Ollama runs on the laptop (pretend): one click fills it in.
+  await page.waitForSelector("#c-ai-found:not([hidden])");
+  await page.click("#c-ai-found-use");
+  check(/^http:\/\/.+:11434\/v1$/.test(await page.inputValue("#c-ai-url"))
+    && await page.inputValue("#c-ai-model") === "llama3.2:latest",
+  "the creator finds Ollama on the laptop and fills it in");
   // "Test the connection": a tiny chat with the pretend AI.
   check(!(await page.locator(".ai-key").first().isVisible()),
     "a local AI shows no key field");

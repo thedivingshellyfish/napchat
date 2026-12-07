@@ -2,7 +2,22 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – round 19: stop an answer, limit its length
+## Unreleased – rounds 19 and 20: stop and limit answers, find Ollama
+
+### Round 20: the creator finds Ollama
+
+- When napchat runs from the laptop, step 4 of the creator looks for
+  Ollama by itself and offers **"Use Ollama"**: AI, address and model
+  in one click. It prefers the laptop's Wi-Fi address, so the setup
+  works on the tablets, too.
+- If Ollama answers only on the laptop itself, the hint says that
+  tablets cannot reach it, with a link how to open it for the Wi-Fi.
+  If it has no model yet, it says how to load one.
+- Only the laptop's own addresses are asked, and only when napchat
+  runs from the laptop (http) – from the website (https) nothing.
+- Smoke test: the creator finds the pretend Ollama and fills it in.
+
+### Round 19: stop an answer, limit its length
 
 - **"Stop the answer"** appears next to "Send" while an answer
   comes (also: Escape in the text box). What came so far stays in

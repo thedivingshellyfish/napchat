@@ -13,6 +13,7 @@ import { proxyLacksRoom } from "./proxyLacksRoom.js";
  * For local AIs on an https page, a hint leads to the page
  * "Download & run locally" (see needsLocalStart).
  * "Test the connection" tries the AI at once (see bindAiTest).
+ * If Ollama runs on the laptop, a hint offers it (see bindAiFind).
  *
  * @param {object} config - current setup
  * @returns {string} HTML
@@ -24,6 +25,14 @@ export function sectionAi(config) {
   return `<h3>${t("creator.aiTitle")}</h3>
     <p>${t("creator.aiText")}
       <a href="#/page/ai-guide">${t("creator.aiGuide")}</a></p>
+    <div class="note local-hint" id="c-ai-found" hidden>
+      <p id="c-ai-found-text" aria-live="polite"></p>
+      <a href="#/page/school-network" id="c-ai-found-link" hidden>
+        ${t("find.wifiLink")}</a>
+      <button type="button" class="button button--small"
+        id="c-ai-found-use"><span aria-hidden="true">🦙</span>
+        ${t("find.use")}</button>
+    </div>
     ${fieldSelect("c-ai-preset", t("creator.aiPreset"), options,
       config.ai.preset)}
     <p class="note" id="c-ai-note">${t("ai.preset." + preset.id)}</p>

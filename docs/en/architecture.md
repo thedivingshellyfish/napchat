@@ -185,6 +185,10 @@ the one ready-made method.
   model field then suggests the server's models (`<datalist>`).
   For a local AI on an https page, `needsLocalStart.js` shows the way
   to "Download & run locally".
+  When napchat runs from the laptop (http), `findOllama.js` quietly
+  asks the laptop's own addresses for Ollama (Wi-Fi address from
+  `lan.json` first, then localhost, port 11434); `bindAiFind.js`
+  offers "Use Ollama" (texts `find.*`). From https nothing is asked.
 - Cards: colour dots, building blocks for the instruction
   (`promptSnippets.js`, texts in `ui.md`), "How the AI reads this
   card" (`buildSystemPrompt`), copy and remove (`bindCards.js`).

@@ -187,7 +187,11 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   (UI-Schlüssel `test.*`); das Modellfeld schlägt dann die Modelle
   des Servers vor (`<datalist>`). Für eine lokale KI auf einer
   https-Seite zeigt `needsLocalStart.js` den Weg zu „Herunterladen &
-  lokal nutzen“.
+  lokal nutzen“. Läuft napchat vom Laptop (http), fragt
+  `findOllama.js` still die eigenen Adressen des Laptops nach Ollama
+  (erst die WLAN-Adresse aus `lan.json`, dann localhost, Port 11434);
+  `bindAiFind.js` bietet „Ollama übernehmen“ an (Texte `find.*`). Von
+  https aus wird nichts gefragt.
 - Karten: Farbpunkte, Bausteine für die Anweisung
   (`promptSnippets.js`, Texte in `ui.md`), „So liest die KI diese
   Karte“ (`buildSystemPrompt`), kopieren und entfernen (`bindCards.js`).

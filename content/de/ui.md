@@ -234,6 +234,12 @@ So funktioniert diese Datei:
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
 - creator.aiTest: Verbindung testen
+- find.wifi: 🦙 Ollama läuft auf diesem Laptop – auch für die Tablets im WLAN erreichbar. Modelle: {models}
+- find.here: 🦙 Ollama läuft auf diesem Laptop, aber nur für ihn selbst: Tablets erreichen es so nicht. Modelle: {models}
+- find.noModel: 🦙 Ollama läuft auf diesem Laptop, hat aber noch kein Modell. Im Terminal laden: ollama pull llama3.2 – dann die Seite neu laden.
+- find.wifiLink: So öffnet ihr Ollama für das WLAN
+- find.use: Ollama übernehmen
+- find.done: Übernommen: Ollama unter {url}, Modell {model}. Mit „Verbindung testen“ prüfen.
 - test.running: Teste die Verbindung … Lokale Modelle brauchen beim ersten Mal etwas länger.
 - test.ok: ✓ Die KI antwortet: „{answer}“
 - test.noaddress: Bitte zuerst die Adresse der KI eintragen.
