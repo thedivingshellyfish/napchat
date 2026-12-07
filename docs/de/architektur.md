@@ -141,7 +141,11 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   `bindStudio.js`, `bindDrag.js`), Timer. Jedes Ziehen geht auch mit
   Pfeiltasten und Knöpfen (WCAG 2.5.7).
 - `js/chat/` – `sendChat.js` ist die eine Verbindung für das
-  OpenAI-kompatible Format; `listModels.js` fragt einen Server nach
+  OpenAI-kompatible Format. Im Chat holt sie die Antwort Wort für Wort
+  (`stream: true`, gelesen von `readStream.js`); eine KI, die alles
+  auf einmal schickt, geht auch. Solange die Antwort wächst, ist der
+  Chatverlauf `aria-busy`: Screenreader lesen sie einmal, wenn sie
+  ganz ist. `listModels.js` fragt einen Server nach
   seinen Modellen (`/v1/models`); `guessMood.js` wählt das Gesicht des
   Avatars über Wortlisten in `ui.md`.
 - `js/live/` – macht einen Avatar lebendig (`makeAlive.js`): er

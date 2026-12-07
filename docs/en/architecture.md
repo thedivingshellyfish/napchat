@@ -141,7 +141,11 @@ the one ready-made method.
   `bindStudio.js`, `bindDrag.js`), timer. Every drag also works with
   arrow keys and buttons (WCAG 2.5.7).
 - `js/chat/` – `sendChat.js` is the one connector for the
-  OpenAI-compatible format; `listModels.js` asks a server for its
+  OpenAI-compatible format. In the chat it asks for the answer word
+  by word (`stream: true`, read by `readStream.js`); an AI that sends
+  it all at once works, too. The chat log is `aria-busy` while the
+  answer grows, so screen readers read it once, when it is whole.
+  `listModels.js` asks a server for its
   models (`/v1/models`); `guessMood.js` picks the avatar's face from
   word lists in `ui.md`.
 - `js/live/` – makes an avatar alive (`makeAlive.js`): it breathes,

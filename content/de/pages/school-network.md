@@ -43,7 +43,8 @@ Eine Seite auf `https://` darf nicht mit einer einfachen `http://`-Adresse im ei
 
 - **Zuerst:** im Creator, Schritt 4, auf **„Verbindung testen“** klicken. napchat sagt dann in klaren Worten, was fehlt – und schlägt die Modelle vor, die Ollama hat.
 - **„Die KI war nicht erreichbar“:** Läuft `ollama serve` mit `OLLAMA_HOST=0.0.0.0`? Stimmt die Adresse? Blockiert die Firewall des Laptops die Ports 8000 und 11434?
-- **Antwort kommt, aber langsam:** ein kleineres Modell nehmen (zum Beispiel `llama3.2:1b`) oder weniger Gruppen gleichzeitig chatten lassen.
+- **Antwort kommt, aber langsam:** ein kleineres Modell nehmen (zum Beispiel `llama3.2:1b`) oder weniger Gruppen gleichzeitig chatten lassen. Die Antworten erscheinen Wort für Wort – so sieht man gleich, dass etwas kommt.
+- **Mehrere Gruppen warten aufeinander:** Ollama beantwortet je nach Version und Arbeitsspeicher nur wenige Chats gleichzeitig. Mit `OLLAMA_NUM_PARALLEL=4` vor `ollama serve` (Windows: `$env:OLLAMA_NUM_PARALLEL="4"`) schreibt es für bis zu vier Gruppen zugleich – jede Antwort wird dann etwas langsamer und braucht mehr Arbeitsspeicher. Bei 8 GB lieber 2.
 - **Browser fragt nach „Geräten im lokalen Netzwerk“:** erlauben.
 
 ## Mit einem EU-Anbieter statt Ollama

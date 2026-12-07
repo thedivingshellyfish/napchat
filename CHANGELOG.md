@@ -2,7 +2,26 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – round 17: step-by-step guide for running locally
+## Unreleased – rounds 17 and 18: local guide, word-by-word answers
+
+### Round 18: answers word by word
+
+- **Answers appear word by word**, as the AI writes them
+  (`stream: true`), instead of all at once after a long wait. The
+  bubble follows the text, unless someone scrolled up to read. An AI
+  that cannot stream still works (it sends everything at once).
+- The waiting time (90 s) now counts the pause between two pieces,
+  so long answers from slow local models are no longer cut off. If
+  the connection breaks mid-answer, the text so far is kept.
+- Screen readers: the chat log is `aria-busy` while the answer
+  grows and reads it once, when it is whole.
+- **napchat proxy:** passes word-by-word answers on piece by piece.
+- Page "Ollama in the school Wi-Fi": tip `OLLAMA_NUM_PARALLEL` when
+  several groups wait for each other.
+- Tests: the proxy passes a stream on; the smoke test chats with a
+  pretend AI that answers word by word.
+
+### Round 17: step-by-step guide for running locally
 
 - **"napchat on your own computer", rewritten:** step-by-step guides
   for Windows (7 steps), macOS (6) and Linux (5) and for connecting

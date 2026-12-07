@@ -4,6 +4,7 @@
 The test starts a pretend AI provider on this computer and the proxy
 in front of it, then checks that the proxy:
 - passes chats on with the key added, only with the right room code,
+- passes word-by-word answers (stream) on piece by piece,
 - refuses other paths, empty and too big requests,
 - keeps the limits per device and in total,
 - never shows the key or the room code in an answer.
@@ -26,6 +27,10 @@ import proxy  # noqa: E402  (after the path is set)
 KEY = "sk-test-secret-1234"
 ROOM = "katze-abc234"
 ANSWER = {"choices": [{"message": {"content": "Miau!"}}]}
+# A word-by-word answer, as providers send it with "stream": true.
+PIECES = [b'data: {"choices":[{"delta":{"content":"Mi"}}]}\n\n',
+          b'data: {"choices":[{"delta":{"content":"au!"}}]}\n\n',
+          b"data: [DONE]\n\n"]
 
 
 def pretend_provider(seen):
@@ -44,6 +49,8 @@ def pretend_provider(seen):
             seen.append({"path": self.path,
                          "auth": self.headers.get("Authorization"),
                          "body": self.rfile.read(size)})
+            if b'"stream": true' in seen[-1]["body"]:
+                return self.stream()
             if self.path.startswith("/bad"):
                 body = f"wrong key {KEY}".encode()
                 self.send_response(401)
@@ -53,6 +60,19 @@ def pretend_provider(seen):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+
+        def stream(self):
+            """Answer word by word, in chunks, like real providers."""
+            self.protocol_version = "HTTP/1.1"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            for piece in PIECES:
+                self.wfile.write(b"%x\r\n%s\r\n" % (len(piece), piece))
+                self.wfile.flush()
+            self.wfile.write(b"0\r\n\r\n")
+            self.close_connection = True
 
         def log_message(self, format, *args):
             """Keep the test output calm."""
@@ -112,6 +132,18 @@ class ProxyTest(unittest.TestCase):
         self.assertEqual(self.seen[0]["auth"], f"Bearer {KEY}")
         self.assertEqual(self.seen[0]["path"], "/v1/chat/completions")
         self.assertEqual(self.count.passed, 1)
+
+    def test_stream_is_passed_on(self):
+        """A word-by-word answer arrives whole, as a stream."""
+        request = urllib.request.Request(
+            self.url + f"/{ROOM}/v1/chat/completions",
+            data=b'{"model":"m","stream": true,"messages":[]}',
+            method="POST", headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=10) as reply:
+            self.assertEqual(reply.headers["Content-Type"],
+                             "text/event-stream")
+            self.assertEqual(reply.read(), b"".join(PIECES))
+        self.assertEqual(self.seen[0]["auth"], f"Bearer {KEY}")
 
     def test_path_without_v1(self):
         """/<room>/chat/completions works, too."""

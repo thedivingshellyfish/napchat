@@ -43,7 +43,8 @@ Open napchat once with internet at <https://thedivingshellyfish.github.io/napcha
 
 - **First:** in the creator, step 4, click **"Test the connection"**. napchat then says in plain words what is missing – and suggests the models Ollama has.
 - **"The AI could not be reached":** is `ollama serve` running with `OLLAMA_HOST=0.0.0.0`? Is the address right? Does the laptop's firewall block ports 8000 and 11434?
-- **Answers come, but slowly:** take a smaller model (for example `llama3.2:1b`) or let fewer groups chat at the same time.
+- **Answers come, but slowly:** take a smaller model (for example `llama3.2:1b`) or let fewer groups chat at the same time. Answers appear word by word – so you see right away that something is coming.
+- **Groups wait for each other:** depending on the version and the memory, Ollama answers only a few chats at the same time. With `OLLAMA_NUM_PARALLEL=4` before `ollama serve` (Windows: `$env:OLLAMA_NUM_PARALLEL="4"`) it writes for up to four groups at once – each answer then gets a little slower and needs more memory. With 8 GB, rather 2.
 - **The browser asks about "devices on your local network":** allow it.
 
 ## With an EU provider instead of Ollama
