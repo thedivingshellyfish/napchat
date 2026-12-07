@@ -37,6 +37,15 @@ So funktioniert diese Datei:
 - footer.credits: Credits & Lizenz
 - footer.local: Herunterladen & lokal nutzen
 - code.copy: Kopieren
+- guide.system: Welches System nutzt du?
+- guide.steps: Schritte
+- guide.stepOf: Schritt {n} von {total}
+- guide.goTo: Zu Schritt {n}
+- guide.prev: Vorheriger Schritt
+- guide.next: Nächster Schritt
+- guide.mock: Schaubild, so ungefähr sieht das Fenster aus
+- guide.click: hier klicken
+- guide.terminal: Ausgabe im Fenster
 - code.copied: Kopiert ✓
 - code.copyFailed: Kopieren ging nicht – bitte markieren und von Hand kopieren.
 - footer.source: Quellcode

@@ -63,6 +63,28 @@ Links mit anderen Schemata als http, https und mailto (z. B.
 `javascript:`) werden zu `#`. Das ist wichtig für Runde 2, wenn Configs
 importiert werden.
 
+## Schritt-für-Schritt-Anleitungen in Seiten
+
+Seiten können ein paar zusätzliche Blöcke enthalten, geschrieben als
+`:::name … :::` (`js/markdown/takeContainer.js`, verschachtelbar). Sie
+sind für die eigenen Seiten in `content/`; ihr Text wird wie jeder
+andere maskiert.
+
+- `:::guides` mit mehreren `:::guide <id> <icon> <name>`: Reiter, je
+  System einer (`renderGuides.js`). `js/views/guessOs.js` wählt das
+  System des Besuchs vor; die Wahl bleibt für die Sitzung.
+- `:::guide`: jedes `### ` beginnt eine Schritt-Karte in einer
+  Galerie, die seitwärts wechselt, mit Pfeilen, Punkten und „Schritt 2
+  von 6“ (`renderGuide.js`, bewegt von `js/views/bindGuides.js`; ohne
+  Bewegung, wenn reduzierte Bewegung gewünscht ist).
+- `:::window <titel>`: ein gezeichnetes Dialogfenster
+  (`renderMock.js`). `[[Knopf]]` ist ein gezeichneter Knopf,
+  `[[!Knopf]]` der zum Klicken, mit Zeigehand (`renderInline.js`).
+- `:::problem <titel>`: eine Karte zum Aufklappen (`details`) mit
+  Ursache und Lösung (`renderProblem.js`).
+- Ein ```` ```terminal ````-Codeblock sieht aus wie ein Terminalfenster.
+Beim Drucken stehen alle Schritte und Problem-Karten untereinander.
+
 ## Deko und Barrierefreiheit
 
 - Himmel und Wiese zeichnet JavaScript. Reine Deko ist `aria-hidden`;

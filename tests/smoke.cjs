@@ -9,7 +9,8 @@
 // menu, the ready-made setup, the
 // creator (steps, building blocks, temperament, QR code, copy a
 // card, test the AI connection), the page "Download & run locally"
-// (copy button, ZIP of the latest release), the version in the
+// (copy button, ZIP of the latest release, step-by-step guides,
+// problem cards), the version in the
 // footer, the avatar builder (tabs, scene), the chat with a pretend
 // AI (no network: the answer is made up here), mood as text, the
 // cat on the meadow, stop / help, x-ray view, evaluation, language
@@ -202,6 +203,23 @@ async function main() {
   await page.waitForFunction(() => [...document.querySelectorAll(
     ".code-copy")].some((b) => b.textContent.includes("✓")));
   check(true, "a code block can be copied");
+  // Step-by-step guides: one system tab is chosen, steps move on.
+  check(await page.locator('.guides [role="tab"][aria-selected="true"]')
+    .count() === 1, "the guide preselects one system");
+  const shown = page.locator(".guides .guide:not([hidden])");
+  const status = shown.locator(".guide-status");
+  const before = await status.textContent();
+  await shown.locator('[data-guide-move="1"]').click();
+  await page.waitForFunction((old) => document.querySelector(
+    ".guides .guide:not([hidden]) .guide-status").textContent !== old,
+  before);
+  check(/2/.test(await status.textContent()), "the guide goes to step 2");
+  await page.click('.guides [role="tab"]:not([aria-selected="true"])');
+  check(await page.locator(".guides .guide:not([hidden])").count() === 1,
+    "another system tab shows its own guide");
+  await page.click("details.problem summary");
+  check(await page.locator("details.problem[open]").count() === 1,
+    "a problem card opens with its help");
   await a11y(page, "page Download & run locally");
 
   // 3. Avatar builder: tabs and a scene

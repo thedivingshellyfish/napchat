@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "d0ee625ddb8c";
+const VERSION = "8fe848459a5a";
 const FILES = [
   "./",
   "index.html",
@@ -195,12 +195,17 @@ const FILES = [
   "js/markdown/loadMarkdown.js",
   "js/markdown/parseFrontMatter.js",
   "js/markdown/renderBlocks.js",
+  "js/markdown/renderGuide.js",
+  "js/markdown/renderGuides.js",
   "js/markdown/renderInline.js",
   "js/markdown/renderMarkdown.js",
+  "js/markdown/renderMock.js",
+  "js/markdown/renderProblem.js",
   "js/markdown/safeUrl.js",
   "js/markdown/skipComment.js",
   "js/markdown/slugify.js",
   "js/markdown/splitRow.js",
+  "js/markdown/takeContainer.js",
   "js/markdown/takeFence.js",
   "js/markdown/takeHeading.js",
   "js/markdown/takeList.js",
@@ -285,8 +290,10 @@ const FILES = [
   "js/util/storageGet.js",
   "js/util/storageSet.js",
   "js/views/bindGallery.js",
+  "js/views/bindGuides.js",
   "js/views/fallbackNote.js",
   "js/views/galleryCard.js",
+  "js/views/guessOs.js",
   "js/views/loadMethods.js",
   "js/views/metaChips.js",
   "js/views/methodCard.js",

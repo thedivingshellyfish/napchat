@@ -2,6 +2,28 @@
 
 All notable changes are listed here. Newest first.
 
+## Unreleased – round 17: step-by-step guide for running locally
+
+- **"napchat on your own computer", rewritten:** step-by-step guides
+  for Windows (7 steps), macOS (6) and Linux (5) and for connecting
+  the tablets (4), as a gallery that moves from step to step (arrows,
+  dots, "Step 2 of 6", keyboard and screen reader friendly). The
+  visitor's system is preselected.
+- **Drawn windows instead of screenshots:** the dialogs the systems
+  show (unpack, Python setup, SmartScreen, Gatekeeper, firewall) are
+  drawn in the page, the button to click is marked with a hand. They
+  look the same in every language and stay sharp; a note says the
+  real wording can differ a little.
+- **"If something is stuck", in detail:** 11 problem cards in four
+  groups (when starting, in the browser, on the tablets, in the
+  chat), each with "Why?" and "What helps", the real messages of the
+  start window and the steps per system.
+- New Markdown blocks for pages: `:::guides`, `:::guide`,
+  `:::window`, `:::problem`, `[[!Button]]`, ```` ```terminal ````
+  (see docs/en/architecture.md). Printing shows all steps.
+- Smoke test: system tabs, next step, a problem card; axe on the
+  page in day and night look.
+
 ## 1.0.0 – rounds 4 to 16: creator, live cat, workshop room
 
 - **Releases:** the download page and the README link to

@@ -69,6 +69,27 @@ All text is HTML-escaped first. Only a small set of formats becomes HTML
 other schemes than http, https and mailto (e.g. `javascript:`) become
 `#`. This matters because setups can be imported.
 
+## Step-by-step guides in pages
+
+Pages can hold a few extra blocks, written as `:::name … :::`
+(`js/markdown/takeContainer.js`, nestable). They are for the trusted
+pages in `content/`; their text is escaped like any other text.
+
+- `:::guides` with several `:::guide <id> <icon> <label>`: tabs, one
+  per system (`renderGuides.js`). `js/views/guessOs.js` preselects
+  the visitor's system; the choice stays for the session.
+- `:::guide`: every `### ` starts a step card in a gallery that moves
+  sideways, with arrows, dots and "Step 2 of 6" (`renderGuide.js`,
+  moved by `js/views/bindGuides.js`; still when motion is reduced).
+- `:::window <title>`: a drawn dialog window (`renderMock.js`).
+  `[[Button]]` is a drawn button, `[[!Button]]` the one to click,
+  with a pointing hand (`renderInline.js`).
+- `:::problem <title>`: a card that opens (`details`) with the cause
+  and the fix (`renderProblem.js`).
+- A ```` ```terminal ```` code block looks like a terminal window.
+When printing, all steps and problem cards are shown one below the
+other.
+
 ## Decoration and accessibility
 
 - Sky and meadow are drawn by JavaScript. Pure decoration is

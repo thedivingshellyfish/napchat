@@ -37,6 +37,15 @@ How this file works:
 - footer.credits: Credits & licence
 - footer.local: Download & run locally
 - code.copy: Copy
+- guide.system: Which system do you use?
+- guide.steps: Steps
+- guide.stepOf: Step {n} of {total}
+- guide.goTo: Go to step {n}
+- guide.prev: Previous step
+- guide.next: Next step
+- guide.mock: Drawing, this is roughly what the window looks like
+- guide.click: click here
+- guide.terminal: What the window shows
 - code.copied: Copied ✓
 - code.copyFailed: Copying did not work – please select and copy by hand.
 - footer.source: Source code

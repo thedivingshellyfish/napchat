@@ -11,6 +11,7 @@ export function isBlockStart(line, next = "") {
   return (
     /^#{1,6}\s/.test(line) ||
     /^```/.test(line) ||
+    /^:::/.test(line) ||
     /^>/.test(line) ||
     /^\s*([-*]|\d+\.)\s/.test(line) ||
     /^(-{3,}|\*{3,})\s*$/.test(line) ||
