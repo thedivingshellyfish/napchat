@@ -139,7 +139,17 @@ async function main() {
   await page.setViewportSize({ width: 1280, height: 900 });
 
   // 2. Ready-made setup → creator
+  // The old name of the setup still works (shared links, QR codes).
   await page.goto(`${BASE}#/preset/purr-ai`);
+  await page.waitForSelector("#preset-load");
+  // The setup's button sits on the card of its method, "Three Bowls".
+  await page.goto(`${BASE}#/methods`);
+  await page.waitForSelector(".method-card");
+  check(await page.locator('.method-card:has(a[href="#/method/purr-bowls"])'
+    + ' a[href="#/preset/purr-bowls"]').count() === 1 &&
+    await page.locator('.method-card a[href^="#/preset/"]').count() === 1,
+  "the ready-made setup is offered on the card of its method");
+  await page.goto(`${BASE}#/preset/purr-bowls`);
   await page.click("#preset-load");
   await page.waitForURL(/#\/creator/);
   const config = await page.evaluate(() =>

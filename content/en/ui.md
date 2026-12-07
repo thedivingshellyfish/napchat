@@ -147,7 +147,7 @@ How this file works:
 - creator.quick.importText: Go on with a saved setup
 - creator.quick.new: Start empty
 - creator.quick.newText: Clear all fields, one empty card
-- setup.purr-ai: Three Bowls (Purr AI, 3 cards)
+- setup.purr-bowls: Three Bowls (Purr AI, 3 cards)
 - creator.confirmNew: Start empty? The current setup is replaced. Save it as a file first if you still need it.
 - creator.newDone: Empty setup – off you go.
 - creator.copyCard: Copy card

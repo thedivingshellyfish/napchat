@@ -1,6 +1,6 @@
 import { t } from "../i18n/t.js";
 import { state } from "../app/state.js";
-import { SETUPS } from "../app/setups.js";
+import { SETUPS, SETUP_ALIASES } from "../app/setups.js";
 import { escapeHtml } from "../markdown/escapeHtml.js";
 import { fetchText } from "../util/fetchText.js";
 import { validateConfig } from "../config/validateConfig.js";
@@ -14,10 +14,13 @@ import { viewNotFound } from "../views/viewNotFound.js";
  * a click (WCAG 3.3.4). After loading, the creator opens, so the
  * facilitator can choose the AI and adjust everything.
  *
- * @param {string} id - setup id from SETUPS
+ * Old names (SETUP_ALIASES) lead to the setup's current name.
+ *
+ * @param {string} name - setup id from SETUPS (or an old name)
  * @returns {Promise<{title: string, html: string, bind?: Function}>}
  */
-export async function viewPreset(id) {
+export async function viewPreset(name) {
+  const id = SETUP_ALIASES[name] || name;
   if (!SETUPS.includes(id)) return viewNotFound();
   const text = await fetchText(`content/${state.lang}/setups/${id}.json`)
     ?? await fetchText(`content/en/setups/${id}.json`);

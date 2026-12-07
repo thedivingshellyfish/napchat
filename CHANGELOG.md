@@ -2,7 +2,18 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – rounds 19 to 23: stop and limit answers, find Ollama, real-computer test, credits
+## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
+
+### Round 24: the ready-made setup sits on "Three Bowls"
+
+- **Fix:** the button "Load the ready-made setup" was on the card of
+  "The Purr AI", but the setup ("Schnurr-KI A, B, C") belongs to
+  "Three Bowls". The setup is now named `purr-bowls` like its
+  method, so the button sits on the right card.
+- The old address `#/preset/purr-ai` still works (links and QR codes
+  that were already shared lead to the same setup).
+- Smoke test: the setup is offered on the card of its method; the
+  old address still loads it.
 
 ### Round 23: credit "Menschliche KI" at the top of the Purr AI methods
 

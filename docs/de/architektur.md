@@ -212,7 +212,9 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   (`scss/_report.scss`), auf Wunsch mit Chat.
 - `content/<sprache>/setups/<id>.json` – fertige Setups (Rollenkarte,
   Charakterkarten, Einstellungen), gelistet in `app/setups.js`. Es sind
-  normale napchat-Dateien, geprüft mit `validateConfig`.
+  normale napchat-Dateien, geprüft mit `validateConfig`. Ein Setup
+  heißt wie seine Methode (z. B. `purr-bowls`): Deren Karte bietet es
+  dann an. Alte Namen funktionieren weiter (`SETUP_ALIASES`).
 
 ## Helfer in tools/
 
