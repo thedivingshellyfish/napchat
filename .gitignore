@@ -21,3 +21,4 @@ local-config*.json
 # Test tools (installed only for the smoke test)
 node_modules/
 package-lock.json
+release-notes.md

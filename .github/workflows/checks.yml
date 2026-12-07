@@ -32,6 +32,8 @@ jobs:
           git diff --exit-code sw.js
       - name: Proxy tests (no internet, pretend provider)
         run: python3 -m unittest discover -s tests -v
+      - name: Version is readable
+        run: python3 tools/prepare_release.py
       - name: Translations complete
         run: python3 tools/check_i18n.py
       - name: CSS is up to date with SCSS
@@ -41,7 +43,7 @@ jobs:
           git diff --exit-code css/main.css
       - name: Browser smoke test (main paths, no console errors)
         run: |
-          npm install --no-save playwright@1
+          npm install --no-save playwright@1 axe-core@4
           npx playwright install --with-deps chromium
           python3 tools/serve.py &
           sleep 2

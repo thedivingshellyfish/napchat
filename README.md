@@ -31,7 +31,7 @@ With a focus on diversity and intersectional perspectives.
 | Workshop room | Download as ZIP with start files for Windows, macOS and Linux, offline version (PWA, installable), `tools/proxy.py` keeps the API key on the facilitator's laptop, guide "Ollama in the school Wi-Fi" |
 | Evaluation | A mirror, not a grade; A4 PDF with group name and water / energy estimate; save chat (Markdown) and avatar (SVG) |
 | Pages | About, Download & run locally, Which AI?, Ollama in the school Wi-Fi, privacy, accessibility, credits |
-| Quality | CI checks: line length, translations, JavaScript, offline file list, browser test of the main paths |
+| Quality | CI checks: accessibility (axe, WCAG 2.2 AA, day and night), line length, translations, JavaScript, offline file list, browser test of the main paths |
 
 ### Ideas for later
 
@@ -39,7 +39,8 @@ With a focus on diversity and intersectional perspectives.
 
 ## Run it locally
 
-👉 **[Download napchat as a ZIP](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)**,
+👉 **[Download napchat as a ZIP](https://github.com/thedivingshellyfish/napchat/releases/latest/download/napchat.zip)**
+(latest checked version, see [releases](https://github.com/thedivingshellyfish/napchat/releases)),
 unpack it and double-click the start file:
 `start-napchat-windows.bat`, `start-napchat-mac.command` or
 `start-napchat-linux.sh`. Only needs Python 3. Or in a terminal:

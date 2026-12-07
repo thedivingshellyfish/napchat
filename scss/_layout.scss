@@ -38,7 +38,8 @@
   a { color: var(--text); }
 }
 
-.footer-jelly::before {
+.footer-jelly::before,
+.footer-version::before {
   content: "· ";
 }
 

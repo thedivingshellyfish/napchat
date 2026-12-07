@@ -209,3 +209,15 @@ the one ready-made method.
   is `manifest.webmanifest`.
 - `build_css.py`, `build_preload.py`, `check_lines.py`,
   `check_i18n.py` – build and check (they also run in the CI).
+- `prepare_release.py` – checks that tag, `js/app/version.js` and
+  `CHANGELOG.md` match and writes the release notes; used by
+  `.github/workflows/release.yml`, which builds `napchat.zip` for a
+  tag `v…` (see CONTRIBUTING, "Making a release"). The footer shows
+  the version.
+
+## Tests
+
+- `tests/smoke.cjs` walks the main paths in a real browser and runs
+  axe-core (WCAG 2.2 A and AA) on the main pages in the day and the
+  night look. axe is installed only for the test.
+- `tests/test_proxy.py` tests the proxy with a pretend provider.

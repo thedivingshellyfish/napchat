@@ -8,9 +8,11 @@ napchat also runs without internet on your laptop. Then everything stays in the 
 
 ## 1. Download
 
-👉 **[Download napchat as a ZIP](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)** – about 0.5 MB, always the latest version.
+👉 **[Download napchat as a ZIP](https://github.com/thedivingshellyfish/napchat/releases/latest/download/napchat.zip)** – about 0.4 MB, the latest checked version. The footer shows which version is running.
 
-Unpack the ZIP file (Windows: right-click → "Extract All"). You get the folder `napchat-main`. To update, simply download it again: setups and settings stay in the browser.
+Unpack the ZIP file (Windows: right-click → "Extract All"). You get the folder `napchat`. To update, simply download it again: setups and settings stay in the browser.
+
+All versions with their changes: [releases on GitHub](https://github.com/thedivingshellyfish/napchat/releases). To try the very latest, not yet checked state: [development state as a ZIP](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip) (folder `napchat-main`).
 
 ## 2. Python 3 (once)
 
@@ -22,7 +24,7 @@ napchat only needs Python 3 to serve the page. Nothing else to install.
 
 ## 3. Start
 
-In the folder `napchat-main`, double-click:
+In the folder `napchat`, double-click:
 
 | System | File | The first time |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ In the folder `napchat-main`, double-click:
 
 A window shows the addresses, and the browser opens napchat. **Keep the window open** while you use napchat. Closing it stops napchat.
 
-Or in a terminal, in the folder `napchat-main` (Windows: `py` instead of `python3`):
+Or in a terminal, in the folder `napchat` (Windows: `py` instead of `python3`):
 
 ```text
 python3 tools/serve.py --open

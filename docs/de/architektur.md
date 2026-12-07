@@ -211,3 +211,16 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   ist `manifest.webmanifest`.
 - `build_css.py`, `build_preload.py`, `check_lines.py`,
   `check_i18n.py` – Bauen und Prüfen (laufen auch in der CI).
+- `prepare_release.py` – prüft, ob Tag, `js/app/version.js` und
+  `CHANGELOG.md` zusammenpassen, und schreibt die Release-Notizen;
+  genutzt von `.github/workflows/release.yml`, das für einen Tag `v…`
+  `napchat.zip` baut (siehe CONTRIBUTING, „Making a release“). Der
+  Footer zeigt die Version.
+
+## Tests
+
+- `tests/smoke.cjs` geht die Hauptwege in einem echten Browser durch
+  und lässt axe-core (WCAG 2.2 A und AA) über die Hauptseiten laufen,
+  im Tag- und im Nacht-Look. axe wird nur für den Test installiert.
+- `tests/test_proxy.py` testet den Proxy mit einem nachgebauten
+  Anbieter.

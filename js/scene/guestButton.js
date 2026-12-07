@@ -22,7 +22,6 @@ export function guestButton(i, name, night) {
     data-cat="${safe}" data-night="${night}" data-guest="true"
     aria-label="${label}">
     <span class="cat-body">${art}</span>
-    <span class="cat-bubble" aria-hidden="true"></span>
     <span class="guest-name" aria-hidden="true">${safe}</span>
   </button>`;
 }

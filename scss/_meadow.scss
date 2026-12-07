@@ -115,8 +115,10 @@
   transform-origin: bottom center;
 }
 
-// Speech bubble for "meow!" and friends
-.cat-bubble:not(:empty) {
+// Speech bubble for "meow!" and friends (text from data-say, see
+// js/scene/catAction.js)
+.cat-btn[data-say]::before {
+  content: attr(data-say);
   position: absolute;
   bottom: 100%;
   left: 50%;
