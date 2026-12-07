@@ -2,7 +2,18 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – rounds 19 and 20: stop and limit answers, find Ollama
+## Unreleased – rounds 19 to 21: stop and limit answers, find Ollama, real-computer test
+
+### Round 21: checklist for testing on real computers
+
+- `docs/en/real-computer-test.md` and
+  `docs/de/test-auf-echten-rechnern.md`: a printable checklist for
+  testers on Windows and Mac – every step of the guide with "as
+  described / different", screenshots named after the steps, extra
+  questions where the drawn windows are least certain, small faults
+  to cause on purpose, and an optional Ollama part.
+- CONTRIBUTING: build the offline list last in a release; test on
+  real computers when the local guide or the start files change.
 
 ### Round 20: the creator finds Ollama
 

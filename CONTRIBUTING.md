@@ -50,13 +50,21 @@ state for workshops.
 1. Choose the version (e.g. `1.1.0`) and write it into
    `js/app/version.js`.
 2. In `CHANGELOG.md`, rename `## Unreleased` to `## 1.1.0 – …`.
-3. Merge into `main` and wait until the checks are green.
-4. Tag and push the tag:
+3. Build the offline list last: `python3 tools/build_offline.py`
+   (`sw.js` changes with every changed file, the version included).
+4. Merge into `main` and wait until the checks are green.
+5. Tag and push the tag:
 
    ```bash
    git tag v1.1.0
    git push origin v1.1.0
    ```
+
+If the release changes the page "Download & run locally" or the
+start files, let someone test it on a real Windows computer and a
+real Mac first: [docs/en/real-computer-test.md](docs/en/real-computer-test.md)
+(German: `docs/de/test-auf-echten-rechnern.md`). The guide draws the
+system windows, so their wording is checked there.
 
 The workflow `release.yml` checks that tag, version and CHANGELOG
 match (`tools/prepare_release.py`), builds `napchat.zip` without
