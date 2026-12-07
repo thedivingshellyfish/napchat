@@ -2,6 +2,7 @@ import { t } from "../i18n/t.js";
 import { qrSvg } from "../util/qrSvg.js";
 import { loadConfig } from "../config/loadConfig.js";
 import { shareLink } from "./shareLink.js";
+import { lanAddress } from "../util/lanAddress.js";
 
 /** More squares per side than this are hard to scan when small. */
 const FINE = 57;
@@ -10,7 +11,8 @@ const FINE = 57;
  * Keep the QR code of the setup up to date and make "Show big /
  * print" work. Under the small code a note says how to scan it: a
  * setup with a lot of text gives a very fine code, which phones only
- * read when it is shown big.
+ * read when it is shown big. When napchat runs on this laptop, the
+ * note also names the Wi-Fi address the code leads to.
  *
  * @param {HTMLElement} root - the creator layout (redrawn with the
  *   page, so no old listeners stay behind)
@@ -29,9 +31,13 @@ export function bindQr(root) {
     slot.innerHTML = svg;
     // The SVG viewBox is the number of squares plus 8 for the margin.
     const size = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1] || 0) - 8;
+    const lan = await lanAddress();
     note.textContent = !svg ? t("creator.qrTooLong")
       : size > FINE ? t("creator.qrFine", { n: String(size) })
       : t("creator.qrOk");
+    if (svg && lan) {
+      note.textContent += ` ${t("creator.qrLan", { address: lan })}`;
+    }
     root.querySelector('[data-action="qr-big"]').hidden = !svg;
   };
   root.addEventListener("click", (event) => {

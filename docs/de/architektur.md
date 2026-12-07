@@ -174,7 +174,19 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
 ## Helfer in tools/
 
 - `serve.py` – napchat auf dem eigenen Computer ausliefern, ohne
-  Internet; Tablets im selben Netz können es öffnen.
+  Internet; Tablets im selben Netz können es öffnen. Hört auf IPv4
+  und IPv6 (damit „localhost“ überall klappt), zeigt die Adresse für
+  diesen Computer und für Tablets, öffnet mit `--open` den Browser.
+  Beantwortet `/lan.json` mit der WLAN-Adresse: `js/util/lanAddress.js`
+  fragt nur, wenn die Seite auf localhost läuft, und `shareLink`
+  setzt diese Adresse dann in Setup-Links und QR-Codes ein.
+  Die Start-Dateien `start-napchat-windows.bat`, `…-mac.command` und
+  `…-linux.sh` im Hauptordner starten `serve.py --open`
+  (Doppelklick). `.gitattributes` hält Windows-Zeilenenden für die
+  `.bat`, auch im ZIP-Download von GitHub. Anleitung: Seite
+  „Herunterladen & lokal nutzen“ (`content/*/pages/local.md`).
+- `lan_address.py` – die WLAN-Adresse des Computers (für `serve.py`
+  und `proxy.py`).
 - `proxy.py` – optionaler lokaler Proxy, der den API-Schlüssel auf dem
   Laptop der Leitung hält. Gibt nur
   `POST /<raum>/v1/chat/completions` mit dem richtigen Raum-Code

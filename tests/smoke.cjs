@@ -7,7 +7,7 @@
 // It checks: start page with methods, footer jellyfish, phone
 // menu, the ready-made setup, the
 // creator (steps, building blocks, temperament, QR code, copy a
-// card), the avatar builder (tabs, scene), the chat with a pretend
+// card), the page "Download & run locally" (copy button), the avatar builder (tabs, scene), the chat with a pretend
 // AI (no network: the answer is made up here), mood as text, the
 // cat on the meadow, stop / help, x-ray view, evaluation, language
 // switch, the offline version – and that no errors show up in the
@@ -96,6 +96,14 @@ async function main() {
   check(await page.locator("#qr-dialog .qr-big svg").isVisible(),
     "the QR code shows big");
   await page.keyboard.press("Escape");
+  // Run locally (serve.py): the QR code leads to the Wi-Fi address.
+  const lan = await page.evaluate(async () =>
+    (await (await fetch("lan.json")).json()).address);
+  if (lan) {
+    await page.waitForFunction((a) => document.querySelector(
+      "[data-qr-note]").textContent.includes(a), lan);
+    check(true, `the QR code leads tablets to ${lan}`);
+  }
   await page.click('.creator-nav-step[data-step-go="cards"]');
   await page.click("[data-card-copy]");
   await page.waitForFunction(() => JSON.parse(localStorage.getItem(
@@ -113,6 +121,18 @@ async function main() {
     model: "llama3.2" };
   await page.evaluate((c) => localStorage.setItem("napchat.config",
     JSON.stringify(c)), config);
+
+  // 2c. Page "Download & run locally": footer link, copy button
+  await page.click('.footer-links a[href="#/page/local"]');
+  await page.waitForSelector(".code-box");
+  check((await page.locator('a[href$="main.zip"]').count()) > 0,
+    "the local page offers the ZIP download");
+  const copy = page.locator(".code-box", { hasText: "localhost:8000" })
+    .locator(".code-copy");
+  await copy.click();
+  await page.waitForFunction(() => [...document.querySelectorAll(
+    ".code-copy")].some((b) => b.textContent.includes("✓")));
+  check(true, "a code block can be copied");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);

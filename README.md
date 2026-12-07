@@ -28,9 +28,9 @@ With a focus on diversity and intersectional perspectives.
 | Creator | 5 steps: quick start, role card, 1–10 character cards with building blocks, temperament and preview, AI and settings (API key only here), share by file / link / QR poster |
 | Play | Avatar builder (fur, pattern, eyes, nose, 17 extras, moving backgrounds), chat with a local model / EU API / copy & paste, stop / help, x-ray view, optional timer |
 | Live cat | Its temperament shapes how it moves; it reacts to the group (purrs at "thanks", waves at "hello"); its mood as text ("😊 happy", can be switched off); after the chat it may move to the meadow in the footer |
-| Workshop room | Offline version (PWA, installable), `tools/proxy.py` keeps the API key on the facilitator's laptop, guide "Ollama in the school Wi-Fi" |
+| Workshop room | Download as ZIP with start files for Windows, macOS and Linux, offline version (PWA, installable), `tools/proxy.py` keeps the API key on the facilitator's laptop, guide "Ollama in the school Wi-Fi" |
 | Evaluation | A mirror, not a grade; A4 PDF with group name and water / energy estimate; save chat (Markdown) and avatar (SVG) |
-| Pages | About, Which AI?, Ollama in the school Wi-Fi, privacy, accessibility, credits |
+| Pages | About, Download & run locally, Which AI?, Ollama in the school Wi-Fi, privacy, accessibility, credits |
 | Quality | CI checks: line length, translations, JavaScript, offline file list, browser test of the main paths |
 
 ### Ideas for later
@@ -39,14 +39,20 @@ With a focus on diversity and intersectional perspectives.
 
 ## Run it locally
 
-No internet needed:
+👉 **[Download napchat as a ZIP](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)**,
+unpack it and double-click the start file:
+`start-napchat-windows.bat`, `start-napchat-mac.command` or
+`start-napchat-linux.sh`. Only needs Python 3. Or in a terminal:
 
 ```bash
-python3 tools/serve.py
+python3 tools/serve.py --open
 ```
 
-Then open <http://localhost:8000>. Tablets in the same network can open
-`http://<this-computer>:8000`.
+The window shows both addresses: <http://localhost:8000> for this
+computer and `http://<wi-fi-address>:8000` for tablets. Setup links
+and QR codes then use the Wi-Fi address by themselves. Guide for
+Windows, macOS and Linux: page "Download & run locally"
+(`content/en/pages/local.md`).
 
 ## How it is built
 

@@ -1,9 +1,11 @@
 import { escapeHtml } from "./escapeHtml.js";
+import { t } from "../i18n/t.js";
 
 /**
  * Read a code block between ``` lines.
  *
- * Used e.g. for system prompts that people copy.
+ * Used e.g. for system prompts and addresses that people copy, so
+ * every block gets a "Copy" button (see js/app/initCopyButtons.js).
  *
  * @param {string[]} lines - all lines
  * @param {number} start - index of the opening ```
@@ -17,6 +19,10 @@ export function takeFence(lines, start) {
     i += 1;
   }
   const body = escapeHtml(code.join("\n"));
-  const html = `<pre tabindex="0"><code>${body}</code></pre>`;
+  const html = `<div class="code-box">
+    <pre tabindex="0"><code>${body}</code></pre>
+    <button type="button" class="button button--ghost button--small
+      code-copy" data-action="copy-code">${t("code.copy")}</button>
+  </div>`;
   return { html, next: i + 1 };
 }

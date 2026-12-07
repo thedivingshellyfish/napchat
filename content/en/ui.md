@@ -35,6 +35,10 @@ How this file works:
 - footer.ethics: AI & ethics
 - footer.accessibility: Accessibility
 - footer.credits: Credits & licence
+- footer.local: Download & run locally
+- code.copy: Copy
+- code.copied: Copied ✓
+- code.copyFailed: Copying did not work – please select and copy by hand.
 - footer.source: Source code
 - footer.note: Made with care. No tracking, no ads.
 - footer.family: Part of the jellyqda family
@@ -169,6 +173,7 @@ How this file works:
 - creator.qrBig: Show big or print
 - creator.qrOk: Scan it with the camera app.
 - creator.qrFine: A lot of text, so a fine code ({n} × {n} squares). To scan, use "Show big" – best on a projector or printed.
+- creator.qrLan: It leads to this laptop's Wi-Fi address: {address}
 - creator.qrTooLong: Too much text for a QR code. Use the file or the link.
 - creator.qrStep1: Open the camera app on the tablet or phone.
 - creator.qrStep2: Point it at the code, from 20 to 50 cm away.

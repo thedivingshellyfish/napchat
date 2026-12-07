@@ -173,7 +173,19 @@ the one ready-made method.
 ## Helpers in tools/
 
 - `serve.py` – serve napchat from your own computer, without
-  internet; tablets in the same network can open it.
+  internet; tablets in the same network can open it. Listens on IPv4
+  and IPv6 (so "localhost" works everywhere), prints the address for
+  this computer and for tablets, opens the browser with `--open`.
+  Answers `/lan.json` with the Wi-Fi address: `js/util/lanAddress.js`
+  asks for it only when the page runs on localhost, and
+  `shareLink` then puts this address into setup links and QR codes.
+  The start files `start-napchat-windows.bat`, `…-mac.command` and
+  `…-linux.sh` in the root run `serve.py --open` (double-click).
+  `.gitattributes` keeps Windows line endings for the `.bat`, also
+  in GitHub's ZIP download. Guide: page "Download & run locally"
+  (`content/*/pages/local.md`).
+- `lan_address.py` – the computer's Wi-Fi address (for `serve.py`
+  and `proxy.py`).
 - `proxy.py` – optional local proxy that keeps the API key on the
   facilitator's laptop. Passes on `POST /<room>/v1/chat/completions`
   only, with the right room code (random at the start or from
