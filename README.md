@@ -66,7 +66,8 @@ content/en|de/      all texts (Markdown): ui.md, methods/, pages/
 js/                 one function per file, grouped by topic
 scss/  → css/       styles (css/main.css is built and committed)
 tools/              Python helpers: serve, build CSS, checks
-docs/en|de/         architecture, method review, accessibility
+docs/en|de/         architecture, method review, accessibility,
+                    test on real computers
 design/             source drawings (not loaded by the page)
 ```
 
