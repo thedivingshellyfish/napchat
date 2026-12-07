@@ -207,9 +207,18 @@
   }
 }
 
+// A pulse: the bell squeezes, then opens again (the push forward
+// happens in js/scene/startJelly.js). Uses `scale`, so it adds to
+// the floating `transform`.
+.meadow-jelly .is-pulsing {
+  animation: jelly-float 6s ease-in-out infinite,
+    jelly-pulse 0.9s ease-in-out;
+}
+
 // A little squish when it touches a cat.
-.meadow-jelly.is-booping .jelly-svg {
-  animation: jelly-boop 0.6s ease-out;
+.meadow-jelly .is-booping {
+  animation: jelly-float 6s ease-in-out infinite,
+    jelly-boop 0.6s ease-out;
 }
 
 @keyframes jelly-float {
@@ -219,9 +228,15 @@
   75% { transform: translateY(-3px) rotate(0deg) scale(1.04, 0.96); }
 }
 
+@keyframes jelly-pulse {
+  0%, 100% { scale: 1 1; }
+  35% { scale: 0.86 1.1; }
+  65% { scale: 1.06 0.94; }
+}
+
 @keyframes jelly-boop {
-  30% { transform: scale(1.18, 0.82); }
-  60% { transform: scale(0.92, 1.1); }
+  30% { scale: 1.18 0.82; }
+  60% { scale: 0.92 1.1; }
 }
 
 // At night it glows.

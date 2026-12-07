@@ -51,7 +51,8 @@ Nur ids aus `app/methods.js` und `app/pages.js` können geladen werden.
   `- schlüssel: Text`. `t("schlüssel")` liefert den Text in der aktuellen
   Sprache, sonst Englisch, sonst den Schlüssel.
 - **Lange Texte:** `content/<sprache>/methods/*.md` und `pages/*.md`, mit
-  einem kleinen Infoblock („Front Matter“) oben.
+  einem kleinen Infoblock („Front Matter“) oben. Methoden haben dazu
+  `teaser`, `icon` und `color` für die Galerie auf der Startseite.
 - Fehlt eine Übersetzung, erscheint der englische Text mit einem Hinweis.
 
 ## Sicherheit des Markdown-Renderers

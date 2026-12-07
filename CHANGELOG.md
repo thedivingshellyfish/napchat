@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Calmer start page:** a short welcome, three ways to start (on
+  phones as slim rows), then a gallery of colourful method cards to
+  swipe through – picture, title, one sentence, duration. The last
+  card leads to all methods. Four short workshop steps and one line
+  about privacy end the page.
+- **New page "Methods"** (`#/methods`) with all details: summary,
+  duration, age, group size and the ready-made setups. Methods carry
+  `teaser`, `icon` and `color` in their front matter for the
+  gallery.
+- **The jellyfish swims like a jellyfish:** in calm pulses – the
+  bell squeezes, it glides forward, slows down and sinks a little.
+  It follows the pointer slowly and leans into the way it swims.
 - **Jellyfish moved to the footer:** it no longer sits in the menu.
   It swims over the meadow, follows the pointer while it is in the
   footer (on phones: where you tap), and when it touches a cat, the

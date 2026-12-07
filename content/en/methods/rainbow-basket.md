@@ -1,6 +1,9 @@
 ---
 title: The Rainbow Basket
 summary: Half of the Purr AI has a fact sheet, the other half doesn't. Out come answers that sound very sure and are still wrong. Everyone experiences how false information (hallucinations) appears – using a queer topic.
+teaser: Sounding sure, still wrong: how false information appears.
+icon: 🌈
+color: sky
 duration: 30–45 minutes
 age: 10 and up
 group: 6–25 people

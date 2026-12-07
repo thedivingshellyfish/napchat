@@ -1,4 +1,5 @@
 import { viewHome } from "../views/viewHome.js";
+import { viewMethods } from "../views/viewMethods.js";
 import { viewMethod } from "../views/viewMethod.js";
 import { viewPage } from "../views/viewPage.js";
 import { viewNotFound } from "../views/viewNotFound.js";
@@ -17,6 +18,7 @@ import { viewPreset } from "../play/viewPreset.js";
 export async function pickView(route) {
   switch (route.view) {
     case "home": return viewHome();
+    case "methods": return viewMethods();
     case "method": return viewMethod(route.id);
     case "page": return viewPage(route.id);
     case "creator": return viewCreator();

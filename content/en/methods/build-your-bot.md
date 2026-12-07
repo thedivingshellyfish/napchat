@@ -1,6 +1,9 @@
 ---
 title: Build the perfect queer AI
 summary: First test four bots with strong characters, then write your own rules and build your own chatbot. In the end, passed criteria decide – not likeability.
+teaser: Test four bots, write your own rules, build your own chatbot.
+icon: 🛠️
+color: pink
 duration: 4.5 hours
 age: grade 8 and up (age 13+)
 group: 15–30 people in teams of 3–4

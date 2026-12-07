@@ -1,6 +1,9 @@
 ---
 title: Drei Näpfe
 summary: Dieselbe Frage, dreimal gespielt – nur der Napf der Schnurr-KI wechselt. So wird sichtbar, wie viel Macht eine unsichtbare Grundanweisung (System Prompt) über alle Antworten hat.
+teaser: Drei Näpfe, drei Regeln: Was eine unsichtbare Anweisung mit jeder Antwort macht.
+icon: 🥣
+color: mint
 duration: 30–45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen

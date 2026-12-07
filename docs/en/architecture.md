@@ -58,7 +58,8 @@ Only ids listed in `app/methods.js` and `app/pages.js` can be loaded.
   `t("key")` returns the text in the current language, falling back to
   English, then to the key.
 - **Long texts:** `content/<lang>/methods/*.md` and `pages/*.md`, with a
-  small info block ("front matter") at the top.
+  small info block ("front matter") at the top. Methods also have
+  `teaser`, `icon` and `color` for the gallery on the start page.
 - A missing translation shows the English text with a short note.
 
 ## Safety of the Markdown renderer
