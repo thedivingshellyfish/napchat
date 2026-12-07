@@ -6,6 +6,8 @@ import { t } from "../i18n/t.js";
  *
  * Used e.g. for system prompts and addresses that people copy, so
  * every block gets a "Copy" button (see js/app/initCopyButtons.js).
+ * "```terminal" shows what a window prints (e.g. the start window):
+ * a terminal look, nothing to copy.
  *
  * @param {string[]} lines - all lines
  * @param {number} start - index of the opening ```
@@ -19,6 +21,12 @@ export function takeFence(lines, start) {
     i += 1;
   }
   const body = escapeHtml(code.join("\n"));
+  if (/^```terminal/.test(lines[start])) {
+    const html = `<figure class="terminal"><figcaption
+      class="visually-hidden">${t("guide.terminal")}</figcaption>
+      <pre tabindex="0"><code>${body}</code></pre></figure>`;
+    return { html, next: i + 1 };
+  }
   const html = `<div class="code-box">
     <pre tabindex="0"><code>${body}</code></pre>
     <button type="button" class="button button--ghost button--small

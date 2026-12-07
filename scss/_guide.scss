@@ -1,0 +1,345 @@
+// ---------------------------------------------------------------
+// Step guides, window drawings, terminal, help cards.
+// Markdown: js/markdown/renderGuide(s).js, renderMock.js,
+// renderProblem.js, takeFence.js ("```terminal").
+// Behaviour: js/views/bindGuides.js.
+// ---------------------------------------------------------------
+
+// Tabs: Windows / macOS / Linux. Without JavaScript all guides show
+// one after another, so the tabs only appear once they work.
+.guide-tabs {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+
+  .guides--tabs & {
+    display: flex;
+  }
+
+  [role="tab"] {
+    min-height: 2.75rem;
+    padding: 0.45rem 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+}
+
+// One guide: a row of step cards, like the method gallery.
+.guide {
+  margin: 1rem 0 2rem;
+}
+
+.guide-title {
+  margin: 0 0 0.25rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.guide-status {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.guide-track {
+  margin: 0.5rem 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  border-radius: 1.5rem;
+}
+
+.prose .guide-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-card {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 1.5rem;
+
+  > h3 {
+    margin: 0 0 0.75rem 3.25rem;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.step-number {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+// Dots under the guide: big enough to tap (24 px, WCAG 2.5.8).
+.step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.step-dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: auto;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+
+  &[aria-current="step"]::before {
+    width: 1.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+}
+
+// A drawn window: "roughly what you will see" (not a screenshot).
+.mock-window {
+  max-width: 34rem;
+  margin: 1rem 0;
+  overflow: hidden;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 0.6rem 1.4rem -1rem rgba(31, 27, 46, 0.45);
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-weight: 700;
+}
+
+.mock-dots {
+  flex: none;
+  width: 2.2rem;
+  height: 0.6rem;
+  background:
+    radial-gradient(circle, var(--chip-text) 0.25rem, transparent 0.3rem)
+      0 0 / 0.75rem 0.6rem repeat-x;
+  opacity: 0.45;
+}
+
+.mock-body {
+  padding: 0.9rem 1rem 1rem;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+
+  p:has(.mock-button) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+}
+
+.mock-button {
+  display: inline-block;
+  padding: 0.2rem 0.85rem;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 0.45rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// The one to click: accent colour, a ring and a pointing hand.
+.mock-button--click {
+  position: relative;
+  margin-right: 0.6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem var(--chip-bg),
+    0 0 0 0.4rem var(--accent);
+}
+
+.mock-hand {
+  position: absolute;
+  right: -1rem;
+  bottom: -1.1rem;
+  font-size: 1.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .mock-hand {
+    animation: tap 1.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .guide-track {
+    transition: height 0.25s ease;
+  }
+}
+
+@keyframes tap {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-0.2rem, -0.25rem); }
+}
+
+// What a window prints, e.g. the start window (light on dark).
+.terminal {
+  max-width: 40rem;
+  margin: 1rem 0;
+  overflow: hidden;
+  background: #1f1b2e;
+  border-radius: var(--radius);
+
+  &::before {
+    content: "";
+    display: block;
+    height: 1.6rem;
+    background:
+      radial-gradient(circle, #ff8a80 0.3rem, transparent 0.35rem)
+        0.9rem 50% / 1.1rem 1.6rem no-repeat,
+      radial-gradient(circle, #ffd56b 0.3rem, transparent 0.35rem)
+        2rem 50% / 1.1rem 1.6rem no-repeat,
+      radial-gradient(circle, #8be28b 0.3rem, transparent 0.35rem)
+        3.1rem 50% / 1.1rem 1.6rem no-repeat,
+      #2d2842;
+  }
+
+  .prose & pre {
+    margin: 0;
+    padding: 0.8rem 1rem 1rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #f3f0fa;
+  }
+}
+
+// Help card for "If something is stuck": the symptom as title.
+.problem {
+  margin: 0.6rem 0;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+
+  &[open] {
+    border-color: var(--accent);
+  }
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "+";
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+  }
+
+  &[open] > summary::after {
+    content: "−";
+  }
+}
+
+.problem-body {
+  padding: 0 1rem 1rem;
+  border-top: 2px dashed var(--border);
+
+  > :last-child { margin-bottom: 0; }
+}
+
+@media print {
+  .guide-tabs,
+  .guide-head,
+  .step-dots,
+  .mock-hand {
+    display: none !important;
+  }
+
+  .guide[hidden] {
+    display: block !important;
+  }
+
+  .guide-track {
+    height: auto !important;
+    overflow: visible;
+  }
+
+  .prose .guide-list {
+    flex-direction: column;
+  }
+
+  .step-card {
+    break-inside: avoid;
+  }
+}

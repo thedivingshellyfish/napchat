@@ -6,12 +6,14 @@ import { takeList } from "./takeList.js";
 import { takeHeading } from "./takeHeading.js";
 import { takeParagraph } from "./takeParagraph.js";
 import { skipComment } from "./skipComment.js";
+import { takeContainer } from "./takeContainer.js";
 
 /**
  * Turn Markdown lines into HTML, block by block.
  *
  * Supports the small set napchat needs: headings, paragraphs, lists,
- * tables, quotes, code blocks, lines (---) and comments.
+ * tables, quotes, code blocks, lines (---) and comments – and a few
+ * containers (":::guide", ":::window" …, see takeContainer).
  *
  * @param {string[]} lines - Markdown lines
  * @param {object} ctx - shared context { headings, ids, label }
@@ -32,7 +34,9 @@ export function renderBlocks(lines, ctx) {
     if (/^(-{3,}|\*{3,})\s*$/.test(line)) {
       html += "<hr>"; i += 1; continue;
     }
-    if (/^```/.test(line)) part = takeFence(lines, i);
+    if (/^:::[\w-]/.test(line)) {
+      part = takeContainer(lines, i, renderBlocks, ctx);
+    } else if (/^```/.test(line)) part = takeFence(lines, i);
     else if (/^>/.test(line)) part = takeQuote(lines, i, renderBlocks, ctx);
     else if (isBlockStart(line, next) && /^\|/.test(line)) {
       part = takeTable(lines, i, ctx);
