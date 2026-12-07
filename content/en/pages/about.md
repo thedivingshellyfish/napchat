@@ -4,7 +4,7 @@ title: About napchat
 
 # About napchat
 
-napchat is a free, open tool for media education. It helps facilitators run playful workshops about chatbots and AI – with a focus on **diversity** and **queer-friendly perspectives**.
+napchat is a free, open tool for media education. It helps facilitators run playful workshops about chatbots and AI – with a focus on **diversity** and **intersectional perspectives**.
 
 The name: cats love naps, and napchat is about chats. The **h** in the logo is a little cat: its body is the stem, its tail is the arch. Shape and colours come from the jellyqda jellyfish.
 
