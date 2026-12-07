@@ -1,2 +1,7 @@
 # Windows start file: Windows line endings, also in the zip.
 *.bat text eol=crlf
+# Not in the download (napchat.zip and GitHub's "Download ZIP"):
+# only needed to develop napchat.
+/tests export-ignore
+/design export-ignore
+/.github export-ignore

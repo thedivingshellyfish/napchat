@@ -21,7 +21,6 @@ export function catAction(button, quiet = false) {
   const night = button.dataset.night === "true";
   const action = night ? "blink" : randomItem(DAY_ACTIONS);
   const body = button.querySelector(".cat-body");
-  const bubble = button.querySelector(".cat-bubble");
   const before = body.innerHTML;
   // Guests are the groups' own drawings: they keep their look.
   const swap = (action === "wave" || action === "blink") &&
@@ -30,7 +29,9 @@ export function catAction(button, quiet = false) {
     const pose = action === "wave" ? "wave" : "sit";
     body.innerHTML = drawCat({ pose, mood: "open" });
   }
-  bubble.textContent = t(`cat.say.${action}`);
+  // The speech bubble is drawn by CSS from data-say, so its short
+  // text is no part of the button's name (WCAG 2.5.3 Label in Name).
+  button.dataset.say = t(`cat.say.${action}`);
   button.classList.add("is-busy", `act-${action}`);
   if (!quiet) {
     announce(t("cat.did", {
@@ -39,7 +40,7 @@ export function catAction(button, quiet = false) {
   }
   window.setTimeout(() => {
     button.classList.remove("is-busy", `act-${action}`);
-    bubble.textContent = "";
+    delete button.dataset.say;
     if (swap) body.innerHTML = before;
   }, 1600);
 }

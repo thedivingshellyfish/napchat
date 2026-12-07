@@ -847,7 +847,8 @@ html:not(.motion-paused) .icon-play {
   transform-origin: bottom center;
 }
 
-.cat-bubble:not(:empty) {
+.cat-btn[data-say]::before {
+  content: attr(data-say);
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -1069,7 +1070,8 @@ html:not(.motion-paused) .icon-play {
   color: var(--text);
 }
 
-.footer-jelly::before {
+.footer-jelly::before,
+.footer-version::before {
   content: "· ";
 }
 

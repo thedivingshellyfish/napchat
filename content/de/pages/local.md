@@ -8,9 +8,11 @@ napchat läuft auch ohne Internet auf deinem Laptop. Dann bleibt alles im Raum: 
 
 ## 1. Herunterladen
 
-👉 **[napchat als ZIP herunterladen](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)** – etwa 0,5 MB, immer der neueste Stand.
+👉 **[napchat als ZIP herunterladen](https://github.com/thedivingshellyfish/napchat/releases/latest/download/napchat.zip)** – etwa 0,4 MB, die neueste geprüfte Version. Welche Version läuft, steht unten im Footer.
 
-Die ZIP-Datei entpacken (Windows: Rechtsklick → „Alle extrahieren“). Es entsteht der Ordner `napchat-main`. Für ein Update einfach wieder herunterladen: Setups und Einstellungen bleiben im Browser.
+Die ZIP-Datei entpacken (Windows: Rechtsklick → „Alle extrahieren“). Es entsteht der Ordner `napchat`. Für ein Update einfach wieder herunterladen: Setups und Einstellungen bleiben im Browser.
+
+Alle Versionen mit ihren Änderungen: [Releases auf GitHub](https://github.com/thedivingshellyfish/napchat/releases). Wer den allerneuesten, noch ungeprüften Stand ausprobieren will: [Entwicklungsstand als ZIP](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip) (Ordner `napchat-main`).
 
 ## 2. Python 3 (einmalig)
 
@@ -22,7 +24,7 @@ napchat braucht nur Python 3, um die Seite auszuliefern. Sonst muss nichts insta
 
 ## 3. Starten
 
-Im Ordner `napchat-main` doppelklicken auf:
+Im Ordner `napchat` doppelklicken auf:
 
 | System | Datei | Beim ersten Mal |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ Im Ordner `napchat-main` doppelklicken auf:
 
 Ein Fenster zeigt die Adressen, und der Browser öffnet napchat. **Das Fenster offen lassen**, solange ihr napchat nutzt. Schließen beendet napchat.
 
-Oder im Terminal, im Ordner `napchat-main` (Windows: `py` statt `python3`):
+Oder im Terminal, im Ordner `napchat` (Windows: `py` statt `python3`):
 
 ```text
 python3 tools/serve.py --open

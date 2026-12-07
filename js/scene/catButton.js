@@ -20,6 +20,5 @@ export function catButton(cat, night) {
     data-cat="${cat.name}" data-night="${night}"
     aria-label="${label}">
     <span class="cat-body">${drawCat({ pose, mood })}</span>
-    <span class="cat-bubble" aria-hidden="true"></span>
   </button>`;
 }

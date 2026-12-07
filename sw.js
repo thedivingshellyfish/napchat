@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "2e5b77a94a45";
+const VERSION = "d0ee625ddb8c";
 const FILES = [
   "./",
   "index.html",
@@ -63,6 +63,7 @@ const FILES = [
   "js/app/setups.js",
   "js/app/state.js",
   "js/app/updateExternalLinks.js",
+  "js/app/version.js",
   "js/avatar/avatarFile.js",
   "js/avatar/avatarParts.js",
   "js/avatar/avatarStudio.js",

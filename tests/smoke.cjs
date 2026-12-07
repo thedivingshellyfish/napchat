@@ -2,19 +2,31 @@
 // Smoke test: walks the main paths of napchat in a real browser.
 //
 //   python3 tools/serve.py &      (in another window)
-//   node tests/smoke.cjs          (needs: npm install playwright)
+//   node tests/smoke.cjs
+//   (needs: npm install --no-save playwright@1 axe-core@4)
 //
 // It checks: start page with methods, footer jellyfish, phone
 // menu, the ready-made setup, the
 // creator (steps, building blocks, temperament, QR code, copy a
-// card, test the AI connection), the page "Download & run locally" (copy button), the avatar builder (tabs, scene), the chat with a pretend
+// card, test the AI connection), the page "Download & run locally"
+// (copy button, ZIP of the latest release), the version in the
+// footer, the avatar builder (tabs, scene), the chat with a pretend
 // AI (no network: the answer is made up here), mood as text, the
 // cat on the meadow, stop / help, x-ray view, evaluation, language
 // switch, the offline version – and that no errors show up in the
-// browser console. Exit code 1 if anything fails.
+// browser console.
+// Accessibility: axe-core checks the main pages against WCAG 2.2 A
+// and AA, in the day and the night look. axe runs only here in the
+// test; the page itself never loads it.
+// Exit code 1 if anything fails.
 // Optional: BASE=http://localhost:8000/ SHOTS=folder node tests/...
 // ---------------------------------------------------------------
 const { chromium } = require("playwright");
+
+const AXE = require.resolve("axe-core/axe.min.js");
+const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+/** Everything axe found, e.g. "chat (dark): color-contrast – .x". */
+const barriers = [];
 
 const BASE = process.env.BASE || "http://localhost:8000/";
 const SHOTS = process.env.SHOTS || "";
@@ -24,6 +36,31 @@ const ANSWER = "Wie schön, dass du da bist! Was magst du am liebsten?";
 function check(ok, what) {
   if (!ok) throw new Error(`FAILED: ${what}`);
   console.log(`ok – ${what}`);
+}
+
+/**
+ * Check the page as it is now with axe, in the day and night look,
+ * and note every barrier. Ends in the day look.
+ */
+async function a11y(page, name) {
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate((look) => {
+      if (document.documentElement.dataset.theme !== look) {
+        document.getElementById("theme-toggle").click();
+      }
+    }, theme);
+    // Let colour transitions end before contrast is measured.
+    await page.waitForTimeout(400);
+    if (!(await page.evaluate(() => Boolean(window.axe)))) {
+      await page.addScriptTag({ path: AXE });
+    }
+    const result = await page.evaluate((tags) =>
+      window.axe.run(document, { runOnly: tags }), WCAG);
+    for (const v of result.violations) {
+      const where = v.nodes.map((n) => n.target.join(" ")).join(", ");
+      barriers.push(`${name} (${theme}): ${v.id} – ${where}`);
+    }
+  }
 }
 
 /** The pretend AI: answers every chat request at once. */
@@ -66,6 +103,7 @@ async function main() {
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");
+  await a11y(page, "start page");
   check(await page.locator(".site-footer #meadow-jelly").count() === 1,
     "the jellyfish swims in the footer");
   // Phone: one "Menu" button opens the menu, Escape closes it.
@@ -86,6 +124,10 @@ async function main() {
     JSON.parse(localStorage.getItem("napchat.config")));
   check(config.cards.length === 3, "setup loads three cards");
   check(config.method === "purr-bowls", "the setup keeps its method");
+  for (const step of ["start", "role", "cards", "ai", "share"]) {
+    await page.click(`.creator-nav-step[data-step-go="${step}"]`);
+    await a11y(page, `creator, step ${step}`);
+  }
 
   // 2b. Creator: steps, building blocks, copy a card, short QR link
   await page.click('.creator-nav-step[data-step-go="cards"]');
@@ -149,14 +191,18 @@ async function main() {
   // 2c. Page "Download & run locally": footer link, copy button
   await page.click('.footer-links a[href="#/page/local"]');
   await page.waitForSelector(".code-box");
-  check((await page.locator('a[href$="main.zip"]').count()) > 0,
-    "the local page offers the ZIP download");
+  check((await page.locator(
+    'a[href$="/releases/latest/download/napchat.zip"]').count()) > 0,
+    "the local page offers the ZIP of the latest release");
+  check(/^napchat \d+\.\d+\.\d+$/.test(
+    await page.textContent("#app-version")), "the footer shows the version");
   const copy = page.locator(".code-box", { hasText: "localhost:8000" })
     .locator(".code-copy");
   await copy.click();
   await page.waitForFunction(() => [...document.querySelectorAll(
     ".code-copy")].some((b) => b.textContent.includes("✓")));
   check(true, "a code block can be copied");
+  await a11y(page, "page Download & run locally");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);
@@ -172,6 +218,7 @@ async function main() {
   check(await page.evaluate(() => document.activeElement.id) ===
     "tab-moves", "arrow keys move between tabs");
   await shot("2-avatar");
+  await a11y(page, "avatar builder");
   await page.click('[data-step="chat"]');
 
   // 4. Chat with the pretend AI
@@ -188,6 +235,7 @@ async function main() {
   await page.click('[data-chat="meadow"]');
   check(await page.locator(".site-footer .cat-btn--guest").count() > 0,
     "the group's cat moves to the meadow");
+  await a11y(page, "chat");
 
   // 5. Stop / help
   await page.click('[data-chat="help"]');
@@ -210,6 +258,10 @@ async function main() {
   check(await page.locator(".report .bar-list, .report .xray").count() >
     0, "evaluation shows");
   await shot("4-report");
+  await a11y(page, "evaluation");
+  await page.goto(`${BASE}#/methods`);
+  await page.waitForSelector(".method-card, .gallery-card");
+  await a11y(page, "methods");
 
   // 8. Language switch
   await page.click('[data-lang="en"]');
@@ -230,6 +282,9 @@ async function main() {
   check(true, "napchat opens without network (offline version)");
   await offline.close();
 
+  check(barriers.length === 0, "no accessibility barriers found (axe," +
+    ` WCAG 2.2 AA, day and night)${barriers.map((b) => `\n  ${b}`)
+      .join("")}`);
   check(errors.length === 0, `no console errors ${errors.join(" | ")}`);
   await browser.close();
 }

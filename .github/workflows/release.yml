@@ -1,0 +1,41 @@
+# Builds napchat.zip and publishes a GitHub release for a version tag.
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# The download page links to releases/latest/download/napchat.zip,
+# so people always get the latest checked release, not every push.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag, version and CHANGELOG match
+        run: python3 tools/prepare_release.py "$GITHUB_REF_NAME"
+      - name: Quick checks
+        run: |
+          python3 tools/check_lines.py
+          python3 tools/check_i18n.py
+          python3 -m unittest discover -s tests
+      # Without tests, design drafts and CI files (export-ignore in
+      # .gitattributes); folder name in the ZIP: napchat
+      - name: Build napchat.zip
+        run: git archive --format=zip --prefix=napchat/ -o napchat.zip HEAD
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" napchat.zip \
+            --title "napchat ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md

@@ -2,7 +2,21 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased
+## 1.0.0 – rounds 4 to 16: creator, live cat, workshop room
+
+- **Releases:** the download page and the README link to
+  `releases/latest/download/napchat.zip`, the latest checked
+  version. A tag `v…` builds it (`.github/workflows/release.yml`,
+  checked by `tools/prepare_release.py`); the ZIP leaves out tests,
+  design drafts and CI files. The footer shows the version
+  (`js/app/version.js`). How to release: CONTRIBUTING.md.
+- **Accessibility check in the CI:** the smoke test runs axe-core
+  (WCAG 2.2 A and AA) on the main pages – start, methods, creator
+  (all five steps), download page, avatar builder, chat, evaluation –
+  in the day and the night look.
+- **Fix (WCAG 2.5.3 Label in Name):** the speech bubble of the
+  meadow cats ("meow!") is drawn by CSS, so its text no longer mixes
+  with the cat button's name.
 
 - **"Test the connection"** in the creator, step 4: checks the
   address, asks the server for its models and sends one tiny chat.

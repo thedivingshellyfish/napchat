@@ -32,7 +32,7 @@ Perspektiven.
 | Workshop-Raum | Download als ZIP mit Start-Dateien für Windows, macOS und Linux, Offline-Version (PWA, installierbar), `tools/proxy.py` hält den API-Schlüssel auf dem Laptop der Leitung, Anleitung „Ollama im Schul-WLAN“ |
 | Auswertung | Spiegel statt Note, A4-PDF mit Gruppenname und Wasser-/Strom-Schätzung; Chat (Markdown) und Avatar (SVG) speichern |
 | Seiten | Über, Herunterladen & lokal nutzen, Welche KI?, Ollama im Schul-WLAN, Datenschutz, Barrierefreiheit, Credits |
-| Qualität | Prüfungen in der CI: Zeilenlänge, Übersetzungen, JavaScript, Offline-Dateiliste, Browser-Test der Hauptwege |
+| Qualität | Prüfungen in der CI: Barrierefreiheit (axe, WCAG 2.2 AA, Tag und Nacht), Zeilenlänge, Übersetzungen, JavaScript, Offline-Dateiliste, Browser-Test der Hauptwege |
 
 ### Ideen für später
 
@@ -40,7 +40,8 @@ Perspektiven.
 
 ## Lokal starten
 
-👉 **[napchat als ZIP herunterladen](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)**,
+👉 **[napchat als ZIP herunterladen](https://github.com/thedivingshellyfish/napchat/releases/latest/download/napchat.zip)**
+(neueste geprüfte Version, siehe [Releases](https://github.com/thedivingshellyfish/napchat/releases)),
 entpacken und die Start-Datei doppelklicken:
 `start-napchat-windows.bat`, `start-napchat-mac.command` oder
 `start-napchat-linux.sh`. Braucht nur Python 3. Oder im Terminal:
