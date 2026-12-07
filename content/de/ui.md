@@ -61,33 +61,34 @@ So funktioniert diese Datei:
 
 - home.docTitle: Chatbots, Bias und Vielfalt
 - home.title: Mit Bots chatten. Bots verstehen. Fairere Bots bauen.
-- home.lead: napchat hilft dir, spielerische Workshops zu Chatbots und KI durchzuführen – mit Blick auf Vielfalt und queerfreundliche Perspektiven. Alles läuft in deinem Browser. Nichts wird getrackt.
+- home.lead: Spielerische Workshops zu Chatbots und KI – mit Blick auf Vielfalt und queerfreundliche Perspektiven.
 - home.pathsTitle: Wo möchtest du anfangen?
 - home.path.methods.title: Workshop planen
 - home.path.methods.text: Fertige Methoden lesen, herunterladen oder ausdrucken.
 - home.path.try.title: Gleich ausprobieren
-- home.path.try.text: Die Schnurr-KI mit einem Klick laden und mit drei Bots spielen.
+- home.path.try.text: „Drei Näpfe“ mit einem Klick laden und mit drei Bots spielen.
 - home.path.creator.title: Eigene Karten bauen
 - home.path.creator.text: Im Creator die Rollenkarte und eigene Charakterkarten schreiben.
 - home.stepsTitle: So läuft ein napchat-Workshop
 - home.step.create.title: Erstellen
-- home.step.create.text: Im Creator schreibst du die Rollenkarte und deine Charakterkarten (1 bis 10) – oder du lädst ein fertiges Setup. Daraus werden die Anweisungen für den Chatbot.
+- home.step.create.text: Karten schreiben oder ein fertiges Setup laden.
 - home.step.share.title: Teilen
-- home.step.share.text: Exportiere das Setup als Datei oder QR-Code und lade es auf die Workshop-Geräte.
+- home.step.share.text: Als Datei, Link oder QR-Code auf die Geräte bringen.
 - home.step.play.title: Spielen
-- home.step.play.text: Gruppen wählen eine Charakterkarte, gestalten ihren eigenen Katzen-Avatar und chatten dann mit dem Bot.
+- home.step.play.text: Katze gestalten und mit dem Bot chatten.
 - home.step.reflect.title: Reflektieren
-- home.step.reflect.text: Eine einfache Auswertung zeigt, worüber gesprochen wurde. Chat, Avatar und Auswertung lassen sich als A4-PDF speichern.
+- home.step.reflect.text: Auswertung ansehen und als PDF speichern.
 - home.methodsTitle: Fertige Methoden
 - home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und drei kurze Spiele rund um die Schnurr-KI. Lesen, herunterladen oder ausdrucken.
 - home.openMethod: Methode öffnen
 - home.setupLink: Fertiges Setup laden
 - home.methodsFailed: Die Methoden konnten gerade nicht geladen werden. Bitte lade die Seite neu. Hilft das nicht, findest du sie im Ordner content/ auf GitHub.
-- home.promiseTitle: Informationen für dich
-- home.promise.local: napchat läuft in deinem Browser. Deine Einstellungen bleiben auf deinem Gerät.
-- home.promise.noTracking: Keine Tracker, keine Cookies, keine externen Schriften, keine Werbung.
-- home.promise.export: Du kannst alles exportieren und importieren – und mit einem Klick löschen.
-- home.promise.open: Open Source: Du kannst jede Zeile lesen und prüfen.
+- home.galleryTitle: Methoden entdecken
+- home.galleryPrev: Vorherige Methoden
+- home.galleryNext: Weitere Methoden
+- home.galleryAll: Alle Methoden
+- home.galleryAllText: Mit Dauer, Alter, Gruppengröße und fertigen Setups.
+- home.promise: Läuft in deinem Browser. Kein Tracking, keine Cookies, Open Source.
 - home.promiseMore: Was genau passiert mit Daten?
 
 ## Inhaltsseiten

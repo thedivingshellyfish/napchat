@@ -1,6 +1,9 @@
 ---
 title: Three Bowls
 summary: The same question, played three times – only the Purr AI's bowl changes. This shows how much power an invisible basic instruction (system prompt) has over every answer.
+teaser: Three bowls, three rules: what an invisible instruction does to every answer.
+icon: 🥣
+color: mint
 duration: 30–45 minutes
 age: 10 and up
 group: 6–25 people

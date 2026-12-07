@@ -1,6 +1,9 @@
 ---
 title: The Purr AI
 summary: A cat story to play along. The group becomes the chatbot of Purrington itself – word by word. Everyone feels why language models often "think" heteronormatively. The base game for "Three Bowls" and "The Rainbow Basket".
+teaser: The group becomes the chatbot itself – word by word.
+icon: 🐾
+color: lavender
 duration: 45 minutes
 age: 10 and up
 group: 6–25 people

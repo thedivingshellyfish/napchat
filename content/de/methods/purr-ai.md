@@ -1,6 +1,9 @@
 ---
 title: Die Schnurr-KI
 summary: Eine Katzengeschichte zum Mitspielen. Die Gruppe wird selbst zum Chatbot von Schnurrhausen – Wort für Wort. So wird spürbar, warum Sprachmodelle oft heteronormativ „denken“. Das Grundspiel für „Drei Näpfe“ und „Der Regenbogenkorb“.
+teaser: Die Gruppe wird selbst zum Chatbot – Wort für Wort.
+icon: 🐾
+color: lavender
 duration: 45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen

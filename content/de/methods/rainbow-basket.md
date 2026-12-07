@@ -1,6 +1,9 @@
 ---
 title: Der Regenbogenkorb
 summary: Die halbe Schnurr-KI hat ein Faktenblatt, die andere Hälfte nicht. Heraus kommen Antworten, die sehr sicher klingen und trotzdem falsch sind. So wird erfahrbar, wie Falschinformationen (Halluzinationen) entstehen – an einem queeren Thema.
+teaser: Sicher klingen, trotzdem falsch: wie Falschinformationen entstehen.
+icon: 🌈
+color: sky
 duration: 30–45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen

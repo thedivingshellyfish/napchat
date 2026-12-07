@@ -61,33 +61,34 @@ How this file works:
 
 - home.docTitle: Chatbots, bias and diversity
 - home.title: Chat with bots. Understand bots. Build fairer bots.
-- home.lead: napchat helps you run playful workshops about chatbots and AI – with a focus on diversity and queer-friendly perspectives. Everything runs in your browser. Nothing is tracked.
+- home.lead: Playful workshops about chatbots and AI – with a focus on diversity and queer-friendly perspectives.
 - home.pathsTitle: Where do you want to start?
 - home.path.methods.title: Plan a workshop
 - home.path.methods.text: Read, download or print ready-made methods.
 - home.path.try.title: Try it now
-- home.path.try.text: Load the Purr AI with one click and play with three bots.
+- home.path.try.text: Load "Three Bowls" with one click and play with three bots.
 - home.path.creator.title: Build your own cards
 - home.path.creator.text: Write the role card and your own character cards in the creator.
 - home.stepsTitle: How a napchat workshop works
 - home.step.create.title: Create
-- home.step.create.text: In the creator you write the role card and your character cards (1 to 10) – or you load a ready-made setup. They become the instructions for the chatbot.
+- home.step.create.text: Write cards or load a ready-made setup.
 - home.step.share.title: Share
-- home.step.share.text: Export the setup as a file or QR code and load it on the workshop devices.
+- home.step.share.text: Bring it to the devices as a file, link or QR code.
 - home.step.play.title: Play
-- home.step.play.text: Groups pick a character card, design their own cat avatar and then chat with the bot.
+- home.step.play.text: Design a cat and chat with the bot.
 - home.step.reflect.title: Reflect
-- home.step.reflect.text: A simple evaluation shows what the chat was about. Save chat, avatar and evaluation as an A4 PDF.
+- home.step.reflect.text: Look at the evaluation and save it as a PDF.
 - home.methodsTitle: Ready-made methods
 - home.methodsLead: Methods you can use right away: a workshop day and three short games around the Purr AI. Read, download or print them.
 - home.openMethod: Open method
 - home.setupLink: Load the ready-made setup
 - home.methodsFailed: The methods could not be loaded right now. Please reload the page. If that does not help, you find them in the content/ folder on GitHub.
-- home.promiseTitle: Information for you
-- home.promise.local: napchat runs in your browser. Your settings stay on your device.
-- home.promise.noTracking: No trackers, no cookies, no external fonts, no ads.
-- home.promise.export: You can export and import everything – and delete it with one click.
-- home.promise.open: Open source: you can read and check every line.
+- home.galleryTitle: Discover methods
+- home.galleryPrev: Previous methods
+- home.galleryNext: More methods
+- home.galleryAll: All methods
+- home.galleryAllText: With duration, age, group size and ready-made setups.
+- home.promise: Runs in your browser. No tracking, no cookies, open source.
 - home.promiseMore: What exactly happens with data?
 
 ## Content pages

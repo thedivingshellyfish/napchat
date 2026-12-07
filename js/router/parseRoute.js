@@ -3,7 +3,7 @@
  *
  * Examples:
  *   ""                         → { view: "home" }
- *   "#/methods"                → { view: "home", section: "methods" }
+ *   "#/methods"                → { view: "methods" }
  *   "#/method/build-your-bot"    → { view: "method", id: "build-your-bot" }
  *   "#/method/x/schedule"      → … plus section: "schedule"
  *   "#/page/privacy"           → { view: "page", id: "privacy" }
@@ -19,7 +19,7 @@ export function parseRoute(hash) {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const [first, id, section] = parts.map(safeDecode);
   if (!first) return { view: "home" };
-  if (first === "methods") return { view: "home", section: "methods" };
+  if (first === "methods") return { view: "methods" };
   if (first === "method" && id) return { view: "method", id, section };
   if (first === "page" && id) return { view: "page", id, section };
   if (first === "creator") return { view: "creator" };

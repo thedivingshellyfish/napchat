@@ -1,39 +1,33 @@
 import { t } from "../i18n/t.js";
-import { METHODS } from "../app/methods.js";
-import { loadMarkdown } from "../markdown/loadMarkdown.js";
-import { methodCard } from "./methodCard.js";
+import { loadMethods } from "./loadMethods.js";
+import { methodGallery } from "./methodGallery.js";
+import { bindGallery } from "./bindGallery.js";
 import { pathCard } from "./pathCard.js";
 
 /** The four steps of a napchat workshop, shown on the start page. */
 const STEPS = ["create", "share", "play", "reflect"];
 
 /**
- * The start page, in the order people need it:
+ * The start page – short on purpose, so nobody is overwhelmed:
  * 1. welcome and three ways to start (plan, try now, build),
- * 2. the ready-made methods,
- * 3. how a workshop works,
- * 4. the privacy note.
+ * 2. a gallery of method cards to swipe through (details are on
+ *    the method pages and on "Methods"),
+ * 3. a workshop in four short steps,
+ * 4. one line about privacy.
  *
- * @returns {Promise<{title: string, html: string}>}
+ * @returns {Promise<{title: string, html: string, bind: Function}>}
  */
 export async function viewHome() {
-  const files = await Promise.all(
-    METHODS.map((id) => loadMarkdown(`methods/${id}`)));
-  const cards = METHODS.map((id, i) =>
-    files[i] ? methodCard(id, files[i].meta) : "").join("");
-  // If no method could be loaded, say so instead of an empty list.
-  const list = cards
-    ? `<ul class="cards">${cards}</ul>`
+  const methods = await loadMethods();
+  const gallery = methods.length ? methodGallery(methods)
     : `<p class="note" role="status">${t("home.methodsFailed")}</p>`;
   const paths = pathCard("methods", "#/methods", "📖")
     + pathCard("try", "#/preset/purr-ai", "🐾")
     + pathCard("creator", "#/creator", "✏️");
-  const steps = STEPS.map((s, i) => `<li class="step">
+  const steps = STEPS.map((s, i) => `<li>
       <span class="step-nr" aria-hidden="true">${i + 1}</span>
-      <h3>${t(`home.step.${s}.title`)}</h3>
-      <p>${t(`home.step.${s}.text`)}</p></li>`).join("");
-  const promises = ["local", "noTracking", "export", "open"]
-    .map((p) => `<li>${t(`home.promise.${p}`)}</li>`).join("");
+      <span><strong>${t(`home.step.${s}.title`)}</strong>
+      ${t(`home.step.${s}.text`)}</span></li>`).join("");
   const html = `
     <section class="hero" aria-labelledby="page-title">
       <h1 id="page-title" tabindex="-1">${t("home.title")}</h1>
@@ -41,19 +35,13 @@ export async function viewHome() {
       <h2 id="paths-title" class="paths-title">${t("home.pathsTitle")}</h2>
       <ul class="paths" aria-labelledby="paths-title">${paths}</ul>
     </section>
-    <section id="methods" aria-labelledby="methods-title">
-      <h2 id="methods-title" tabindex="-1">${t("home.methodsTitle")}</h2>
-      <p>${t("home.methodsLead")}</p>
-      ${list}
-    </section>
-    <section aria-labelledby="steps-title">
+    ${gallery}
+    <section class="flow-section" aria-labelledby="steps-title">
       <h2 id="steps-title">${t("home.stepsTitle")}</h2>
-      <ol class="steps">${steps}</ol>
+      <ol class="flow">${steps}</ol>
     </section>
-    <section class="promise" aria-labelledby="promise-title">
-      <h2 id="promise-title">${t("home.promiseTitle")}</h2>
-      <ul class="promise-list">${promises}</ul>
-      <p><a href="#/page/privacy">${t("home.promiseMore")}</a></p>
-    </section>`;
-  return { title: t("home.docTitle"), html };
+    <p class="promise-line"><span aria-hidden="true">🔒</span>
+      ${t("home.promise")}
+      <a href="#/page/privacy">${t("home.promiseMore")}</a></p>`;
+  return { title: t("home.docTitle"), html, bind: bindGallery };
 }

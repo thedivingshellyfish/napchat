@@ -1,6 +1,9 @@
 ---
 title: Die perfekte Queer-KI selbst bauen
 summary: Erst vier Bots mit starkem Charakter testen, dann selbst Regeln schreiben und einen eigenen Chatbot bauen. Am Ende entscheiden bestandene Kriterien – nicht Sympathie.
+teaser: Vier Bots testen, eigene Regeln schreiben, einen eigenen Chatbot bauen.
+icon: 🛠️
+color: pink
 duration: 4,5 Stunden
 age: ab Klasse 8
 group: 15–30 Personen in Teams à 3–4
