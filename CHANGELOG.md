@@ -2,7 +2,7 @@
 
 All notable changes are listed here. Newest first.
 
-## Unreleased – rounds 17 and 18: local guide, word-by-word answers
+## 1.1.0 – rounds 17 and 18: local guide, word-by-word answers
 
 ### Round 18: answers word by word
 
