@@ -209,7 +209,9 @@ the one ready-made method.
   (`scss/_report.scss`), optionally with the chat.
 - `content/<lang>/setups/<id>.json` – ready-made setups (role card,
   character cards, settings), listed in `app/setups.js`. They are
-  normal napchat config files, checked by `validateConfig`.
+  normal napchat config files, checked by `validateConfig`. A setup
+  is named like its method (e.g. `purr-bowls`): that method's card
+  then offers it. Old names keep working (`SETUP_ALIASES`).
 
 ## Helpers in tools/
 

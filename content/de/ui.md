@@ -147,7 +147,7 @@ So funktioniert diese Datei:
 - creator.quick.importText: Ein gespeichertes Setup weiterbearbeiten
 - creator.quick.new: Leer neu anfangen
 - creator.quick.newText: Alle Felder leeren, eine leere Karte
-- setup.purr-ai: Drei Näpfe (Schnurr-KI, 3 Karten)
+- setup.purr-bowls: Drei Näpfe (Schnurr-KI, 3 Karten)
 - creator.confirmNew: Leer neu anfangen? Das aktuelle Setup wird ersetzt. Speichere es vorher als Datei, wenn du es noch brauchst.
 - creator.newDone: Leeres Setup – los geht’s.
 - creator.copyCard: Karte kopieren

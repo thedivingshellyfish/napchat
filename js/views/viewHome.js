@@ -22,7 +22,7 @@ export async function viewHome() {
   const gallery = methods.length ? methodGallery(methods)
     : `<p class="note" role="status">${t("home.methodsFailed")}</p>`;
   const paths = pathCard("methods", "#/methods", "📖")
-    + pathCard("try", "#/preset/purr-ai", "🐾")
+    + pathCard("try", "#/preset/purr-bowls", "🐾")
     + pathCard("creator", "#/creator", "✏️");
   const steps = STEPS.map((s, i) => `<li>
       <span class="step-nr" aria-hidden="true">${i + 1}</span>

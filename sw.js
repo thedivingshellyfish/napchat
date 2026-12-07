@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "0453ea06f66b";
+const VERSION = "e0f9fe1339a1";
 const FILES = [
   "./",
   "index.html",
@@ -34,7 +34,7 @@ const FILES = [
   "content/de/pages/local.md",
   "content/de/pages/privacy.md",
   "content/de/pages/school-network.md",
-  "content/de/setups/purr-ai.json",
+  "content/de/setups/purr-bowls.json",
   "content/de/ui.md",
   "content/en/methods/build-your-bot.md",
   "content/en/methods/purr-ai.md",
@@ -47,7 +47,7 @@ const FILES = [
   "content/en/pages/local.md",
   "content/en/pages/privacy.md",
   "content/en/pages/school-network.md",
-  "content/en/setups/purr-ai.json",
+  "content/en/setups/purr-bowls.json",
   "content/en/ui.md",
   "js/app/earlyStart.js",
   "js/app/initCopyButtons.js",

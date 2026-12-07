@@ -126,7 +126,7 @@ Die Namensschilder kommen ab. Die Leitung sagt: „Wir verlassen Schnurrhausen. 
 
 ## Mit napchat weiterspielen
 
-1. **[Fertiges Setup „Drei Näpfe“ laden](#/preset/purr-ai)** – es bringt die Rollenkarte Pixel (Pronomen dey/dem) und die drei Näpfe A, B und C als Charakterkarten mit. Im Creator dann nur noch die KI wählen.
+1. **[Fertiges Setup „Drei Näpfe“ laden](#/preset/purr-bowls)** – es bringt die Rollenkarte Pixel (Pronomen dey/dem) und die drei Näpfe A, B und C als Charakterkarten mit. Im Creator dann nur noch die KI wählen.
 2. Die Gruppen gestalten für jede Karte eine Katze im **Avatar-Baukasten** und stellen der echten KI dieselbe Frage.
 3. Mit dem **Röntgenblick** im Chat sehen alle, was im Napf liegt. Gemeinsam vergleichen: Wo hat sich die echte KI an den Napf gehalten, wo nicht?
 

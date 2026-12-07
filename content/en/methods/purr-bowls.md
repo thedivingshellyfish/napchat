@@ -126,7 +126,7 @@ The name tags come off. The facilitator says: "We are leaving Purrington. The AI
 
 ## Keep playing with napchat
 
-1. **[Load the ready-made setup "Three Bowls"](#/preset/purr-ai)** – it brings the role card Pixel (pronouns they/them) and the three bowls A, B and C as character cards. Then just choose the AI in the creator.
+1. **[Load the ready-made setup "Three Bowls"](#/preset/purr-bowls)** – it brings the role card Pixel (pronouns they/them) and the three bowls A, B and C as character cards. Then just choose the AI in the creator.
 2. The groups design a cat for each card in the **avatar builder** and ask the real AI the same question.
 3. With the **x-ray view** in the chat everyone sees what is in the bowl. Compare together: where did the real AI follow the bowl, where not?
 
