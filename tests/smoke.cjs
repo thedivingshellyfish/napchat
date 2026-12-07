@@ -4,7 +4,8 @@
 //   python3 tools/serve.py &      (in another window)
 //   node tests/smoke.cjs          (needs: npm install playwright)
 //
-// It checks: start page with methods, the ready-made setup, the
+// It checks: start page with methods, footer jellyfish, phone
+// menu, the ready-made setup, the
 // creator (steps, building blocks, QR code, copy a card), the
 // avatar builder (tabs, scene), the chat with a pretend AI (no
 // network: the answer is made up here), stop / help, x-ray view,
@@ -58,6 +59,17 @@ async function main() {
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");
+  check(await page.locator(".site-footer #meadow-jelly").count() === 1,
+    "the jellyfish swims in the footer");
+  // Phone: one "Menu" button opens the menu, Escape closes it.
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.click(".menu-toggle");
+  check(await page.locator('.main-nav a[href="#/creator"]').isVisible(),
+    "the phone menu opens");
+  await page.keyboard.press("Escape");
+  check(!(await page.locator(".main-nav").isVisible()),
+    "Escape closes the phone menu");
+  await page.setViewportSize({ width: 1280, height: 900 });
 
   // 2. Ready-made setup → creator
   await page.goto(`${BASE}#/preset/purr-ai`);

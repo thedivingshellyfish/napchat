@@ -22,10 +22,10 @@ So funktioniert diese Datei:
 - nav.creator: Creator
 - nav.play: Spielen
 - nav.about: Über napchat
+- nav.menu: Menü
 - lang.label: Sprache
 - theme.toggle: Nachtmodus (die Katze schläft)
 - motion.toggle: Animationen pausieren
-- sky.jellyLink: jellyqda – das Zuhause der leuchtenden Qualle
 
 ## Fußzeile
 

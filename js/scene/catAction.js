@@ -13,8 +13,10 @@ const DAY_ACTIONS = ["jump", "spin", "meow", "wiggle", "wave"];
  * say "mrrp?" and fall asleep again. Screen readers hear what happens.
  *
  * @param {HTMLButtonElement} button - the clicked cat button
+ * @param {boolean} [quiet] - no screen reader message (when the
+ *   decorative jellyfish starts the trick, see startJelly)
  */
-export function catAction(button) {
+export function catAction(button, quiet = false) {
   if (button.classList.contains("is-busy")) return;
   const night = button.dataset.night === "true";
   const action = night ? "blink" : randomItem(DAY_ACTIONS);
@@ -27,9 +29,11 @@ export function catAction(button) {
   }
   bubble.textContent = t(`cat.say.${action}`);
   button.classList.add("is-busy", `act-${action}`);
-  announce(t("cat.did", {
-    name: button.dataset.cat, action: t(`cat.act.${action}`),
-  }));
+  if (!quiet) {
+    announce(t("cat.did", {
+      name: button.dataset.cat, action: t(`cat.act.${action}`),
+    }));
+  }
   window.setTimeout(() => {
     button.classList.remove("is-busy", `act-${action}`);
     bubble.textContent = "";

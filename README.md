@@ -19,7 +19,7 @@ With a focus on diversity and queer-friendly perspectives.
 
 | Part | Status |
 | --- | --- |
-| Start page, day/night look, meadow cats, sky with jellyfish | ✅ ready |
+| Start page, day/night look, meadow cats, meadow jellyfish that plays with the cats | ✅ ready |
 | Ready-made methods: workshop day, "The Purr AI", "Three Bowls", "The Rainbow Basket" | ✅ ready |
 | Pages: about, privacy, accessibility, credits | ✅ ready |
 | Creator in 5 steps (quick start, role card, 1–10 cards with building blocks and preview, AI, share by file / link / QR poster) | ✅ ready |

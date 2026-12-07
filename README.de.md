@@ -20,7 +20,7 @@ Perspektiven.
 
 | Teil | Stand |
 | --- | --- |
-| Startseite, Tag/Nacht-Look, Wiesen-Katzen, Himmel mit Qualle | ✅ fertig |
+| Startseite, Tag/Nacht-Look, Wiesen-Katzen, Wiesen-Qualle, die mit den Katzen spielt | ✅ fertig |
 | Fertige Methoden: Workshop-Tag, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ | ✅ fertig |
 | Seiten: Über, Datenschutz, Barrierefreiheit, Credits | ✅ fertig |
 | Creator in 5 Schritten (Schnellstart, Rollenkarte, 1–10 Karten mit Bausteinen und Vorschau, KI, Teilen per Datei / Link / QR-Aushang) | ✅ fertig |
