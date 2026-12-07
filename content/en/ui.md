@@ -234,6 +234,12 @@ How this file works:
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
 - creator.aiTest: Test the connection
+- find.wifi: 🦙 Ollama runs on this laptop – the tablets in the Wi-Fi can reach it, too. Models: {models}
+- find.here: 🦙 Ollama runs on this laptop, but only for itself: tablets cannot reach it like this. Models: {models}
+- find.noModel: 🦙 Ollama runs on this laptop, but has no model yet. Load one in the terminal: ollama pull llama3.2 – then reload the page.
+- find.wifiLink: How to open Ollama for the Wi-Fi
+- find.use: Use Ollama
+- find.done: Done: Ollama at {url}, model {model}. Check it with "Test the connection".
 - test.running: Testing the connection … Local models take a little longer the first time.
 - test.ok: ✓ The AI answers: "{answer}"
 - test.noaddress: Please enter the address of the AI first.
