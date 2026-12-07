@@ -29,9 +29,9 @@ Perspektiven.
 | Creator | 5 Schritte: Schnellstart, Rollenkarte, 1–10 Charakterkarten mit Bausteinen, Temperament und Vorschau, KI und Einstellungen (API-Schlüssel nur hier), Teilen per Datei / Link / QR-Aushang |
 | Spielen | Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, bewegte Hintergründe), Chat mit lokalem Modell / EU-API / Copy & Paste, Stopp / Hilfe, Röntgenblick, optionaler Timer |
 | Lebendige Katze | Ihr Temperament prägt, wie sie sich bewegt; sie reagiert auf die Gruppe (schnurrt bei „Danke“, winkt bei „Hallo“); Stimmung als Text („😊 Fröhlich“, abschaltbar); nach dem Chat darf sie auf die Wiese im Footer umziehen |
-| Workshop-Raum | Offline-Version (PWA, installierbar), `tools/proxy.py` hält den API-Schlüssel auf dem Laptop der Leitung, Anleitung „Ollama im Schul-WLAN“ |
+| Workshop-Raum | Download als ZIP mit Start-Dateien für Windows, macOS und Linux, Offline-Version (PWA, installierbar), `tools/proxy.py` hält den API-Schlüssel auf dem Laptop der Leitung, Anleitung „Ollama im Schul-WLAN“ |
 | Auswertung | Spiegel statt Note, A4-PDF mit Gruppenname und Wasser-/Strom-Schätzung; Chat (Markdown) und Avatar (SVG) speichern |
-| Seiten | Über, Welche KI?, Ollama im Schul-WLAN, Datenschutz, Barrierefreiheit, Credits |
+| Seiten | Über, Herunterladen & lokal nutzen, Welche KI?, Ollama im Schul-WLAN, Datenschutz, Barrierefreiheit, Credits |
 | Qualität | Prüfungen in der CI: Zeilenlänge, Übersetzungen, JavaScript, Offline-Dateiliste, Browser-Test der Hauptwege |
 
 ### Ideen für später
@@ -40,14 +40,20 @@ Perspektiven.
 
 ## Lokal starten
 
-Ohne Internet:
+👉 **[napchat als ZIP herunterladen](https://github.com/thedivingshellyfish/napchat/archive/refs/heads/main.zip)**,
+entpacken und die Start-Datei doppelklicken:
+`start-napchat-windows.bat`, `start-napchat-mac.command` oder
+`start-napchat-linux.sh`. Braucht nur Python 3. Oder im Terminal:
 
 ```bash
-python3 tools/serve.py
+python3 tools/serve.py --open
 ```
 
-Dann <http://localhost:8000> öffnen. Tablets im selben Netz öffnen
-`http://<dieser-computer>:8000`.
+Das Fenster zeigt beide Adressen: <http://localhost:8000> für diesen
+Computer und `http://<WLAN-Adresse>:8000` für Tablets. Setup-Links
+und QR-Codes nutzen dann von selbst die WLAN-Adresse. Anleitung für
+Windows, macOS und Linux: Seite „Herunterladen & lokal nutzen“
+(`content/de/pages/local.md`).
 
 ## Wie es gebaut ist
 

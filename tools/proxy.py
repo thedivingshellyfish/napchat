@@ -46,12 +46,13 @@ import hmac
 import os
 import re
 import secrets
-import socket
 import sys
 import threading
 import time
 import urllib.error
 import urllib.request
+
+from lan_address import lan_address
 
 MAX_BODY = 64 * 1024
 PER_DEVICE = 10
@@ -216,20 +217,6 @@ def make_handler(upstream, key, room, device, total, count):
     return Handler
 
 
-def lan_address():
-    """This laptop's address in the local network, or a placeholder.
-
-    Opening a UDP socket sends nothing; it only asks the computer
-    which network card it would use.
-    """
-    try:
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
-            probe.connect(("10.255.255.255", 1))
-            return probe.getsockname()[0]
-    except OSError:
-        return "<this-laptop>"
-
-
 def read_room():
     """The room code from NAPCHAT_ROOM, or a new random one."""
     room = os.environ.get("NAPCHAT_ROOM", "").strip().lower()
@@ -258,7 +245,7 @@ def main():
     print(f"napchat proxy → {upstream}")
     print(f"Room code: {room}")
     print("In the creator, step 4: AI 'napchat proxy', address")
-    print(f"    http://{lan_address()}:{port}/{room}/v1")
+    print(f"    http://{lan_address() or '<this-laptop>'}:{port}/{room}/v1")
     print("Stop: Ctrl+C")
     try:
         server.serve_forever()

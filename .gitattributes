@@ -1,0 +1,2 @@
+# Windows start file: Windows line endings, also in the zip.
+*.bat text eol=crlf

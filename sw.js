@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "189869a827e8";
+const VERSION = "2902cc055db7";
 const FILES = [
   "./",
   "index.html",
@@ -31,6 +31,7 @@ const FILES = [
   "content/de/pages/accessibility.md",
   "content/de/pages/ai-guide.md",
   "content/de/pages/credits.md",
+  "content/de/pages/local.md",
   "content/de/pages/privacy.md",
   "content/de/pages/school-network.md",
   "content/de/setups/purr-ai.json",
@@ -43,11 +44,13 @@ const FILES = [
   "content/en/pages/accessibility.md",
   "content/en/pages/ai-guide.md",
   "content/en/pages/credits.md",
+  "content/en/pages/local.md",
   "content/en/pages/privacy.md",
   "content/en/pages/school-network.md",
   "content/en/setups/purr-ai.json",
   "content/en/ui.md",
   "js/app/earlyStart.js",
+  "js/app/initCopyButtons.js",
   "js/app/initMenu.js",
   "js/app/initOffline.js",
   "js/app/initPrintButtons.js",
@@ -265,6 +268,7 @@ const FILES = [
   "js/util/downloadFile.js",
   "js/util/fetchText.js",
   "js/util/inkFor.js",
+  "js/util/lanAddress.js",
   "js/util/pickFrom.js",
   "js/util/qrSvg.js",
   "js/util/randomItem.js",

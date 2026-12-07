@@ -43,6 +43,20 @@
     font-size: 0.95em;
   }
 
+  // Code block with its "Copy" button below, on the right.
+  .code-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    margin: 1rem 0;
+
+    pre {
+      align-self: stretch;
+      margin: 0;
+    }
+  }
+
   li.task {
     list-style: none;
     margin-left: -1.2rem;

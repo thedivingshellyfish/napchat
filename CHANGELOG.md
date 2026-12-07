@@ -4,6 +4,21 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased
 
+- **Download & run locally:** new page (footer link) with the ZIP
+  download from GitHub, start files to double-click for Windows,
+  macOS and Linux (`start-napchat-*.bat/.command/.sh`), Python
+  install hints, firewall tips and the addresses to copy.
+- **`tools/serve.py`** listens on IPv4 and IPv6 (so `localhost`
+  works on every system), prints the address for this computer and
+  for tablets, explains a busy port, and opens the browser with
+  `--open`.
+- **Links and QR codes made on the laptop work on tablets:** when
+  napchat runs on `localhost`, the setup link and the QR code use the
+  laptop's Wi-Fi address (`serve.py` gives it in `lan.json`); the
+  note under the QR code names it.
+- **"Copy" button under every code block** (addresses, bot
+  instructions in the methods); hidden when printing.
+
 - **Proxy with room code:** `tools/proxy.py` makes a short room code
   at the start (or takes `NAPCHAT_ROOM`) and only passes on chats
   whose address carries it, e.g. `http://<laptop>:8787/katze-7k3m/v1`.

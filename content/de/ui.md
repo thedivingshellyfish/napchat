@@ -35,6 +35,10 @@ So funktioniert diese Datei:
 - footer.ethics: KI & Ethik
 - footer.accessibility: Barrierefreiheit
 - footer.credits: Credits & Lizenz
+- footer.local: Herunterladen & lokal nutzen
+- code.copy: Kopieren
+- code.copied: Kopiert ✓
+- code.copyFailed: Kopieren ging nicht – bitte markieren und von Hand kopieren.
 - footer.source: Quellcode
 - footer.note: Mit Sorgfalt gemacht. Kein Tracking, keine Werbung.
 - footer.family: Teil der jellyqda-Familie
@@ -169,6 +173,7 @@ So funktioniert diese Datei:
 - creator.qrBig: Groß zeigen oder drucken
 - creator.qrOk: Mit der Kamera-App scannen.
 - creator.qrFine: Viel Text, darum ein feiner Code ({n} × {n} Punkte). Zum Scannen „Groß zeigen“ nutzen – am besten am Beamer oder gedruckt.
+- creator.qrLan: Er führt zur WLAN-Adresse dieses Laptops: {address}
 - creator.qrTooLong: Zu viel Text für einen QR-Code. Nutze die Datei oder den Link.
 - creator.qrStep1: Kamera-App am Tablet oder Handy öffnen.
 - creator.qrStep2: Auf den Code richten, aus 20 bis 50 cm Abstand.

@@ -11,4 +11,5 @@ export const PAGES = [
   "credits",
   "ai-guide",
   "school-network",
+  "local",
 ];

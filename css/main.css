@@ -3631,6 +3631,19 @@ fieldset.field {
   font-size: 0.95em;
 }
 
+.prose .code-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.prose .code-box pre {
+  align-self: stretch;
+  margin: 0;
+}
+
 .prose li.task {
   list-style: none;
   margin-left: -1.2rem;
@@ -3781,6 +3794,7 @@ th {
 .meadow,
 .skip-link,
 .side-actions,
+.code-copy,
 .crumb,
 .menu-toggle {
     display: none !important;

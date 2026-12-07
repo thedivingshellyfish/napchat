@@ -26,8 +26,8 @@ Ein KI-Modell läuft auf **einem Laptop der Leitung**. Die Tablets der Gruppen c
    - Windows (PowerShell): `$env:OLLAMA_HOST="0.0.0.0"; $env:OLLAMA_ORIGINS="*"; ollama serve`
 
    Läuft Ollama schon als App im Hintergrund, die App vorher beenden.
-2. **napchat starten:** im napchat-Ordner `python3 tools/serve.py`.
-3. **Adresse des Laptops finden:** macOS: Systemeinstellungen → WLAN → Details. Windows: `ipconfig`. Linux: `hostname -I`. Zum Beispiel `192.168.0.23`.
+2. **napchat starten:** Start-Datei im napchat-Ordner doppelklicken oder `python3 tools/serve.py` – siehe [Herunterladen & lokal nutzen](#/page/local).
+3. **Adresse des Laptops:** zeigt das Startfenster unter „Tablets in the same Wi-Fi“, zum Beispiel `http://192.168.0.23:8000`.
 4. **Im Creator, Schritt 4:** KI „Ollama“, Adresse `http://192.168.0.23:11434/v1` (eure Adresse einsetzen), Modell `llama3.2`.
 5. **Tablets:** im Browser `http://192.168.0.23:8000` öffnen und das Setup laden – per Datei, Link oder QR-Code.
 
