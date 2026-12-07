@@ -23,8 +23,8 @@ import { renderMessage } from "./renderMessage.js";
 import { chatMarkdown } from "./chatMarkdown.js";
 
 /**
- * Make the built-in chat of card i work: send, show the answer, let
- * the avatar react; save chat and avatar; clear.
+ * Make the built-in chat of card i work: send, show the answer word
+ * by word, let the avatar react; save chat and avatar; clear.
  * The avatar is alive: it looks at the text box while you type,
  * reacts to what the group writes (thanks, hello, a question),
  * thinks while the AI answers and shows the mood of the answer.
@@ -92,17 +92,44 @@ export function bindChat(i, card, config, names) {
     input.value = "";
     thinking.hidden = false;
     cat.think(true);
+    // The answer appears word by word in its own bubble. The log is
+    // "busy" meanwhile, so screen readers read it once, when done.
+    const growing = { item: null, frame: 0, text: "" };
+    const grow = (soFar) => {
+      growing.text = soFar;
+      if (!growing.item) {
+        thinking.hidden = true;
+        log.setAttribute("aria-busy", "true");
+        add({ role: "assistant", text: "" });
+        growing.item = log.firstElementChild.lastElementChild;
+      }
+      // At most one redraw per screen frame.
+      growing.frame ||= requestAnimationFrame(() => {
+        growing.frame = 0;
+        const near = log.scrollHeight - log.scrollTop -
+          log.clientHeight < 80;
+        growing.item.querySelector(".msg-text").textContent =
+          growing.text;
+        // Follow the text, unless someone scrolled up to read.
+        if (near) log.scrollTop = log.scrollHeight;
+      });
+    };
     try {
       const answer = await sendChat({ baseUrl: config.ai.baseUrl,
         model: config.ai.model, key: getApiKey(),
-        system: buildSystemPrompt(card, config), messages });
+        system: buildSystemPrompt(card, config), messages,
+        onText: grow });
       const reply = { role: "assistant", text: answer,
         mood: guessMood(answer) };
       saveChat(i, [...messages, reply]);
+      cancelAnimationFrame(growing.frame);
+      growing.item?.remove();
       add(reply);
       react(reply.mood);
     } catch (error) {
       // Take the message back, so it can simply be sent again.
+      cancelAnimationFrame(growing.frame);
+      growing.item?.remove();
       saveChat(i, messages.slice(0, -1));
       log.firstElementChild.lastElementChild?.remove();
       input.value = text;
@@ -112,6 +139,7 @@ export function bindChat(i, card, config, names) {
         config.ai.preset === "proxy" ? "authProxy" : error.message;
       showStatus(t(`chat.error.${code}`));
     }
+    log.removeAttribute("aria-busy");
     thinking.hidden = true;
     cat.think(false);
     busy = false;

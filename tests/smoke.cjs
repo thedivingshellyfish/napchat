@@ -10,12 +10,12 @@
 // creator (steps, building blocks, temperament, QR code, copy a
 // card, test the AI connection), the page "Download & run locally"
 // (copy button, ZIP of the latest release, step-by-step guides,
-// problem cards), the version in the
-// footer, the avatar builder (tabs, scene), the chat with a pretend
-// AI (no network: the answer is made up here), mood as text, the
-// cat on the meadow, stop / help, x-ray view, evaluation, language
-// switch, the offline version – and that no errors show up in the
-// browser console.
+// problem cards), the version in the footer, the avatar builder
+// (tabs, scene), the chat with a pretend AI (no network: the answer
+// is made up here, word by word), mood as text, the cat on the
+// meadow, stop / help, x-ray view, evaluation, language switch,
+// the offline version – and that no errors show up in the browser
+// console.
 // Accessibility: axe-core checks the main pages against WCAG 2.2 A
 // and AA, in the day and the night look. axe runs only here in the
 // test; the page itself never loads it.
@@ -64,12 +64,22 @@ async function a11y(page, name) {
   }
 }
 
-/** The pretend AI: answers every chat request at once. */
+/**
+ * The pretend AI: answers every chat request at once – word by word
+ * (as a stream, in pieces) when napchat asks for that.
+ */
 async function fakeAi(route) {
   const cors = { "access-control-allow-origin": "*",
     "access-control-allow-headers": "*" };
   if (route.request().method() === "OPTIONS") {
     return route.fulfill({ status: 204, headers: cors });
+  }
+  if (route.request().postDataJSON()?.stream) {
+    const pieces = ANSWER.match(/\S+\s*/g).map((word) => "data: " +
+      JSON.stringify({ choices: [{ delta: { content: word } }] }));
+    return route.fulfill({ status: 200, headers: cors,
+      contentType: "text/event-stream",
+      body: [...pieces, "data: [DONE]"].join("\n\n") + "\n\n" });
   }
   return route.fulfill({ status: 200, headers: cors,
     contentType: "application/json",
@@ -245,6 +255,11 @@ async function main() {
   await page.waitForSelector(".msg--bot");
   check((await page.locator(".msg--bot").last().textContent())
     .includes("Wie schön"), "the bot answers");
+  await page.waitForFunction(() => !document.getElementById("chat-log")
+    .hasAttribute("aria-busy"));
+  check((await page.locator(".msg--bot").last().textContent())
+    .includes(ANSWER) && await page.locator(".msg--bot").count() === 1,
+  "the answer, word by word, ends as one whole message");
   check((await page.textContent("#mood-text")).trim().length > 2,
     "the cat's mood shows as text");
   await page.uncheck("#mood-toggle");

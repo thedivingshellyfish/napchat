@@ -29,6 +29,8 @@ local network.
 
 Safety, kept simple:
 - Only POST <room>/v1/chat/completions is passed on, nothing else.
+  Answers that come word by word ("stream") are passed on piece by
+  piece, as they arrive.
 - Requests are at most 64 KB.
 - At most 10 requests per minute from one device and 30 per minute
   in total, so one busy group cannot block the others and the costs
@@ -202,6 +204,9 @@ def make_handler(upstream, key, room, device, total, count):
             try:
                 with urllib.request.urlopen(request, timeout=WAIT) as reply:
                     count.add(True)
+                    kind = reply.headers.get("Content-Type", "")
+                    if kind.startswith("text/event-stream"):
+                        return self.stream(reply)
                     self.send(reply.status, reply.read())
             except urllib.error.HTTPError as error:
                 # Pass the status on (401, 404, 429 …): napchat
@@ -210,6 +215,26 @@ def make_handler(upstream, key, room, device, total, count):
                 self.refuse(error.code, b'{"error":"provider"}')
             except (urllib.error.URLError, TimeoutError):
                 self.refuse(502, b'{"error":"no answer"}')
+
+        def stream(self, reply):
+            """Pass a word-by-word answer on, piece by piece.
+
+            No length is known in advance: the answer ends when the
+            connection closes (HTTP/1.0, as this server speaks).
+            """
+            self.send_response(reply.status)
+            for name, value in CORS.items():
+                self.send_header(name, value)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            try:
+                while piece := reply.read1(4096):
+                    self.wfile.write(piece)
+                    self.wfile.flush()
+            except (OSError, TimeoutError):
+                # Provider or device went away: just stop.
+                pass
 
         def log_message(self, format, *args):
             """No access log: chats stay private."""

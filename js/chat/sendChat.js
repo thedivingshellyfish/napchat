@@ -1,9 +1,18 @@
-/** Longest wait for an answer: slow local models get 90 seconds. */
+import { readStream } from "./readStream.js";
+
+/**
+ * Longest wait for an answer: slow local models get 90 seconds.
+ * With word-by-word answers: the longest pause between two pieces.
+ */
 const WAIT_MS = 90_000;
 
 /**
  * Send the chat to an AI that speaks the OpenAI-compatible format
  * (POST <address>/chat/completions) and return its answer.
+ *
+ * With `onText`, the answer is asked for word by word ("stream") and
+ * `onText` gets the text so far while it grows. An AI that cannot
+ * stream simply sends it all at once – that works, too.
  *
  * Errors are thrown as Error with a short code in `message`:
  * "noaddress", "network", "timeout", "auth", "model", "limit",
@@ -15,36 +24,65 @@ const WAIT_MS = 90_000;
  * @param {string} request.key - API key ("" for local models)
  * @param {string} request.system - the bot instruction
  * @param {object[]} request.messages - [{ role, text }]
+ * @param {(text: string) => void} [request.onText] - text so far
  * @returns {Promise<string>} the bot's answer
  */
 export async function sendChat({ baseUrl, model, key, system,
-  messages }) {
+  messages, onText }) {
   if (!baseUrl) throw new Error("noaddress");
   const headers = { "Content-Type": "application/json" };
   if (key) headers.Authorization = `Bearer ${key}`;
   const body = JSON.stringify({
-    model, temperature: 0.7, stream: false,
+    model, temperature: 0.7, stream: Boolean(onText),
     messages: [{ role: "system", content: system },
       ...messages.map((m) => ({ role: m.role, content: m.text }))],
   });
-  let response;
-  try {
-    response = await fetch(`${baseUrl.replace(/\/+$/, "")}` +
-      "/chat/completions", { method: "POST", headers, body,
-      signal: AbortSignal.timeout(WAIT_MS) });
-  } catch (error) {
+  // Give up after WAIT_MS of silence; every piece restarts the clock.
+  const stop = new AbortController();
+  let timer = 0;
+  const alive = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => stop.abort(new DOMException("slow",
+      "TimeoutError")), WAIT_MS);
+  };
+  const silent = (error) => {
     // No answer in time: say so, instead of waiting forever.
-    throw new Error(error?.name === "TimeoutError" ? "timeout"
-      : "network");
+    throw new Error(stop.signal.aborted ||
+      error?.name === "TimeoutError" ? "timeout" : "network");
+  };
+  alive();
+  try {
+    let response;
+    try {
+      response = await fetch(`${baseUrl.replace(/\/+$/, "")}` +
+        "/chat/completions", { method: "POST", headers, body,
+        signal: stop.signal });
+    } catch (error) {
+      silent(error);
+    }
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("auth");
+    }
+    if (response.status === 404) throw new Error("model");
+    if (response.status === 429) throw new Error("limit");
+    if (!response.ok) throw new Error("server");
+    let text;
+    const kind = response.headers.get("Content-Type") || "";
+    // Some servers stream even when not asked: read that, too.
+    if (kind.includes("text/event-stream")) {
+      text = await readStream(response, onText || (() => {}), alive)
+        .catch((error) =>
+          error.message === "server" ? Promise.reject(error)
+            : silent(error));
+    } else {
+      const data = await response.json().catch(() => null);
+      text = data?.choices?.[0]?.message?.content;
+    }
+    if (typeof text !== "string" || !text.trim()) {
+      throw new Error("empty");
+    }
+    return text.trim();
+  } finally {
+    clearTimeout(timer);
   }
-  if (response.status === 401 || response.status === 403) {
-    throw new Error("auth");
-  }
-  if (response.status === 404) throw new Error("model");
-  if (response.status === 429) throw new Error("limit");
-  if (!response.ok) throw new Error("server");
-  const data = await response.json().catch(() => null);
-  const text = data?.choices?.[0]?.message?.content;
-  if (typeof text !== "string" || !text.trim()) throw new Error("empty");
-  return text.trim();
 }
