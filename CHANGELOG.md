@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Fix: word-by-word answers with "\r\n" line ends
+
+- Some AI servers end the lines of a word-by-word answer with
+  "\r\n" (e.g. llama-cpp-python, and other servers built on
+  sse-starlette). napchat read no text at all from them and said the
+  answer was empty. Now "\n", "\r\n" and "\r" all work, as the
+  standard for these answers (server-sent events) allows.
+- The last line of an answer counts even without a line end (before,
+  its words were lost).
+- Smoke test: answers with every line end.
+
 ### Fix: a setup file asks before it replaces the saved setup
 
 - "Load setup file" in the creator replaced the saved setup at once.
