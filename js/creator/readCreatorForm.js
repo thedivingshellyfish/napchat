@@ -33,6 +33,7 @@ export function readCreatorForm(form, current) {
       evaluation: data.has("c-evaluation"),
       groupName: data.has("c-groupname"),
       support: get("c-support"),
+      plain: data.has("c-plain"),
     },
     ai: {
       preset: get("c-ai-preset"),

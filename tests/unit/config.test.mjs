@@ -57,6 +57,14 @@ test("validateConfig rounds the temperature to one decimal", () => {
     .ai.temperature, 0.7);
 });
 
+test("validateConfig: plain language is on unless switched off", () => {
+  assert.equal(validateConfig({}).settings.plain, true);
+  assert.equal(validateConfig({ settings: { plain: "no" } })
+    .settings.plain, true);
+  assert.equal(validateConfig({ settings: { plain: false } })
+    .settings.plain, false);
+});
+
 test("validateConfig allows at most MAX_CARDS cards", () => {
   const cards = Array.from({ length: MAX_CARDS + 5 }, () => ({}));
   assert.equal(validateConfig({ cards }).cards.length, MAX_CARDS);

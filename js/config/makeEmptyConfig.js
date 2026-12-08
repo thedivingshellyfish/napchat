@@ -17,7 +17,7 @@ export function makeEmptyConfig() {
     cards: [makeEmptyCard(0)],
     settings: {
       timer: false, minutes: 5, evaluation: true, groupName: false,
-      support: "",
+      support: "", plain: true,
     },
     ai: { preset: "copy", baseUrl: "", model: "", temperature: 0.7 },
     look: { background: "meadow", image: "" },

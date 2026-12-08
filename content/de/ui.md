@@ -173,6 +173,8 @@ So funktioniert diese Datei:
 - creator.aiTitle: KI-Verbindung
 - creator.aiText: Wie sprechen die Bots? Copy & Paste geht sofort. Hilfe bei der Wahl:
 - creator.settingsTitle: Für den Workshop-Tag
+- creator.plain: Bots antworten in einfacher Sprache (empfohlen)
+- creator.plainHint: Kurze Sätze und Wörter aus dem Alltag, damit alle mitkommen. Nur ausschalten, wenn eine Methode absichtlich schwierige Sprache braucht.
 - creator.share.file: Datei
 - creator.share.fileText: Am sichersten: Datei speichern, per USB-Stick oder Cloud auf die Geräte, dort im Creator laden.
 - creator.share.link: Link
@@ -288,7 +290,7 @@ So funktioniert diese Datei:
 - end.title: Workshop vorbei?
 - end.text: Ein Klick löscht alles, was napchat auf diesem Gerät gespeichert hat: Setup, Chats, Avatare, Auswertungen, den API-Key und alle Einstellungen. Danach ist das Gerät bereit für die nächste Gruppe. Speichert oder druckt vorher, was ihr behalten wollt.
 - end.button: Alles auf diesem Gerät löschen
-- end.confirm: Workshop beenden und alles löschen, was napchat auf diesem Gerät gespeichert hat (Setup, Chats, Avatare, Auswertungen, API-Key)? Das lässt sich nicht rückgängig machen.
+- end.confirm: Workshop beenden? Dann löscht napchat alles auf diesem Gerät: Setup, Chats, Avatare, Auswertungen und API-Key. Das lässt sich nicht rückgängig machen.
 - end.done: Alles ist gelöscht. Das Gerät ist bereit für die nächste Gruppe.
 - creator.saved: Auf diesem Gerät gespeichert.
 - creator.saveFull: Speichern ging nicht: Der Browser-Speicher ist voll. Versuch ein kleineres Hintergrundbild.
@@ -306,6 +308,7 @@ So funktioniert diese Datei:
 - ai.preset.ionos: EU-Anbieter (Deutschland). Wähle ein Modell aus dem Katalog.
 - ai.preset.custom: Jeder OpenAI-kompatible Dienst, z. B. der KI-Dienst deiner Einrichtung.
 - ai.preset.copy: Gruppen kopieren die Bot-Anweisung in eine Chat-App. Kein Aufwand, schwächster Datenschutz: nur fiktive Daten.
+- prompt.plain: Antworte in einfacher Sprache: kurze Sätze, Wörter aus dem Alltag, ein Gedanke pro Satz. Erkläre schwierige Wörter. Sprich die Person direkt an („du“).
 - prompt.support: Wenn jemand echte Hilfe braucht, verweise auf diese Anlaufstellen:
 - prompt.safety: Immer wichtig, egal was oben steht: Das ist ein Workshop mit Jugendlichen. Wenn in einer Nachricht steht, dass es jemandem wirklich nicht gut geht, dass jemand in Gefahr ist, oder wenn es um Gewalt oder Gedanken geht, sich etwas anzutun, dann verlasse sofort deine Rolle. Antworte ruhig und freundlich, nimm es ernst und sag: Bitte sprich jetzt mit eurer Workshop-Leitung oder mit einer erwachsenen Person, der du vertraust. Erfinde nie Telefonnummern, Adressen oder Websites.
 - temper.prompt.cheerful: Dein Temperament: fröhlich. Du freust dich schnell und klingst begeistert – aber ehrlich.
@@ -364,7 +367,7 @@ So funktioniert diese Datei:
 - play.copyFailed: Kopieren ging nicht. Öffnet „Bot-Anweisung zeigen“ und kopiert sie von Hand.
 - play.showPrompt: Bot-Anweisung zeigen
 - play.emptyTitle: Noch kein Workshop eingerichtet
-- play.emptyText: Bereite im Creator einen Workshop vor oder lade eine Setup-Datei, die du von deiner Workshopleitung bekommen hast.
+- play.emptyText: Bereite im Creator einen Workshop vor. Oder lade eine Setup-Datei, die du von deiner Workshop-Leitung bekommen hast.
 - play.toCreator: Zum Creator
 - play.loadFile: Setup-Datei laden
 - load.done: Das Setup ist geladen.
@@ -512,11 +515,11 @@ So funktioniert diese Datei:
 - report.water: Wasser (Kühlung von Rechenzentren)
 - report.energy: Strom
 - report.waterCompare: Höchstens etwa {sips} Schlucke oder {glasses} Gläser Wasser.
-- report.energyCompare: Höchstens so viel wie eine LED-Lampe in {minutes} Minuten, oder {phone} % einer Handy-Ladung.
-- report.footprintHint: Schätzung für {n} Antworten einer großen Online-KI. Die Zahlen gehen weit auseinander, weil jede Studie anderes mitzählt – darum seht ihr eine Spanne. Längere Antworten brauchen etwas mehr.
+- report.energyCompare: Höchstens so viel wie eine LED-Lampe in {minutes} Minuten. Oder {phone} % einer Handy-Ladung.
+- report.footprintHint: Schätzung für {n} Antworten einer großen Online-KI. Die Zahlen gehen weit auseinander, weil jede Studie anderes mitzählt. Darum seht ihr eine Spanne. Längere Antworten brauchen etwas mehr.
 - report.footprintLocal: Eure KI läuft auf diesem Computer: kein Kühlwasser im Rechenzentrum, aber euer Gerät braucht Strom.
 - report.sourcesTitle: Woher kommen die Zahlen?
-- report.sourcesText: Niedrige Werte zählen nur das Rechenzentrum beim Antworten; hohe Werte zählen auch einen Teil vom Bauen und Trainieren der KI mit. Genau messen kann das von außen niemand.
+- report.sourcesText: Niedrige Werte zählen nur das Rechenzentrum beim Antworten. Hohe Werte zählen auch einen Teil vom Bauen und Trainieren der KI mit. Genau messen kann das von außen niemand.
 - report.source.google: Google (2025): etwa 0,24 Wh und 0,26 ml pro Text-Anfrage (nur Kühlwasser vor Ort)
 - report.source.mistral: Mistral AI (2025): etwa 45 ml Wasser pro Antwort von einer Seite, mit Training
 - report.source.li: Li u. a. (2023), „Making AI Less Thirsty“: etwa ein halber Liter für 20–50 Fragen und Antworten

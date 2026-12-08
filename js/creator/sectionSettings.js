@@ -4,8 +4,9 @@ import { fieldText } from "./fieldText.js";
 
 /**
  * Settings for the workshop day (part of the step "AI & settings"):
- * evaluation, group name, design timer (minutes only show when the
- * timer is on), the support services of the region, and sheets to
+ * plain language for the bots (on by default), evaluation, group
+ * name, design timer (minutes only show when the timer is on), the
+ * support services of the region, and sheets to
  * print for the workshop (info for parents and schools, feedback).
  *
  * @param {object} config - current setup
@@ -14,6 +15,8 @@ import { fieldText } from "./fieldText.js";
 export function sectionSettings(config) {
   const s = config.settings;
   return `<h3>${t("creator.settingsTitle")}</h3>
+    ${fieldCheck("c-plain", t("creator.plain"), s.plain)}
+    <p class="field-hint">${t("creator.plainHint")}</p>
     ${fieldCheck("c-evaluation", t("creator.evaluation"), s.evaluation)}
     ${fieldCheck("c-groupname", t("creator.groupName"), s.groupName)}
     ${fieldCheck("c-timer", t("creator.timer"), s.timer)}

@@ -4,6 +4,20 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Plain language is the standard for participants
+
+- New house rule 9 in CONTRIBUTING.md: everything young people read
+  while they play is written in plain language (short sentences,
+  everyday words, "you", no passive).
+- New check `tools/check_plain.py` (also in the checks on GitHub): at
+  most 16 words per sentence in the participants' UI texts and in the
+  role and character cards of the setups. Five texts were shortened
+  (e.g. "Workshop over?" question, energy note in the evaluation).
+- New creator switch "Bots answer in plain language" – on by default.
+  It adds one sentence to every bot instruction (visible in the
+  x-ray view). Switch it off only if a method needs hard language on
+  purpose.
+
 ### Info sheets and feedback sheets to print
 
 - Three new pages, each with a print button (front matter

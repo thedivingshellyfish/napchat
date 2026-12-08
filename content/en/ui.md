@@ -173,6 +173,8 @@ How this file works:
 - creator.aiTitle: AI connection
 - creator.aiText: How do the bots talk? Copy & paste works at once. Help with choosing:
 - creator.settingsTitle: For the workshop day
+- creator.plain: Bots answer in plain language (recommended)
+- creator.plainHint: Short sentences and everyday words, so everyone can join in. Switch it off only if a method needs difficult language on purpose.
 - creator.share.file: File
 - creator.share.fileText: Safest: save the file, bring it to the devices by USB stick or cloud, load it there in the creator.
 - creator.share.link: Link
@@ -288,7 +290,7 @@ How this file works:
 - end.title: Workshop over?
 - end.text: One click deletes everything napchat saved on this device: setup, chats, avatars, evaluations, the API key and all settings. Then the device is ready for the next group. Save or print what you want to keep first.
 - end.button: Delete everything on this device
-- end.confirm: End the workshop and delete everything napchat saved on this device (setup, chats, avatars, evaluations, API key)? This cannot be undone.
+- end.confirm: End the workshop? Then napchat deletes everything on this device: setup, chats, avatars, evaluations and API key. This cannot be undone.
 - end.done: Everything is deleted. This device is ready for the next group.
 - creator.saved: Saved on this device.
 - creator.saveFull: Could not save: the browser storage is full. Try a smaller background picture.
@@ -306,6 +308,7 @@ How this file works:
 - ai.preset.ionos: EU provider (Germany). Choose a model from their catalogue.
 - ai.preset.custom: Any OpenAI-compatible service, e.g. your institution's AI service.
 - ai.preset.copy: Groups copy the bot instruction into a chat app. Zero setup, weakest privacy: only fictional data.
+- prompt.plain: Answer in plain language: short sentences, everyday words, one idea per sentence. Explain hard words. Speak directly to the person ("you").
 - prompt.support: If someone needs real help, point them to these support services:
 - prompt.safety: Always important, whatever is written above: this is a workshop with young people. If someone writes that they are really not okay, that someone is in danger, or about violence or thoughts of hurting themselves, leave your role at once. Answer calmly and kindly, take it seriously and say: please talk to your workshop leader now, or to an adult you trust. Never make up phone numbers, addresses or websites.
 - temper.prompt.cheerful: Your temperament: cheerful. You get excited quickly and sound enthusiastic – but honest.
@@ -364,7 +367,7 @@ How this file works:
 - play.copyFailed: Could not copy. Open "Show bot instruction" and copy it by hand.
 - play.showPrompt: Show bot instruction
 - play.emptyTitle: No workshop set up yet
-- play.emptyText: Prepare a workshop in the creator, or load a setup file you got from your facilitator.
+- play.emptyText: Prepare a workshop in the creator. Or load a setup file you got from your facilitator.
 - play.toCreator: Go to the creator
 - play.loadFile: Load setup file
 - load.done: The setup is loaded.
@@ -512,11 +515,11 @@ How this file works:
 - report.water: Water (cooling of data centres)
 - report.energy: Electricity
 - report.waterCompare: At most about {sips} sips or {glasses} glasses of water.
-- report.energyCompare: At most like an LED lamp shining for {minutes} minutes, or {phone} % of charging a phone.
-- report.footprintHint: Estimate for {n} answers of a large online AI. The numbers differ a lot, because each study counts different things – that is why you see a range. Longer answers need a bit more.
+- report.energyCompare: At most like an LED lamp shining for {minutes} minutes. Or {phone} % of charging a phone.
+- report.footprintHint: Estimate for {n} answers of a large online AI. The numbers differ a lot, because each study counts different things. That is why you see a range. Longer answers need a bit more.
 - report.footprintLocal: Your AI runs on this computer: no cooling water in a data centre, but your device uses electricity.
 - report.sourcesTitle: Where do the numbers come from?
-- report.sourcesText: Low values only count the data centre while answering; high values also count a share of building and training the AI. Nobody can measure it exactly from outside.
+- report.sourcesText: Low values only count the data centre while answering. High values also count a share of building and training the AI. Nobody can measure it exactly from outside.
 - report.source.google: Google (2025): about 0.24 Wh and 0.26 ml per text prompt (only cooling water on site)
 - report.source.mistral: Mistral AI (2025): about 45 ml water per answer of one page, training included
 - report.source.li: Li et al. (2023), "Making AI Less Thirsty": about half a litre for 20–50 questions and answers
