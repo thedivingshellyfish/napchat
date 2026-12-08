@@ -8,7 +8,9 @@ in front of it, then checks that the proxy:
 - caps the answer length and asks for one answer only,
 - refuses other paths, empty and too big requests,
 - keeps the limits per device and in total,
-- never shows the key or the room code in an answer.
+- never shows the key or the room code in an answer,
+- never follows a redirect (the key would go along),
+- cuts off a device that stops sending halfway.
 
     python3 -m unittest discover -s tests
 """
@@ -16,6 +18,7 @@ in front of it, then checks that the proxy:
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
+import socket
 import sys
 import threading
 import unittest
@@ -52,6 +55,13 @@ def pretend_provider(seen):
                          "body": self.rfile.read(size)})
             if b'"stream": true' in seen[-1]["body"]:
                 return self.stream()
+            if self.path.startswith("/moved"):
+                # Points on to another address: must not be followed.
+                self.send_response(302)
+                self.send_header("Location", "/v1/chat/completions")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             if self.path.startswith("/bad"):
                 body = f"wrong key {KEY}".encode()
                 self.send_response(401)
@@ -233,6 +243,34 @@ class ProxyTest(unittest.TestCase):
         self.assertEqual(status, 401)
         self.assertNotIn(KEY.encode(), body)
         self.assertEqual(self.count.refused, 1)
+
+    def test_redirect_is_not_followed(self):
+        """A redirect from the provider: the key goes nowhere else."""
+        self.make_proxy(self.seen_url().replace("/v1", "/moved"))
+        status, body = self.post(f"/{ROOM}/v1/chat/completions")
+        self.assertEqual(status, 502)
+        self.assertNotIn(KEY.encode(), body)
+        # Only the first request reached the provider, none followed.
+        self.assertEqual([s["path"] for s in self.seen],
+                         ["/moved/chat/completions"])
+        self.assertEqual(self.count.refused, 1)
+
+    def test_device_that_stops_sending_is_cut_off(self):
+        """Half a request, then silence: the proxy closes after a while."""
+        old = proxy.READ_WAIT
+        proxy.READ_WAIT = 1
+        try:
+            self.make_proxy(self.seen_url())
+        finally:
+            proxy.READ_WAIT = old
+        port = int(self.url.rsplit(":", 1)[1])
+        with socket.create_connection(("127.0.0.1", port)) as device:
+            device.sendall(f"POST /{ROOM}/v1/chat/completions HTTP/1.1"
+                           "\r\nContent-Length: 100\r\n\r\n{".encode())
+            device.settimeout(5)
+            # "" = the proxy closed the connection (no wait for ever).
+            self.assertEqual(device.recv(1024), b"")
+        self.assertEqual(self.seen, [])
 
     def test_get_and_options_show_no_secrets(self):
         """Sign of life and CORS answer: no key, no room code."""
