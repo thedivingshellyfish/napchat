@@ -25,7 +25,8 @@ export function chatPanel(config, messages, avatar, names, prompt) {
   const preset = AI_PRESETS.find((p) => p.id === config.ai.preset);
   const last = [...messages].reverse().find((m) => m.mood);
   // The key is typed in once, in the creator (step "AI & settings").
-  const key = preset.mode === "api" && !getApiKey()
+  const key = preset.mode === "api" &&
+    !getApiKey(config.ai.baseUrl)
     ? `<p class="note">${t("chat.keyMissing")}
       <a href="#/creator" data-chat="to-key">${t("chat.keyGo")}</a></p>`
     : "";

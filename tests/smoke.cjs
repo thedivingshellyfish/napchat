@@ -325,6 +325,21 @@ async function main() {
   check((await page.locator(".chat .xray-prompt").textContent())
     .length > 50, "x-ray view shows the bot instruction");
 
+  // The API key belongs to the address it was typed in for: a setup
+  // from a link or a file with another address never gets it.
+  const keys = await page.evaluate(async () => {
+    const { setApiKey } = await import("./js/chat/setApiKey.js");
+    const { getApiKey } = await import("./js/chat/getApiKey.js");
+    setApiKey("test-key", "https://api.mistral.ai/v1");
+    const found = [getApiKey("https://api.mistral.ai/v1/"),
+      getApiKey("https://evil.example/v1"),
+      getApiKey("http://api.mistral.ai/v1")];
+    setApiKey("", "");
+    return found;
+  });
+  check(keys.join() === "test-key,,",
+    "the API key goes only to the address it was typed in for");
+
   // 7. Evaluation
   await page.click('[data-step="report"]');
   await page.waitForSelector("#report-title");

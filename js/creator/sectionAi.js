@@ -53,7 +53,8 @@ export function sectionAi(config) {
         value: config.ai.model, max: 80, list: "c-ai-models" })}
       <datalist id="c-ai-models"></datalist>
     </div>
-    ${fieldApiKey(preset.mode !== "api")}
+    ${fieldApiKey(preset.mode !== "api",
+      config.ai.baseUrl)}
     <div class="ai-test" id="c-ai-testbox"
       ${preset.mode === "copy" ? "hidden" : ""}>
       <button type="button" class="button button--ghost button--small"

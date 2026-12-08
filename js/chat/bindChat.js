@@ -19,6 +19,7 @@ import { storageSet } from "../util/storageSet.js";
 import { meadowGuests } from "../scene/meadowGuests.js";
 import { toggleMeadowGuest } from "../scene/toggleMeadowGuest.js";
 import { getApiKey } from "./getApiKey.js";
+import { AI_PRESETS } from "../config/aiPresets.js";
 import { renderMessage } from "./renderMessage.js";
 import { chatMarkdown } from "./chatMarkdown.js";
 
@@ -41,6 +42,9 @@ const ANSWER_TOKENS = 400;
 export function bindChat(i, card, config, names) {
   const form = document.getElementById("chat-form");
   if (!form) return;
+  // Only AIs with a key get one (never a local AI or the proxy).
+  const needsKey = AI_PRESETS.find((p) => p.id === config.ai.preset)
+    ?.mode === "api";
   const log = document.getElementById("chat-log");
   const input = document.getElementById("chat-input");
   const thinking = document.getElementById("chat-thinking");
@@ -132,7 +136,8 @@ export function bindChat(i, card, config, names) {
     };
     try {
       const answer = await sendChat({ baseUrl: config.ai.baseUrl,
-        model: config.ai.model, key: getApiKey(),
+        model: config.ai.model, key: needsKey
+          ? getApiKey(config.ai.baseUrl) : "",
         system: buildSystemPrompt(card, config), messages,
         onText: grow, signal: running.signal,
         maxTokens: ANSWER_TOKENS });
