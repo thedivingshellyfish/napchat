@@ -340,6 +340,21 @@ async function main() {
   check(keys.join() === "test-key,,",
     "the API key goes only to the address it was typed in for");
 
+  // Word-by-word answers with any line end ("\r\n" e.g. from
+  // llama-cpp-python), and a last line without a line end.
+  const streams = await page.evaluate(async () => {
+    const { readStream } = await import("./js/chat/readStream.js");
+    const line = (word) => "data: " + JSON.stringify(
+      { choices: [{ delta: { content: word } }] });
+    const read = (body) => readStream(new Response(body), () => {},
+      () => {});
+    return [await read(`${line("Mi")}\r\n\r\n${line("au!")}\r\n\r\n`),
+      await read(`${line("Mi")}\r\r${line("au!")}\r\r`),
+      await read(`${line("Mi")}\n\n${line("au!")}`)];
+  });
+  check(streams.every((s) => s === "Miau!"),
+    "word-by-word answers work with every line end");
+
   // 7. Evaluation
   await page.click('[data-step="report"]');
   await page.waitForSelector("#report-title");
