@@ -20,6 +20,11 @@ Thank you for wanting to help! napchat follows a few simple rules.
 8. **Nothing tracks.** No external scripts, fonts, analytics or requests to
    other servers – except the AI connection the facilitator chooses.
 
+## Security problems
+
+Please do not open a public issue for a security problem: see
+[SECURITY.md](SECURITY.md) for how to report it privately.
+
 ## Before you send a change
 
 ```bash

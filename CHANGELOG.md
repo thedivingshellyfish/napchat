@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### How to report a security problem
+
+- New `SECURITY.md` (en + de): report security problems privately on
+  GitHub (Security → Report a vulnerability), what helps, what counts
+  – and that an AI's answer is a topic for the workshop, not a
+  security problem. CONTRIBUTING links to it.
+- `.github/dependabot.yml`: a pull request once a month when a GitHub
+  Action used by the checks or the release has a new version.
+
 ### Content Security Policy
 
 - `index.html` now sets a Content Security Policy: only napchat's own
