@@ -16,7 +16,7 @@ import { t } from "../i18n/t.js";
 export function renderInline(text) {
   const codes = [];
   // 0. "\*" etc.: hide the sign behind a marker, so it is not formatted.
-  const kept = text.replace(/\\([*_`\[\]])/g, (_, sign) =>
+  const kept = text.replace(/\\([*_`[\]])/g, (_, sign) =>
     `\u0001${sign.charCodeAt(0)}\u0001`);
   // 1. Keep `code` aside, so nothing inside it gets formatted.
   let html = escapeHtml(kept).replace(/`([^`]+)`/g, (_, code) => {
@@ -40,8 +40,10 @@ export function renderInline(text) {
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*([^*\s][^*]*)\*/g, "<em>$1</em>");
   html = html.replace(/(^|\W)_([^_]+)_(?=\W|$)/g, "$1<em>$2</em>");
-  // 5. Put the code back.
+  // 5. Put the code back. (The markers are control signs on purpose.)
+  // eslint-disable-next-line no-control-regex
   html = html.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[i]);
   // 6. Turn the markers back into the plain sign (as an entity).
+  // eslint-disable-next-line no-control-regex
   return html.replace(/\u0001(\d+)\u0001/g, "&#$1;");
 }

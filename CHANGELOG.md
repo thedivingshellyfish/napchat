@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### ESLint in the checks
+
+- New `eslint.config.mjs` with the recommended rules for the page
+  (browser, ES modules), the service worker and the tests. The
+  checks on GitHub run `npx eslint .`.
+- Fixed what it found: an unneeded escape in renderInline; the
+  control signs used on purpose (markers, cleanText) are marked as
+  such.
+
 ### Unit tests with node --test
 
 - New `tests/unit/*.test.mjs`, run with

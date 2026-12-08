@@ -36,6 +36,10 @@ jobs:
           git diff --exit-code sw.js
       - name: Proxy tests (no internet, pretend provider)
         run: python3 -m unittest discover -s tests -v
+      - name: ESLint (recommended rules, see eslint.config.mjs)
+        run: |
+          npm install --no-save eslint@9 @eslint/js@9 globals@17
+          npx eslint .
       - name: Unit tests (node --test, no browser)
         run: node --test tests/unit/*.test.mjs
       - name: Version is readable
