@@ -4,6 +4,16 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### The chat shows which AI answers
+
+- A small line below the chat: AI, model and address, e.g. "AI:
+  Mistral AI (EU) · model mistral-small-latest · address
+  https://api.mistral.ai/v1. Online: what you write goes to this
+  provider." For local AIs: "Runs on this laptop or in the workshop
+  network." Nothing for copy & paste.
+- Transparency for the groups, and a wrong address or model shows at
+  once. Smoke test: the line names the address.
+
 ### "Workshop over?": delete everything on the device with one click
 
 - A box **"Workshop over?"** below the cards on the play screen and

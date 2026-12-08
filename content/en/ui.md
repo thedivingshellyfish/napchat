@@ -550,6 +550,10 @@ How this file works:
 - chat.stopped: Answer stopped.
 - chat.keyMissing: This AI still needs the API key.
 - chat.keyGo: Add it in the creator (step 4)
+- chat.aiLine: AI: {name} · model {model} · address {address}.
+- chat.aiNoModel: (the server's default)
+- chat.aiOnline: Online: what you write goes to this provider.
+- chat.aiLocal: Runs on this laptop or in the workshop network.
 - chat.moodText: Mood as text
 - chat.export: Save chat (Markdown)
 - chat.exportAvatar: Save avatar (SVG)

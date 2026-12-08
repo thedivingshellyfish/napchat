@@ -280,6 +280,8 @@ async function main() {
   await page.click('[data-step="chat"]');
 
   // 4. Chat with the pretend AI
+  check((await page.textContent("#chat-ai")).includes("11434"),
+    "the chat shows which AI and address answer");
   await page.fill("#chat-input", "Hallo, wer bist du?");
   await page.keyboard.press("Enter");
   await page.waitForSelector(".msg--bot");

@@ -550,6 +550,10 @@ So funktioniert diese Datei:
 - chat.stopped: Antwort gestoppt.
 - chat.keyMissing: Für diese KI fehlt noch der API-Schlüssel.
 - chat.keyGo: Im Creator eintragen (Schritt 4)
+- chat.aiLine: KI: {name} · Modell {model} · Adresse {address}.
+- chat.aiNoModel: (Standard des Servers)
+- chat.aiOnline: Online: Was ihr schreibt, geht an diesen Anbieter.
+- chat.aiLocal: Läuft auf diesem Laptop oder im Workshop-Netz.
 - chat.moodText: Stimmung als Text
 - chat.export: Chat speichern (Markdown)
 - chat.exportAvatar: Avatar speichern (SVG)

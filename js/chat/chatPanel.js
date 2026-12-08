@@ -7,6 +7,7 @@ import { getApiKey } from "./getApiKey.js";
 import { renderMessage } from "./renderMessage.js";
 import { xrayBox } from "./xrayBox.js";
 import { helpDialog } from "./helpDialog.js";
+import { chatAiLine } from "./chatAiLine.js";
 import { moodLabel } from "./moodLabel.js";
 import { storageGet } from "../util/storageGet.js";
 
@@ -67,6 +68,7 @@ export function chatPanel(config, messages, avatar, names, prompt) {
           </span> ${t("chat.stop")}</button>
       </div>
     </form>
+    ${chatAiLine(config)}
     <p id="page-status" class="status" role="status"></p>
     ${xrayBox(prompt, names.bot)}
     <div class="button-row">
