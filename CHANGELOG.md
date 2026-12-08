@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Long chats send only their end
+
+- The whole chat went to the AI with every message. Long chats so
+  cost more and more on paid AIs, and small local models lost the
+  thread or answered nothing once their memory was full.
+- Now only the last 20 messages (about 10 rounds) are sent, always
+  starting with a message of the group. The bot instruction is sent
+  every time, so the character stays the same. The chat on the
+  screen, the saved chat and the evaluation keep everything.
+- Smoke test: a long chat sends only its end.
+
 ### Fix: word-by-word answers with "\r\n" line ends
 
 - Some AI servers end the lines of a word-by-word answer with

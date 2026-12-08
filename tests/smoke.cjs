@@ -355,6 +355,21 @@ async function main() {
   check(streams.every((s) => s === "Miau!"),
     "word-by-word answers work with every line end");
 
+  // A long chat: only its end goes to the AI, starting with the group.
+  const sent = await page.evaluate(async () => {
+    const { recentMessages, RECENT_MESSAGES } = await import(
+      "./js/chat/recentMessages.js");
+    const chat = Array.from({ length: 51 }, (_, k) =>
+      ({ role: k % 2 ? "assistant" : "user", text: String(k) }));
+    const end = recentMessages(chat);
+    return { max: RECENT_MESSAGES, n: end.length, first: end[0].role,
+      last: end.at(-1).text, short: recentMessages(chat.slice(0, 3))
+        .length };
+  });
+  check(sent.n <= sent.max && sent.first === "user" &&
+    sent.last === "50" && sent.short === 3,
+  `a long chat sends only its last ${sent.max} messages`);
+
   // 7. Evaluation
   await page.click('[data-step="report"]');
   await page.waitForSelector("#report-title");

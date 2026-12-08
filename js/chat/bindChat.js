@@ -22,6 +22,7 @@ import { getApiKey } from "./getApiKey.js";
 import { AI_PRESETS } from "../config/aiPresets.js";
 import { renderMessage } from "./renderMessage.js";
 import { chatMarkdown } from "./chatMarkdown.js";
+import { recentMessages } from "./recentMessages.js";
 
 /** Longest answer, in tokens (a few short paragraphs). */
 const ANSWER_TOKENS = 400;
@@ -138,7 +139,9 @@ export function bindChat(i, card, config, names) {
       const answer = await sendChat({ baseUrl: config.ai.baseUrl,
         model: config.ai.model, key: needsKey
           ? getApiKey(config.ai.baseUrl) : "",
-        system: buildSystemPrompt(card, config), messages,
+        system: buildSystemPrompt(card, config),
+        // Only the end of a long chat (see recentMessages).
+        messages: recentMessages(messages),
         onText: grow, signal: running.signal,
         maxTokens: ANSWER_TOKENS });
       // Stopped halfway: keep what came, and show it was cut.
