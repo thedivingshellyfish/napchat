@@ -588,6 +588,8 @@ How this file works:
 - chat.error.auth: The AI said no: the API key is missing or wrong. Add it in the creator, step 4 "AI and settings".
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.
+- chat.error.toolong: The chat is too long for this AI (bot instruction and messages together). Use "Clear chat" and start again – or shorten the bot instruction in the creator.
+- chat.error.request: The AI did not understand the request (error 400). Check model name and temperature in the creator, step 4, and use "Test the connection".
 - chat.error.server: The AI had a problem. Try again in a moment.
 - chat.error.stopped: Stopped before an answer came. You can send the message again.
 - chat.error.empty: The AI sent an empty answer. Try again.

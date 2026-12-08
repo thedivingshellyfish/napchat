@@ -86,7 +86,14 @@ async function fakeAi(route) {
   const chat = route.request().postDataJSON();
   if (chat?.max_tokens) seenMaxTokens = chat.max_tokens;
   if (chat?.max_tokens) seenTemperature = chat.temperature;
-  if (JSON.stringify(chat?.messages?.at(-1)).includes("SLOW")) {
+  const last = JSON.stringify(chat?.messages?.at(-1));
+  // "LONG": the model cannot read that much (as many providers say).
+  if (last.includes("LONG")) {
+    return route.fulfill({ status: 400, headers: cors,
+      contentType: "application/json", body: JSON.stringify({ error: {
+        message: "maximum context length is 8192 tokens" } }) });
+  }
+  if (last.includes("SLOW")) {
     await new Promise((done) => setTimeout(done, 5000));
     // The page stopped waiting already: nobody takes the answer.
     return route.abort().catch(() => {});
@@ -110,7 +117,9 @@ async function main() {
     height: 900 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  // The browser itself logs the pretend AI's planned "400" (LONG).
+  page.on("console", (m) => m.type() === "error" &&
+    !/status of 400/.test(m.text()) && errors.push(m.text()));
   await page.route("**/chat/completions", fakeAi);
   // The pretend AI's list of models (creator: "Test the connection").
   await page.route("**/v1/models", (route) => route.fulfill({
@@ -314,6 +323,16 @@ async function main() {
     await page.locator(".msg--user").count() === 1 &&
     await page.evaluate(() => document.activeElement.id) ===
       "chat-input", "a running answer can be stopped");
+  // Too long for the model: a clear message, the text comes back.
+  await page.fill("#chat-input", "Erzähl was – LONG");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => /400|Chat|chat/.test(
+    document.getElementById("page-status")?.textContent || "") &&
+    !document.getElementById("chat-log").hasAttribute("aria-busy"));
+  check(/zu lang|too long/.test(
+    await page.textContent("#page-status")), "error 400 says: too long");
+  check(await page.inputValue("#chat-input") === "Erzähl was – LONG",
+    "a chat too long for the model gets a clear message");
   await page.fill("#chat-input", "");
   check((await page.textContent("#mood-text")).trim().length > 2,
     "the cat's mood shows as text");

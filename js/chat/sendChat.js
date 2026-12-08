@@ -21,7 +21,7 @@ const WAIT_MS = 90_000;
  *
  * Errors are thrown as Error with a short code in `message`:
  * "noaddress", "network", "timeout", "stopped", "auth", "model",
- * "limit", "server", "empty".
+ * "limit", "toolong", "request", "server", "empty".
  *
  * @param {object} request
  * @param {string} request.baseUrl - e.g. http://localhost:11434/v1
@@ -80,6 +80,8 @@ export async function sendChat({ baseUrl, model, key, system,
     }
     if (response.status === 404) throw new Error("model");
     if (response.status === 429) throw new Error("limit");
+    if (response.status === 413) throw new Error("toolong");
+    if (response.status === 400) throw new Error(await badRequest(response));
     if (!response.ok) throw new Error("server");
     let text;
     const kind = response.headers.get("Content-Type") || "";
@@ -105,4 +107,17 @@ export async function sendChat({ baseUrl, model, key, system,
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * What a "400 Bad Request" means: most often the chat (with the bot
+ * instruction) is longer than the model can read at once.
+ *
+ * @param {Response} response - the refused answer
+ * @returns {Promise<string>} "toolong" or "request"
+ */
+async function badRequest(response) {
+  const text = (await response.text().catch(() => "")).slice(0, 2000);
+  return /context|too long|too large|maximum|token/i.test(text)
+    ? "toolong" : "request";
 }

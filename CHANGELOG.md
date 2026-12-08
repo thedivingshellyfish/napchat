@@ -4,6 +4,16 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Clear messages for errors 400 and 413
+
+- 413, or a 400 that speaks of context, tokens or "too long": "The
+  chat is too long for this AI … use Clear chat and start again – or
+  shorten the bot instruction." Before, it said only "The AI had a
+  problem".
+- Any other 400: "The AI did not understand the request" with a tip
+  to check model name and temperature and to test the connection.
+- Also used in the creator's "Test the connection".
+
 ### Temperature slider in the creator
 
 - New slider "Temperature" in the step "AI & settings" (0 to 1.5,

@@ -588,6 +588,8 @@ So funktioniert diese Datei:
 - chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch. Trag ihn im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.
+- chat.error.toolong: Der Chat ist zu lang für diese KI (Bot-Anweisung und Nachrichten zusammen). Drückt „Chat löschen“ und fangt neu an – oder kürzt die Bot-Anweisung im Creator.
+- chat.error.request: Die KI hat die Anfrage nicht verstanden (Fehler 400). Prüft Modellname und Temperatur im Creator, Schritt 4, und drückt „Verbindung testen“.
 - chat.error.server: Die KI hatte ein Problem. Versuch es gleich nochmal.
 - chat.error.stopped: Gestoppt, bevor eine Antwort kam. Ihr könnt die Nachricht nochmal schicken.
 - chat.error.empty: Die KI hat eine leere Antwort geschickt. Versuch es nochmal.
