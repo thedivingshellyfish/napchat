@@ -233,6 +233,12 @@ How this file works:
 - creator.localButton: Download & run locally
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
+- creator.tempLabel: Temperature (how surprising the answers are)
+- creator.tempHint: The temperature decides how much the AI varies. 0 means: almost the same, careful answer every time. 0.7 means: balanced – varied, but mostly fitting (default). From 1.2 on: very colourful and creative, but more often nonsense. For a first workshop 0.7 is a good choice; for clear, steady bots go lower, for playful bots a bit higher.
+- creator.temp.calm: {value} – calm: answers stay almost the same
+- creator.temp.balanced: {value} – balanced: varied, mostly fitting
+- creator.temp.playful: {value} – playful: surprising, sometimes off
+- creator.temp.wild: {value} – wild: very creative, often nonsense
 - creator.aiTest: Test the connection
 - find.wifi: 🦙 Ollama runs on this laptop – the tablets in the Wi-Fi can reach it, too. Models: {models}
 - find.here: 🦙 Ollama runs on this laptop, but only for itself: tablets cannot reach it like this. Models: {models}

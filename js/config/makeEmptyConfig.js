@@ -19,7 +19,7 @@ export function makeEmptyConfig() {
       timer: false, minutes: 5, evaluation: true, groupName: false,
       support: "",
     },
-    ai: { preset: "copy", baseUrl: "", model: "" },
+    ai: { preset: "copy", baseUrl: "", model: "", temperature: 0.7 },
     look: { background: "meadow", image: "" },
   };
 }

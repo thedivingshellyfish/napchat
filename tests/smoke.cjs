@@ -74,6 +74,8 @@ async function a11y(page, name) {
  */
 /** The max_tokens of the last chat (napchat limits the answer). */
 let seenMaxTokens = 0;
+/** The temperature of the last chat (set in the creator). */
+let seenTemperature = -1;
 
 async function fakeAi(route) {
   const cors = { "access-control-allow-origin": "*",
@@ -83,6 +85,7 @@ async function fakeAi(route) {
   }
   const chat = route.request().postDataJSON();
   if (chat?.max_tokens) seenMaxTokens = chat.max_tokens;
+  if (chat?.max_tokens) seenTemperature = chat.temperature;
   if (JSON.stringify(chat?.messages?.at(-1)).includes("SLOW")) {
     await new Promise((done) => setTimeout(done, 5000));
     // The page stopped waiting already: nobody takes the answer.
@@ -197,6 +200,12 @@ async function main() {
   check(await page.locator("#c-ai-room").isVisible(),
     "the proxy address without room code shows a warning");
   await page.selectOption("#c-ai-preset", "ollama");
+  // Temperature slider: the value in words, saved with the setup.
+  await page.fill("#c-ai-temp", "1.2");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem(
+    "napchat.config")).ai.temperature === 1.2);
+  check((await page.textContent("#c-ai-temp-out")).includes("1.2"),
+    "the temperature slider explains its value and is saved");
   await page.click('.creator-nav-step[data-step-go="share"]');
   await page.waitForSelector("[data-qr] svg");
   await page.click('[data-action="qr-big"]');
@@ -225,7 +234,7 @@ async function main() {
   await page.goto(`${BASE}#/play`);
   await page.waitForSelector("#page-title");
   config.ai = { preset: "ollama", baseUrl: "http://localhost:11434/v1",
-    model: "llama3.2" };
+    model: "llama3.2", temperature: 0.3 };
   await page.evaluate((c) => localStorage.setItem("napchat.config",
     JSON.stringify(c)), config);
 
@@ -294,6 +303,7 @@ async function main() {
   "the answer, word by word, ends as one whole message");
   check(seenMaxTokens > 0 && seenMaxTokens <= 600,
     `the chat limits the answer length (${seenMaxTokens} tokens)`);
+  check(seenTemperature === 0.3, "the chat uses the chosen temperature");
   // "Stop the answer": the message comes back to the text box.
   await page.fill("#chat-input", "Erzähl was – SLOW");
   await page.keyboard.press("Enter");

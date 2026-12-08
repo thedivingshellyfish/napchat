@@ -4,6 +4,14 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Temperature slider in the creator
+
+- New slider "Temperature" in the step "AI & settings" (0 to 1.5,
+  default 0.7). A line in words says what the value means, e.g.
+  "0.7 – balanced: varied, mostly fitting"; a hint explains the
+  scale. The value is saved with the setup and used in the chat.
+- Old setups without a temperature get 0.7, as before.
+
 ### The chat shows which AI answers
 
 - A small line below the chat: AI, model and address, e.g. "AI:

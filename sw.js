@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "10418f80d844";
+const VERSION = "ad00a97b1fd4";
 const FILES = [
   "./",
   "index.html",
@@ -156,6 +156,7 @@ const FILES = [
   "js/creator/fieldRadios.js",
   "js/creator/fieldSelect.js",
   "js/creator/fieldSwatches.js",
+  "js/creator/fieldTemperature.js",
   "js/creator/fieldText.js",
   "js/creator/findOllama.js",
   "js/creator/importConfig.js",
@@ -173,7 +174,9 @@ const FILES = [
   "js/creator/shareLink.js",
   "js/creator/showCard.js",
   "js/creator/showStatus.js",
+  "js/creator/showTemperature.js",
   "js/creator/stepPanel.js",
+  "js/creator/temperatureText.js",
   "js/creator/testConnection.js",
   "js/creator/viewCreator.js",
   "js/i18n/applyTranslations.js",

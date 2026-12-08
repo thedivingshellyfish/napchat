@@ -58,6 +58,9 @@ export function validateConfig(input) {
       preset: pickFrom(ai.preset, AI_PRESETS.map((p) => p.id), "copy"),
       baseUrl: cleanUrl(ai.baseUrl),
       model: cleanText(ai.model, 80),
+      // 0 = always alike, 1.5 = wild; one decimal (see fieldTemperature)
+      temperature: Math.round(clampNumber(ai.temperature, 0, 1.5, 0.7)
+        * 10) / 10,
     },
     look: {
       background: pickFrom(look.background, BACKGROUNDS, "meadow"),

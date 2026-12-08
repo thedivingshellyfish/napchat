@@ -38,6 +38,7 @@ export function readCreatorForm(form, current) {
       preset: get("c-ai-preset"),
       baseUrl: get("c-ai-url"),
       model: get("c-ai-model"),
+      temperature: get("c-ai-temp"),
     },
     look: current.look,
   });

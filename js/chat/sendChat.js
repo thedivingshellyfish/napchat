@@ -32,15 +32,16 @@ const WAIT_MS = 90_000;
  * @param {(text: string) => void} [request.onText] - text so far
  * @param {AbortSignal} [request.signal] - stops the answer
  * @param {number} [request.maxTokens] - longest answer, in tokens
+ * @param {number} [request.temperature=0.7] - how surprising (0–1.5)
  * @returns {Promise<string>} the bot's answer
  */
 export async function sendChat({ baseUrl, model, key, system,
-  messages, onText, signal, maxTokens }) {
+  messages, onText, signal, maxTokens, temperature = 0.7 }) {
   if (!baseUrl) throw new Error("noaddress");
   const headers = { "Content-Type": "application/json" };
   if (key) headers.Authorization = `Bearer ${key}`;
   const body = JSON.stringify({
-    model, temperature: 0.7, stream: Boolean(onText),
+    model, temperature, stream: Boolean(onText),
     ...(maxTokens ? { max_tokens: maxTokens } : {}),
     messages: [{ role: "system", content: system },
       ...messages.map((m) => ({ role: m.role, content: m.text }))],
