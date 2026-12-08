@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### serve.py serves only what the page needs
+
+- `tools/serve.py` now answers only for index.html, sw.js,
+  manifest.webmanifest, lan.json and the folders js/, css/, content/
+  and assets/. Everything else – tools, tests, docs, README, hidden
+  files like .git, folder listings, paths with ".." – gets "404".
+  So tablets in the Wi-Fi cannot browse the napchat folder.
+- New tests: `tests/test_serve.py`.
+
 ### Clear messages for errors 400 and 413
 
 - 413, or a 400 that speaks of context, tokens or "too long": "The
