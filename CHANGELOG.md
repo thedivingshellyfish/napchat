@@ -4,6 +4,132 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Plain language is the standard for participants
+
+- New house rule 9 in CONTRIBUTING.md: everything young people read
+  while they play is written in plain language (short sentences,
+  everyday words, "you", no passive).
+- New check `tools/check_plain.py` (also in the checks on GitHub): at
+  most 16 words per sentence in the participants' UI texts and in the
+  role and character cards of the setups. Five texts were shortened
+  (e.g. "Workshop over?" question, energy note in the evaluation).
+- New creator switch "Bots answer in plain language" – on by default.
+  It adds one sentence to every bot instruction (visible in the
+  x-ray view). Switch it off only if a method needs hard language on
+  purpose.
+
+### Info sheets and feedback sheets to print
+
+- Three new pages, each with a print button (front matter
+  `print: true`), in English and German:
+  - "Info sheet for parents and guardians": what the workshop is
+    about, made-up characters only, no napchat account, delete
+    everything at the end, the fixed safety rule, and which AI
+    answers (copy & paste, local, online – to tick).
+  - "Info sheet for schools and organisations": goals, plan, what
+    is needed, privacy and safety, gaps for local support services.
+  - "Feedback sheets": a short one for participants (no names,
+    smileys and boxes) and a reflection sheet for the facilitator
+    (goals, diversity, safety moments, technology, time).
+- The creator links all three in "AI & settings", under "Sheets to
+  print".
+
+### ESLint in the checks
+
+- New `eslint.config.mjs` with the recommended rules for the page
+  (browser, ES modules), the service worker and the tests. The
+  checks on GitHub run `npx eslint .`.
+- Fixed what it found: an unneeded escape in renderInline; the
+  control signs used on purpose (markers, cleanText) are marked as
+  such.
+
+### Unit tests with node --test
+
+- New `tests/unit/*.test.mjs`, run with
+  `node --test tests/unit/*.test.mjs` (nothing to install): setup
+  check (validateConfig, cleanUrl, temperature), safe links and
+  Markdown (safeUrl, escapeHtml, renderInline), the stream reader
+  (all line ends, lines split across pieces), the short chat history
+  and the API key per address. Runs in the checks on GitHub, too.
+
+### Proxy: at most 20 connections, a clear note at the start
+
+- `tools/proxy.py` takes at most 20 connections at the same time
+  (MAX_OPEN). One more gets "429 slow down" at once, without a thread
+  of its own – so many open connections cannot use up the laptop.
+- At the start the proxy says that every device in the network can
+  reach it (only the room code keeps others out), shows its limits
+  and reminds to delete the key after the workshop.
+- Page "School network" mentions both. New test in
+  `tests/test_proxy.py`.
+
+### serve.py serves only what the page needs
+
+- `tools/serve.py` now answers only for index.html, sw.js,
+  manifest.webmanifest, lan.json and the folders js/, css/, content/
+  and assets/. Everything else – tools, tests, docs, README, hidden
+  files like .git, folder listings, paths with ".." – gets "404".
+  So tablets in the Wi-Fi cannot browse the napchat folder.
+- New tests: `tests/test_serve.py`.
+
+### Clear messages for errors 400 and 413
+
+- 413, or a 400 that speaks of context, tokens or "too long": "The
+  chat is too long for this AI … use Clear chat and start again – or
+  shorten the bot instruction." Before, it said only "The AI had a
+  problem".
+- Any other 400: "The AI did not understand the request" with a tip
+  to check model name and temperature and to test the connection.
+- Also used in the creator's "Test the connection".
+
+### Temperature slider in the creator
+
+- New slider "Temperature" in the step "AI & settings" (0 to 1.5,
+  default 0.7). A line in words says what the value means, e.g.
+  "0.7 – balanced: varied, mostly fitting"; a hint explains the
+  scale. The value is saved with the setup and used in the chat.
+- Old setups without a temperature get 0.7, as before.
+
+### The chat shows which AI answers
+
+- A small line below the chat: AI, model and address, e.g. "AI:
+  Mistral AI (EU) · model mistral-small-latest · address
+  https://api.mistral.ai/v1. Online: what you write goes to this
+  provider." For local AIs: "Runs on this laptop or in the workshop
+  network." Nothing for copy & paste.
+- Transparency for the groups, and a wrong address or model shows at
+  once. Smoke test: the line names the address.
+
+### "Workshop over?": delete everything on the device with one click
+
+- A box **"Workshop over?"** below the cards on the play screen and
+  at the end of the evaluation: one button, one question, and
+  everything napchat saved on this device is gone – setup, chats,
+  avatars, evaluations, API key, settings. Then the start page shows,
+  ready for the next group. Not printed with the evaluation.
+- Before, this was only in the creator's last step, where groups and
+  facilitators rarely look at the end of a workshop.
+- Smoke test: after the click no setup, chat, avatar, evaluation or
+  key is left; the box has no accessibility barriers.
+
+### A fixed safety rule for every bot, no hard-coded helplines
+
+- **Every bot instruction now ends with a fixed safety rule** that no
+  card can switch off: in real need (someone is not okay, in danger,
+  violence, thoughts of self-harm) the bot leaves its role, answers
+  calmly and points to the workshop leader or a trusted adult. It
+  never makes up phone numbers, addresses or websites. The x-ray view
+  and the creator preview show the rule. The "Stop / help" window
+  always names the workshop leader, too.
+- **No more fixed helpline numbers** in napchat (they were only right
+  for Germany). The "Stop / help" window and the bots point to the
+  workshop leader, and to the support services entered in the
+  creator. The creator explains that field better: what to enter,
+  where it shows, and to check the numbers locally.
+- "Build the perfect queer AI": the bot suggestions rely on the
+  automatic rule instead of a rule with a fixed number.
+- Smoke test: the bot's instruction holds the safety rule.
+
 ### The method "The Purr AI" is taken out; "Three Bowls" credits JFF again
 
 - **"The Purr AI" is no longer part of napchat** (for now). Its order

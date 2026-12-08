@@ -80,6 +80,7 @@ python3 tools/build_preload.py  # JS file list in index.html
 python3 tools/build_offline.py  # file list for the offline version
 node tests/smoke.cjs            # browser test (server running,
                                 # npm install playwright once)
+node --test tests/unit/*.test.mjs  # unit tests, nothing to install
 python3 tools/check_lines.py    # max. 80 characters per line
 python3 tools/check_i18n.py     # all languages complete
 ```

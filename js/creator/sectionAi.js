@@ -3,6 +3,7 @@ import { AI_PRESETS } from "../config/aiPresets.js";
 import { fieldSelect } from "./fieldSelect.js";
 import { fieldText } from "./fieldText.js";
 import { fieldApiKey } from "./fieldApiKey.js";
+import { fieldTemperature } from "./fieldTemperature.js";
 import { needsLocalStart } from "./needsLocalStart.js";
 import { proxyLacksRoom } from "./proxyLacksRoom.js";
 
@@ -14,6 +15,7 @@ import { proxyLacksRoom } from "./proxyLacksRoom.js";
  * "Download & run locally" (see needsLocalStart).
  * "Test the connection" tries the AI at once (see bindAiTest).
  * If Ollama runs on the laptop, a hint offers it (see bindAiFind).
+ * The temperature slider sets how surprising the answers are.
  *
  * @param {object} config - current setup
  * @returns {string} HTML
@@ -52,6 +54,7 @@ export function sectionAi(config) {
       ${fieldText({ id: "c-ai-model", label: t("creator.aiModel"),
         value: config.ai.model, max: 80, list: "c-ai-models" })}
       <datalist id="c-ai-models"></datalist>
+      ${fieldTemperature(config.ai.temperature)}
     </div>
     ${fieldApiKey(preset.mode !== "api",
       config.ai.baseUrl)}

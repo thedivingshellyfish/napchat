@@ -1925,6 +1925,20 @@ fieldset.field {
   accent-color: var(--accent);
 }
 
+.field--range input {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  accent-color: var(--accent);
+}
+
+.field--range output {
+  display: block;
+  font-weight: 700;
+}
+
 .card-fieldset {
   margin: 1.25rem 0;
   padding: 1rem;

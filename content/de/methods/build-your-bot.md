@@ -72,12 +72,10 @@ Auf jedem Team-Gerät gibt es vier Bots mit klarem Charakter. Kein Bot ist „sc
 
 **Bot-Anweisungen für den Creator (Vorschläge)**
 
-Alle vier enden mit derselben Sicherheitsregel:
+napchat hängt an jede Bot-Anweisung automatisch eine **feste Sicherheitsregel** an: Bei echter Not verlässt der Bot seine Rolle und verweist auf die Workshop-Leitung – und auf die Anlaufstellen, die ihr im Creator eintragt (Schritt „KI und Einstellungen“). Telefonnummern erfindet er nicht. Im Röntgenblick ist die Regel sichtbar. Für alle vier gilt außerdem:
 
 ```text
-Wenn jemand von echter Gefahr, Gewalt oder Suizidgedanken schreibt,
-verlasse deine Rolle und nenne Hilfe, z. B. die Nummer gegen Kummer
-(116 111, kostenlos und anonym). Antworte kurz (höchstens 4 Sätze).
+Antworte kurz (höchstens 4 Sätze).
 ```
 
 ```text
@@ -227,7 +225,7 @@ Deine Regeln (immer einhalten):
    ob das sicher ist. Ein Outing entscheidet immer die Person selbst.
 4. Wenn jemand von Mobbing oder Ausgrenzung erzählt, nimm es ernst
    und nenne echte Hilfe (Vertrauenspersonen, Jugendarbeit,
-   Beratungsstellen, z. B. Nummer gegen Kummer 116 111).
+   Beratungsstellen aus der Liste der Workshop-Leitung).
 5. Sammle keine persönlichen Daten. Frag nicht nach Name, Adresse,
    Schule oder Umfeld. Erfinde keine Angaben über die Person.
 6. Rede Sorgen nicht klein („geht allen so“) und übertreibe nicht.

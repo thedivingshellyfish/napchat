@@ -19,7 +19,10 @@ It listens on IPv4 and IPv6, so "localhost" works on every system,
 whichever of the two the computer picks for it.
 It also answers /lan.json with the Wi-Fi address, so setup links and
 QR codes made on this laptop lead tablets to it (not to "localhost").
-Only the napchat folder is served. Nothing is logged to files.
+Only what the page needs is served: index.html, sw.js,
+manifest.webmanifest, lan.json and the folders js/, css/, content/
+and assets/ – no tools, tests, docs, no hidden files (.git) and no
+folder listings. Nothing is logged to files.
 """
 
 from functools import partial
@@ -27,13 +30,39 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import errno
 import json
+import posixpath
 import socket
 import sys
 import webbrowser
 
+from urllib.parse import unquote, urlsplit
+
 from lan_address import lan_address
 
 ROOT = Path(__file__).resolve().parent.parent
+# What the page needs, and nothing else (see allowed).
+FILES = {"/", "/index.html", "/sw.js", "/manifest.webmanifest",
+         "/lan.json"}
+FOLDERS = ("/js/", "/css/", "/content/", "/assets/")
+
+
+def allowed(raw_path):
+    """True if the page may load this path (a file it needs).
+
+    Refused: other files and folders, hidden names (".git", "..")
+    and folder listings (a path ending in "/", except the start).
+    """
+    path = unquote(urlsplit(raw_path).path)
+    if "\\" in path or "\0" in path:
+        return False
+    parts = path.split("/")
+    if any(part.startswith(".") for part in parts):
+        return False
+    if posixpath.normpath(path) != path.rstrip("/") and path != "/":
+        return False
+    if path in FILES:
+        return True
+    return path.startswith(FOLDERS) and not path.endswith("/")
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -44,7 +73,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
         napchat uses it for setup links and QR codes, so tablets get
         the laptop's address instead of "localhost" (their own).
+        Paths the page does not need get "404 Not found" (allowed).
         """
+        if not self.may_serve():
+            return None
         if self.path.split("?", 1)[0] != "/lan.json":
             return super().do_GET()
         lan = lan_address()
@@ -57,6 +89,23 @@ class QuietHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_HEAD(self):
+        """Like GET, without the body (and with the same allowlist)."""
+        if self.may_serve():
+            super().do_HEAD()
+
+    def may_serve(self):
+        """Send 404 and return False for a path the page never needs.
+
+        Also for a folder without "/" (no redirect to a listing).
+        """
+        ok = allowed(self.path)
+        if ok and self.path.split("?", 1)[0] not in FILES:
+            ok = Path(self.translate_path(self.path)).is_file()
+        if not ok:
+            self.send_error(404, "Not found")
+        return ok
 
     def log_message(self, format, *args):
         """Do not print a line for every request."""

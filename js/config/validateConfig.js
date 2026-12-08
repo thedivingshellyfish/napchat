@@ -53,11 +53,16 @@ export function validateConfig(input) {
       evaluation: set.evaluation !== false,
       groupName: set.groupName === true,
       support: cleanText(set.support, 1000),
+      // Plain language for the bots' answers: on unless switched off.
+      plain: set.plain !== false,
     },
     ai: {
       preset: pickFrom(ai.preset, AI_PRESETS.map((p) => p.id), "copy"),
       baseUrl: cleanUrl(ai.baseUrl),
       model: cleanText(ai.model, 80),
+      // 0 = always alike, 1.5 = wild; one decimal (see fieldTemperature)
+      temperature: Math.round(clampNumber(ai.temperature, 0, 1.5, 0.7)
+        * 10) / 10,
     },
     look: {
       background: pickFrom(look.background, BACKGROUNDS, "meadow"),

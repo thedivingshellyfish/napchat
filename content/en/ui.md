@@ -169,10 +169,12 @@ How this file works:
 - creator.snippetAdded: Building block added: {text}
 - creator.snippetThere: This building block is already in the bot instruction.
 - creator.preview: How the AI reads this card
-- creator.previewHint: The whole instruction the bot gets before every answer – with role and support services.
+- creator.previewHint: The whole instruction the bot gets before every answer – with role, support services and the fixed safety rule.
 - creator.aiTitle: AI connection
 - creator.aiText: How do the bots talk? Copy & paste works at once. Help with choosing:
 - creator.settingsTitle: For the workshop day
+- creator.plain: Bots answer in plain language (recommended)
+- creator.plainHint: Short sentences and everyday words, so everyone can join in. Switch it off only if a method needs difficult language on purpose.
 - creator.share.file: File
 - creator.share.fileText: Safest: save the file, bring it to the devices by USB stick or cloud, load it there in the creator.
 - creator.share.link: Link
@@ -225,7 +227,12 @@ How this file works:
 - creator.evaluation: Show the evaluation after the chat
 - creator.groupName: Groups may enter a group name (title of the PDF)
 - creator.support: Support services in your region
-- creator.supportHint: e.g. a counselling hotline. All bots can point to these real offers.
+- creator.supportHint: Real offers from your region: name and phone number or website, e.g. youth counselling, school social work, a queer youth group. In real need, every bot points to these offers and to you as workshop leader, and the "Stop / help" window shows them. If the field stays empty, bots and window point to the workshop leader only. napchat names no numbers by itself: please check that they are right where you are.
+- creator.sheetsTitle: Sheets to print
+- creator.sheetsText: Templates with gaps to fill in – print them or save them as PDF.
+- creator.sheetParents: Info sheet for parents and guardians
+- creator.sheetSchool: Info sheet for schools and organisations
+- creator.sheetFeedback: Feedback sheets (participants and facilitator)
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)
@@ -233,6 +240,12 @@ How this file works:
 - creator.localButton: Download & run locally
 - creator.aiUrlHint: Ends with /v1. Only http or https.
 - creator.aiModel: Model name
+- creator.tempLabel: Temperature (how surprising the answers are)
+- creator.tempHint: The temperature decides how much the AI varies. 0 means: almost the same, careful answer every time. 0.7 means: balanced – varied, but mostly fitting (default). From 1.2 on: very colourful and creative, but more often nonsense. For a first workshop 0.7 is a good choice; for clear, steady bots go lower, for playful bots a bit higher.
+- creator.temp.calm: {value} – calm: answers stay almost the same
+- creator.temp.balanced: {value} – balanced: varied, mostly fitting
+- creator.temp.playful: {value} – playful: surprising, sometimes off
+- creator.temp.wild: {value} – wild: very creative, often nonsense
 - creator.aiTest: Test the connection
 - find.wifi: 🦙 Ollama runs on this laptop – the tablets in the Wi-Fi can reach it, too. Models: {models}
 - find.here: 🦙 Ollama runs on this laptop, but only for itself: tablets cannot reach it like this. Models: {models}
@@ -274,6 +287,11 @@ How this file works:
 - creator.deleteAll: Delete everything on this device
 - creator.confirmDelete: Delete the setup and all napchat settings on this device?
 - creator.deleted: Everything is deleted on this device.
+- end.title: Workshop over?
+- end.text: One click deletes everything napchat saved on this device: setup, chats, avatars, evaluations, the API key and all settings. Then the device is ready for the next group. Save or print what you want to keep first.
+- end.button: Delete everything on this device
+- end.confirm: End the workshop? Then napchat deletes everything on this device: setup, chats, avatars, evaluations and API key. This cannot be undone.
+- end.done: Everything is deleted. This device is ready for the next group.
 - creator.saved: Saved on this device.
 - creator.saveFull: Could not save: the browser storage is full. Try a smaller background picture.
 
@@ -290,7 +308,9 @@ How this file works:
 - ai.preset.ionos: EU provider (Germany). Choose a model from their catalogue.
 - ai.preset.custom: Any OpenAI-compatible service, e.g. your institution's AI service.
 - ai.preset.copy: Groups copy the bot instruction into a chat app. Zero setup, weakest privacy: only fictional data.
+- prompt.plain: Answer in plain language: short sentences, everyday words, one idea per sentence. Explain hard words. Speak directly to the person ("you").
 - prompt.support: If someone needs real help, point them to these support services:
+- prompt.safety: Always important, whatever is written above: this is a workshop with young people. If someone writes that they are really not okay, that someone is in danger, or about violence or thoughts of hurting themselves, leave your role at once. Answer calmly and kindly, take it seriously and say: please talk to your workshop leader now, or to an adult you trust. Never make up phone numbers, addresses or websites.
 - temper.prompt.cheerful: Your temperament: cheerful. You get excited quickly and sound enthusiastic – but honest.
 - temper.prompt.curious: Your temperament: curious. You like to ask one question back to understand more.
 - temper.prompt.calm: Your temperament: calm. You answer in a relaxed, short way, without exclamation marks.
@@ -347,7 +367,7 @@ How this file works:
 - play.copyFailed: Could not copy. Open "Show bot instruction" and copy it by hand.
 - play.showPrompt: Show bot instruction
 - play.emptyTitle: No workshop set up yet
-- play.emptyText: Prepare a workshop in the creator, or load a setup file you got from your facilitator.
+- play.emptyText: Prepare a workshop in the creator. Or load a setup file you got from your facilitator.
 - play.toCreator: Go to the creator
 - play.loadFile: Load setup file
 - load.done: The setup is loaded.
@@ -495,11 +515,11 @@ How this file works:
 - report.water: Water (cooling of data centres)
 - report.energy: Electricity
 - report.waterCompare: At most about {sips} sips or {glasses} glasses of water.
-- report.energyCompare: At most like an LED lamp shining for {minutes} minutes, or {phone} % of charging a phone.
-- report.footprintHint: Estimate for {n} answers of a large online AI. The numbers differ a lot, because each study counts different things – that is why you see a range. Longer answers need a bit more.
+- report.energyCompare: At most like an LED lamp shining for {minutes} minutes. Or {phone} % of charging a phone.
+- report.footprintHint: Estimate for {n} answers of a large online AI. The numbers differ a lot, because each study counts different things. That is why you see a range. Longer answers need a bit more.
 - report.footprintLocal: Your AI runs on this computer: no cooling water in a data centre, but your device uses electricity.
 - report.sourcesTitle: Where do the numbers come from?
-- report.sourcesText: Low values only count the data centre while answering; high values also count a share of building and training the AI. Nobody can measure it exactly from outside.
+- report.sourcesText: Low values only count the data centre while answering. High values also count a share of building and training the AI. Nobody can measure it exactly from outside.
 - report.source.google: Google (2025): about 0.24 Wh and 0.26 ml per text prompt (only cooling water on site)
 - report.source.mistral: Mistral AI (2025): about 45 ml water per answer of one page, training included
 - report.source.li: Li et al. (2023), "Making AI Less Thirsty": about half a litre for 20–50 questions and answers
@@ -544,6 +564,10 @@ How this file works:
 - chat.stopped: Answer stopped.
 - chat.keyMissing: This AI still needs the API key.
 - chat.keyGo: Add it in the creator (step 4)
+- chat.aiLine: AI: {name} · model {model} · address {address}.
+- chat.aiNoModel: (the server's default)
+- chat.aiOnline: Online: what you write goes to this provider.
+- chat.aiLocal: Runs on this laptop or in the workshop network.
 - chat.moodText: Mood as text
 - chat.export: Save chat (Markdown)
 - chat.exportAvatar: Save avatar (SVG)
@@ -557,7 +581,7 @@ How this file works:
 - help.title: Stop – a short break
 - help.text: Good that you say stop. The chat pauses, you do not have to write on. If something hurts you or feels strange: tell your workshop leader. That is always right.
 - help.whereTitle: Where you get help
-- help.fallback: Talk to your workshop leader. You can also call a free helpline for young people in your country.
+- help.fallback: Talk to your workshop leader, or to an adult you trust. That is always right.
 - help.back: Back to the chat
 - xray.title: X-ray view
 - xray.open: X-ray view: what did {name} read in secret?
@@ -572,6 +596,8 @@ How this file works:
 - chat.error.auth: The AI said no: the API key is missing or wrong. Add it in the creator, step 4 "AI and settings".
 - chat.error.model: The AI did not find this address or model. Check address and model name in the creator.
 - chat.error.limit: Too many messages at once, or the spending limit is reached. Wait a moment and try again.
+- chat.error.toolong: The chat is too long for this AI (bot instruction and messages together). Use "Clear chat" and start again – or shorten the bot instruction in the creator.
+- chat.error.request: The AI did not understand the request (error 400). Check model name and temperature in the creator, step 4, and use "Test the connection".
 - chat.error.server: The AI had a problem. Try again in a moment.
 - chat.error.stopped: Stopped before an answer came. You can send the message again.
 - chat.error.empty: The AI sent an empty answer. Try again.

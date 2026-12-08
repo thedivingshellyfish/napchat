@@ -6,6 +6,7 @@ import { lookPanel } from "./lookPanel.js";
 import { bindLook } from "./bindLook.js";
 import { noConfig } from "./noConfig.js";
 import { stageStyle } from "./stageStyle.js";
+import { endWorkshopBox } from "../app/endWorkshopBox.js";
 
 /**
  * The play screen: the character cards that groups tap.
@@ -30,7 +31,8 @@ export function viewPlay(edit) {
         <p>${t("play.pick")}</p>
       </div>
       <ul class="play-cards">${config.cards.map(playCard).join("")}</ul>
-    </div>`;
+    </div>
+    ${endWorkshopBox()}`;
   return { title, html, bind: edit ? bindLook : undefined };
 }
 

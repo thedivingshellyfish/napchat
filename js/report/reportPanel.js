@@ -9,6 +9,7 @@ import { reflectionForm } from "./reflectionForm.js";
 import { printChat } from "./printChat.js";
 import { xrayBox } from "../chat/xrayBox.js";
 
+import { endWorkshopBox } from "../app/endWorkshopBox.js";
 /**
  * The evaluation after the chat: what was it about? In plain words
  * and simple pictures, only for reflection – no marks, no ranking.
@@ -76,5 +77,6 @@ export function reportPanel(config, messages, names, report, local,
       <button type="button" class="button button--ghost" data-step="chat">
         ${t("report.backToChat")}</button>
     </div>
-  </section>`;
+  </section>
+  ${endWorkshopBox()}`;
 }

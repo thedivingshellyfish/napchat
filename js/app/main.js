@@ -12,6 +12,7 @@ import { initStickyHeader } from "./initStickyHeader.js";
 import { initMenu } from "./initMenu.js";
 import { initPrintButtons } from "./initPrintButtons.js";
 import { initCopyButtons } from "./initCopyButtons.js";
+import { initEndWorkshop } from "./initEndWorkshop.js";
 import { VERSION } from "./version.js";
 import { initOffline } from "./initOffline.js";
 import { updateExternalLinks } from "./updateExternalLinks.js";
@@ -39,6 +40,7 @@ async function main() {
   initMenu();
   initPrintButtons();
   initCopyButtons();
+  initEndWorkshop();
   // Which napchat is this? Helps to compare laptop and website.
   document.getElementById("app-version").textContent =
     `napchat ${VERSION}`;

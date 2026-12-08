@@ -12,4 +12,7 @@ export const PAGES = [
   "ai-guide",
   "school-network",
   "local",
+  "info-parents",
+  "info-school",
+  "feedback",
 ];

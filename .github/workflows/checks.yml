@@ -15,6 +15,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # Node 22: the unit tests import the page's ES modules directly.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
       - name: Line length (max. 80)
         run: python3 tools/check_lines.py
       - name: JavaScript syntax
@@ -32,10 +36,18 @@ jobs:
           git diff --exit-code sw.js
       - name: Proxy tests (no internet, pretend provider)
         run: python3 -m unittest discover -s tests -v
+      - name: ESLint (recommended rules, see eslint.config.mjs)
+        run: |
+          npm install --no-save eslint@9 @eslint/js@9 globals@17
+          npx eslint .
+      - name: Unit tests (node --test, no browser)
+        run: node --test tests/unit/*.test.mjs
       - name: Version is readable
         run: python3 tools/prepare_release.py
       - name: Translations complete
         run: python3 tools/check_i18n.py
+      - name: Plain language for participants (short sentences)
+        run: python3 tools/check_plain.py
       - name: CSS is up to date with SCSS
         run: |
           pip install libsass

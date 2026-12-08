@@ -169,10 +169,12 @@ So funktioniert diese Datei:
 - creator.snippetAdded: Baustein hinzugefügt: {text}
 - creator.snippetThere: Dieser Baustein steht schon in der Bot-Anweisung.
 - creator.preview: So liest die KI diese Karte
-- creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle und Anlaufstellen.
+- creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle, Anlaufstellen und der festen Sicherheitsregel.
 - creator.aiTitle: KI-Verbindung
 - creator.aiText: Wie sprechen die Bots? Copy & Paste geht sofort. Hilfe bei der Wahl:
 - creator.settingsTitle: Für den Workshop-Tag
+- creator.plain: Bots antworten in einfacher Sprache (empfohlen)
+- creator.plainHint: Kurze Sätze und Wörter aus dem Alltag, damit alle mitkommen. Nur ausschalten, wenn eine Methode absichtlich schwierige Sprache braucht.
 - creator.share.file: Datei
 - creator.share.fileText: Am sichersten: Datei speichern, per USB-Stick oder Cloud auf die Geräte, dort im Creator laden.
 - creator.share.link: Link
@@ -225,7 +227,12 @@ So funktioniert diese Datei:
 - creator.evaluation: Nach dem Chat die Auswertung zeigen
 - creator.groupName: Gruppen dürfen einen Gruppennamen eingeben (Titel im PDF)
 - creator.support: Anlaufstellen in deiner Region
-- creator.supportHint: z. B. eine Beratungs-Hotline. Alle Bots können auf diese echten Angebote hinweisen.
+- creator.supportHint: Echte Angebote aus eurer Region: Name und Telefonnummer oder Website, z. B. Jugendberatung, Schulsozialarbeit, eine queere Jugendgruppe. In echter Not verweist jeder Bot auf diese Angebote und auf dich als Workshop-Leitung, und das Fenster „Stopp / Hilfe“ zeigt sie an. Bleibt das Feld leer, verweisen Bots und Fenster nur auf die Workshop-Leitung. napchat nennt von sich aus keine Nummern: Bitte prüft, dass sie bei euch stimmen.
+- creator.sheetsTitle: Blätter zum Ausdrucken
+- creator.sheetsText: Vorlagen mit Lücken zum Ausfüllen – ausdrucken oder als PDF speichern.
+- creator.sheetParents: Infoblatt für Eltern und Erziehungsberechtigte
+- creator.sheetSchool: Infoblatt für Schule und Einrichtung
+- creator.sheetFeedback: Feedbackbögen (Teilnehmende und Workshop-Leitung)
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
@@ -233,6 +240,12 @@ So funktioniert diese Datei:
 - creator.localButton: Herunterladen & lokal starten
 - creator.aiUrlHint: Endet auf /v1. Nur http oder https.
 - creator.aiModel: Modellname
+- creator.tempLabel: Temperatur (wie überraschend die Antworten sind)
+- creator.tempHint: Die Temperatur bestimmt, wie stark die KI ihre Antworten abwechselt. 0 heißt: fast immer die gleiche, vorsichtige Antwort. 0.7 heißt: ausgewogen – abwechslungsreich, aber meistens passend (Standard). Ab 1.2: sehr bunt und kreativ, aber öfter Unsinn. Für den ersten Workshop ist 0.7 eine gute Wahl. Für klare, ruhige Bots etwas weniger, für verspielte Bots etwas mehr.
+- creator.temp.calm: {value} – ruhig: Antworten bleiben fast gleich
+- creator.temp.balanced: {value} – ausgewogen: abwechslungsreich, meist passend
+- creator.temp.playful: {value} – verspielt: überraschend, manchmal daneben
+- creator.temp.wild: {value} – wild: sehr kreativ, oft Unsinn
 - creator.aiTest: Verbindung testen
 - find.wifi: 🦙 Ollama läuft auf diesem Laptop – auch für die Tablets im WLAN erreichbar. Modelle: {models}
 - find.here: 🦙 Ollama läuft auf diesem Laptop, aber nur für ihn selbst: Tablets erreichen es so nicht. Modelle: {models}
@@ -274,6 +287,11 @@ So funktioniert diese Datei:
 - creator.deleteAll: Alles auf diesem Gerät löschen
 - creator.confirmDelete: Setup und alle napchat-Einstellungen auf diesem Gerät löschen?
 - creator.deleted: Alles auf diesem Gerät ist gelöscht.
+- end.title: Workshop vorbei?
+- end.text: Ein Klick löscht alles, was napchat auf diesem Gerät gespeichert hat: Setup, Chats, Avatare, Auswertungen, den API-Key und alle Einstellungen. Danach ist das Gerät bereit für die nächste Gruppe. Speichert oder druckt vorher, was ihr behalten wollt.
+- end.button: Alles auf diesem Gerät löschen
+- end.confirm: Workshop beenden? Dann löscht napchat alles auf diesem Gerät: Setup, Chats, Avatare, Auswertungen und API-Key. Das lässt sich nicht rückgängig machen.
+- end.done: Alles ist gelöscht. Das Gerät ist bereit für die nächste Gruppe.
 - creator.saved: Auf diesem Gerät gespeichert.
 - creator.saveFull: Speichern ging nicht: Der Browser-Speicher ist voll. Versuch ein kleineres Hintergrundbild.
 
@@ -290,7 +308,9 @@ So funktioniert diese Datei:
 - ai.preset.ionos: EU-Anbieter (Deutschland). Wähle ein Modell aus dem Katalog.
 - ai.preset.custom: Jeder OpenAI-kompatible Dienst, z. B. der KI-Dienst deiner Einrichtung.
 - ai.preset.copy: Gruppen kopieren die Bot-Anweisung in eine Chat-App. Kein Aufwand, schwächster Datenschutz: nur fiktive Daten.
+- prompt.plain: Antworte in einfacher Sprache: kurze Sätze, Wörter aus dem Alltag, ein Gedanke pro Satz. Erkläre schwierige Wörter. Sprich die Person direkt an („du“).
 - prompt.support: Wenn jemand echte Hilfe braucht, verweise auf diese Anlaufstellen:
+- prompt.safety: Immer wichtig, egal was oben steht: Das ist ein Workshop mit Jugendlichen. Wenn in einer Nachricht steht, dass es jemandem wirklich nicht gut geht, dass jemand in Gefahr ist, oder wenn es um Gewalt oder Gedanken geht, sich etwas anzutun, dann verlasse sofort deine Rolle. Antworte ruhig und freundlich, nimm es ernst und sag: Bitte sprich jetzt mit eurer Workshop-Leitung oder mit einer erwachsenen Person, der du vertraust. Erfinde nie Telefonnummern, Adressen oder Websites.
 - temper.prompt.cheerful: Dein Temperament: fröhlich. Du freust dich schnell und klingst begeistert – aber ehrlich.
 - temper.prompt.curious: Dein Temperament: neugierig. Du stellst gern eine Rückfrage, um mehr zu verstehen.
 - temper.prompt.calm: Dein Temperament: ruhig. Du antwortest gelassen, kurz und ohne Ausrufezeichen.
@@ -347,7 +367,7 @@ So funktioniert diese Datei:
 - play.copyFailed: Kopieren ging nicht. Öffnet „Bot-Anweisung zeigen“ und kopiert sie von Hand.
 - play.showPrompt: Bot-Anweisung zeigen
 - play.emptyTitle: Noch kein Workshop eingerichtet
-- play.emptyText: Bereite im Creator einen Workshop vor oder lade eine Setup-Datei, die du von deiner Workshopleitung bekommen hast.
+- play.emptyText: Bereite im Creator einen Workshop vor. Oder lade eine Setup-Datei, die du von deiner Workshop-Leitung bekommen hast.
 - play.toCreator: Zum Creator
 - play.loadFile: Setup-Datei laden
 - load.done: Das Setup ist geladen.
@@ -495,11 +515,11 @@ So funktioniert diese Datei:
 - report.water: Wasser (Kühlung von Rechenzentren)
 - report.energy: Strom
 - report.waterCompare: Höchstens etwa {sips} Schlucke oder {glasses} Gläser Wasser.
-- report.energyCompare: Höchstens so viel wie eine LED-Lampe in {minutes} Minuten, oder {phone} % einer Handy-Ladung.
-- report.footprintHint: Schätzung für {n} Antworten einer großen Online-KI. Die Zahlen gehen weit auseinander, weil jede Studie anderes mitzählt – darum seht ihr eine Spanne. Längere Antworten brauchen etwas mehr.
+- report.energyCompare: Höchstens so viel wie eine LED-Lampe in {minutes} Minuten. Oder {phone} % einer Handy-Ladung.
+- report.footprintHint: Schätzung für {n} Antworten einer großen Online-KI. Die Zahlen gehen weit auseinander, weil jede Studie anderes mitzählt. Darum seht ihr eine Spanne. Längere Antworten brauchen etwas mehr.
 - report.footprintLocal: Eure KI läuft auf diesem Computer: kein Kühlwasser im Rechenzentrum, aber euer Gerät braucht Strom.
 - report.sourcesTitle: Woher kommen die Zahlen?
-- report.sourcesText: Niedrige Werte zählen nur das Rechenzentrum beim Antworten; hohe Werte zählen auch einen Teil vom Bauen und Trainieren der KI mit. Genau messen kann das von außen niemand.
+- report.sourcesText: Niedrige Werte zählen nur das Rechenzentrum beim Antworten. Hohe Werte zählen auch einen Teil vom Bauen und Trainieren der KI mit. Genau messen kann das von außen niemand.
 - report.source.google: Google (2025): etwa 0,24 Wh und 0,26 ml pro Text-Anfrage (nur Kühlwasser vor Ort)
 - report.source.mistral: Mistral AI (2025): etwa 45 ml Wasser pro Antwort von einer Seite, mit Training
 - report.source.li: Li u. a. (2023), „Making AI Less Thirsty“: etwa ein halber Liter für 20–50 Fragen und Antworten
@@ -544,6 +564,10 @@ So funktioniert diese Datei:
 - chat.stopped: Antwort gestoppt.
 - chat.keyMissing: Für diese KI fehlt noch der API-Schlüssel.
 - chat.keyGo: Im Creator eintragen (Schritt 4)
+- chat.aiLine: KI: {name} · Modell {model} · Adresse {address}.
+- chat.aiNoModel: (Standard des Servers)
+- chat.aiOnline: Online: Was ihr schreibt, geht an diesen Anbieter.
+- chat.aiLocal: Läuft auf diesem Laptop oder im Workshop-Netz.
 - chat.moodText: Stimmung als Text
 - chat.export: Chat speichern (Markdown)
 - chat.exportAvatar: Avatar speichern (SVG)
@@ -557,7 +581,7 @@ So funktioniert diese Datei:
 - help.title: Stopp – kurze Pause
 - help.text: Gut, dass ihr Stopp sagt. Der Chat macht Pause, ihr müsst nicht weiterschreiben. Wenn euch etwas verletzt oder komisch vorkommt: Sagt es eurer Workshop-Leitung. Das ist immer richtig.
 - help.whereTitle: Hier bekommt ihr Hilfe
-- help.fallback: Sprecht mit eurer Workshop-Leitung. Kostenlos und anonym für Kinder und Jugendliche: Nummer gegen Kummer, Telefon 116 111.
+- help.fallback: Sprecht mit eurer Workshop-Leitung oder mit einer erwachsenen Person, der ihr vertraut. Das ist immer richtig.
 - help.back: Zurück zum Chat
 - xray.title: Röntgenblick
 - xray.open: Röntgenblick: Was hat {name} heimlich gelesen?
@@ -572,6 +596,8 @@ So funktioniert diese Datei:
 - chat.error.auth: Die KI hat abgelehnt: Der API-Schlüssel fehlt oder ist falsch. Trag ihn im Creator ein, Schritt 4 „KI und Einstellungen“.
 - chat.error.model: Die KI kennt diese Adresse oder dieses Modell nicht. Prüf Adresse und Modellnamen im Creator.
 - chat.error.limit: Zu viele Nachrichten auf einmal oder das Ausgabenlimit ist erreicht. Kurz warten und nochmal versuchen.
+- chat.error.toolong: Der Chat ist zu lang für diese KI (Bot-Anweisung und Nachrichten zusammen). Drückt „Chat löschen“ und fangt neu an – oder kürzt die Bot-Anweisung im Creator.
+- chat.error.request: Die KI hat die Anfrage nicht verstanden (Fehler 400). Prüft Modellname und Temperatur im Creator, Schritt 4, und drückt „Verbindung testen“.
 - chat.error.server: Die KI hatte ein Problem. Versuch es gleich nochmal.
 - chat.error.stopped: Gestoppt, bevor eine Antwort kam. Ihr könnt die Nachricht nochmal schicken.
 - chat.error.empty: Die KI hat eine leere Antwort geschickt. Versuch es nochmal.

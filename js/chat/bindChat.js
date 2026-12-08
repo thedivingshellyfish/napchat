@@ -143,7 +143,8 @@ export function bindChat(i, card, config, names) {
         // Only the end of a long chat (see recentMessages).
         messages: recentMessages(messages),
         onText: grow, signal: running.signal,
-        maxTokens: ANSWER_TOKENS });
+        maxTokens: ANSWER_TOKENS,
+        temperature: config.ai.temperature });
       // Stopped halfway: keep what came, and show it was cut.
       const stopped = running.signal.aborted;
       const text = stopped && !answer.endsWith("…") ? `${answer} …`

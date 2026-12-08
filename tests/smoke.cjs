@@ -74,6 +74,8 @@ async function a11y(page, name) {
  */
 /** The max_tokens of the last chat (napchat limits the answer). */
 let seenMaxTokens = 0;
+/** The temperature of the last chat (set in the creator). */
+let seenTemperature = -1;
 
 async function fakeAi(route) {
   const cors = { "access-control-allow-origin": "*",
@@ -83,7 +85,15 @@ async function fakeAi(route) {
   }
   const chat = route.request().postDataJSON();
   if (chat?.max_tokens) seenMaxTokens = chat.max_tokens;
-  if (JSON.stringify(chat?.messages?.at(-1)).includes("SLOW")) {
+  if (chat?.max_tokens) seenTemperature = chat.temperature;
+  const last = JSON.stringify(chat?.messages?.at(-1));
+  // "LONG": the model cannot read that much (as many providers say).
+  if (last.includes("LONG")) {
+    return route.fulfill({ status: 400, headers: cors,
+      contentType: "application/json", body: JSON.stringify({ error: {
+        message: "maximum context length is 8192 tokens" } }) });
+  }
+  if (last.includes("SLOW")) {
     await new Promise((done) => setTimeout(done, 5000));
     // The page stopped waiting already: nobody takes the answer.
     return route.abort().catch(() => {});
@@ -107,7 +117,9 @@ async function main() {
     height: 900 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  // The browser itself logs the pretend AI's planned "400" (LONG).
+  page.on("console", (m) => m.type() === "error" &&
+    !/status of 400/.test(m.text()) && errors.push(m.text()));
   await page.route("**/chat/completions", fakeAi);
   // The pretend AI's list of models (creator: "Test the connection").
   await page.route("**/v1/models", (route) => route.fulfill({
@@ -197,6 +209,12 @@ async function main() {
   check(await page.locator("#c-ai-room").isVisible(),
     "the proxy address without room code shows a warning");
   await page.selectOption("#c-ai-preset", "ollama");
+  // Temperature slider: the value in words, saved with the setup.
+  await page.fill("#c-ai-temp", "1.2");
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem(
+    "napchat.config")).ai.temperature === 1.2);
+  check((await page.textContent("#c-ai-temp-out")).includes("1.2"),
+    "the temperature slider explains its value and is saved");
   await page.click('.creator-nav-step[data-step-go="share"]');
   await page.waitForSelector("[data-qr] svg");
   await page.click('[data-action="qr-big"]');
@@ -225,7 +243,7 @@ async function main() {
   await page.goto(`${BASE}#/play`);
   await page.waitForSelector("#page-title");
   config.ai = { preset: "ollama", baseUrl: "http://localhost:11434/v1",
-    model: "llama3.2" };
+    model: "llama3.2", temperature: 0.3 };
   await page.evaluate((c) => localStorage.setItem("napchat.config",
     JSON.stringify(c)), config);
 
@@ -261,6 +279,12 @@ async function main() {
   check(await page.locator("details.problem[open]").count() === 1,
     "a problem card opens with its help");
   await a11y(page, "page Download & run locally");
+  // Sheets to print: info for parents, with a print button.
+  await page.goto(`${BASE}#/page/info-parents`);
+  await page.waitForSelector('.prose--page h1');
+  check(await page.locator('main [data-action="print"]').count() === 1,
+    "the info sheet for parents opens and can be printed");
+  await a11y(page, "info sheet");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);
@@ -280,6 +304,8 @@ async function main() {
   await page.click('[data-step="chat"]');
 
   // 4. Chat with the pretend AI
+  check((await page.textContent("#chat-ai")).includes("11434"),
+    "the chat shows which AI and address answer");
   await page.fill("#chat-input", "Hallo, wer bist du?");
   await page.keyboard.press("Enter");
   await page.waitForSelector(".msg--bot");
@@ -292,6 +318,7 @@ async function main() {
   "the answer, word by word, ends as one whole message");
   check(seenMaxTokens > 0 && seenMaxTokens <= 600,
     `the chat limits the answer length (${seenMaxTokens} tokens)`);
+  check(seenTemperature === 0.3, "the chat uses the chosen temperature");
   // "Stop the answer": the message comes back to the text box.
   await page.fill("#chat-input", "Erzähl was – SLOW");
   await page.keyboard.press("Enter");
@@ -302,6 +329,16 @@ async function main() {
     await page.locator(".msg--user").count() === 1 &&
     await page.evaluate(() => document.activeElement.id) ===
       "chat-input", "a running answer can be stopped");
+  // Too long for the model: a clear message, the text comes back.
+  await page.fill("#chat-input", "Erzähl was – LONG");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => /400|Chat|chat/.test(
+    document.getElementById("page-status")?.textContent || "") &&
+    !document.getElementById("chat-log").hasAttribute("aria-busy"));
+  check(/zu lang|too long/.test(
+    await page.textContent("#page-status")), "error 400 says: too long");
+  check(await page.inputValue("#chat-input") === "Erzähl was – LONG",
+    "a chat too long for the model gets a clear message");
   await page.fill("#chat-input", "");
   check((await page.textContent("#mood-text")).trim().length > 2,
     "the cat's mood shows as text");
@@ -327,6 +364,12 @@ async function main() {
   await page.click(".chat .xray summary");
   check((await page.locator(".chat .xray-prompt").textContent())
     .length > 50, "x-ray view shows the bot instruction");
+  check((await page.locator(".chat .xray-prompt").textContent())
+    .includes("Workshop-Leitung"),
+  "every bot gets the fixed safety rule (points to the workshop leader)");
+  check((await page.locator(".chat .xray-prompt").textContent())
+    .includes("einfacher Sprache"),
+  "bots answer in plain language by default");
 
   // The API key belongs to the address it was typed in for: a setup
   // from a link or a file with another address never gets it.
@@ -439,6 +482,21 @@ async function main() {
   await page.waitForFunction(() => JSON.parse(localStorage.getItem(
     "napchat.config")).title === "Fremde Datei");
   check(true, "a setup file replaces it after \"OK\"");
+
+  // End of the workshop: one click deletes everything on the device.
+  await page.goto(`${BASE}#/play`);
+  await page.waitForSelector('[data-action="end-workshop"]');
+  await a11y(page, "play screen with \"Workshop over?\"");
+  page.once("dialog", (d) => d.accept());
+  await page.click('[data-action="end-workshop"]');
+  await page.waitForFunction(() => location.hash === "#/" &&
+    !localStorage.getItem("napchat.config"));
+  const left = await page.evaluate(() => [localStorage, sessionStorage]
+    .flatMap((store) => Object.keys(store))
+    .filter((key) => /^napchat\.(config|chat|avatar|report|apikey)/
+      .test(key)));
+  check(left.length === 0,
+    `"Delete everything on this device" leaves nothing (${left})`);
 
   // 8. Language switch
   await page.click('[data-lang="en"]');

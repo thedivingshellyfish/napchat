@@ -17,6 +17,7 @@ import { bindQr } from "./bindQr.js";
 import { bindSteps } from "./bindSteps.js";
 import { bindApiKey } from "./bindApiKey.js";
 import { creatorNav } from "./creatorNav.js";
+import { showTemperature } from "./showTemperature.js";
 import { renderRoute } from "../router/renderRoute.js";
 import { bindCards } from "./bindCards.js";
 
@@ -46,6 +47,7 @@ export function bindCreator() {
   form.addEventListener("input", (event) => {
     // The API key is not part of the setup (see bindApiKey).
     if (event.target.id.startsWith("c-ai-key")) return;
+    if (event.target.id === "c-ai-temp") showTemperature(event.target);
     window.clearTimeout(timer);
     timer = window.setTimeout(save, 400);
   });

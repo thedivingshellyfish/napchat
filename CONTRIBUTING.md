@@ -19,6 +19,16 @@ Thank you for wanting to help! napchat follows a few simple rules.
    motion: see `docs/en/accessibility-checklist.md`.
 8. **Nothing tracks.** No external scripts, fonts, analytics or requests to
    other servers – except the AI connection the facilitator chooses.
+9. **Plain language for participants.** Everything young people read
+   while they play (play screen, chat, avatar, stop / help, evaluation,
+   role and character cards) is written in plain language:
+   - at most 16 words per sentence, one idea per sentence;
+   - everyday words; explain a hard word the first time;
+   - speak to them directly ("you"), active, no passive;
+   - numbers as digits, no abbreviations, no irony.
+   `python3 tools/check_plain.py` checks the sentence length. Bots answer
+   in plain language, too (creator: "Bots answer in plain language", on
+   by default). Texts for facilitators may be longer, but keep them clear.
 
 ## Security problems
 
@@ -33,9 +43,13 @@ python3 tools/build_preload.py  # if you added/removed a .js file
 python3 tools/build_offline.py  # after any change (offline copy)
 npm install --no-save playwright@1 axe-core@4  # once, for the test
 node tests/smoke.cjs            # browser + accessibility test
-python3 -m unittest discover -s tests  # proxy tests
+python3 -m unittest discover -s tests  # proxy and serve.py tests
+node --test tests/unit/*.test.mjs     # unit tests (no browser)
+npm install --no-save eslint@9 @eslint/js@9 globals@17  # once
+npx eslint .                    # common JavaScript mistakes
 python3 tools/check_lines.py    # no line longer than 80
 python3 tools/check_i18n.py     # all languages complete
+python3 tools/check_plain.py    # short sentences for participants
 ```
 
 Then open the page with `python3 tools/serve.py` and try it with the

@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "d3f189935a6a";
+const VERSION = "7e24ff676359";
 const FILES = [
   "./",
   "index.html",
@@ -30,6 +30,9 @@ const FILES = [
   "content/de/pages/accessibility.md",
   "content/de/pages/ai-guide.md",
   "content/de/pages/credits.md",
+  "content/de/pages/feedback.md",
+  "content/de/pages/info-parents.md",
+  "content/de/pages/info-school.md",
   "content/de/pages/local.md",
   "content/de/pages/privacy.md",
   "content/de/pages/school-network.md",
@@ -42,13 +45,18 @@ const FILES = [
   "content/en/pages/accessibility.md",
   "content/en/pages/ai-guide.md",
   "content/en/pages/credits.md",
+  "content/en/pages/feedback.md",
+  "content/en/pages/info-parents.md",
+  "content/en/pages/info-school.md",
   "content/en/pages/local.md",
   "content/en/pages/privacy.md",
   "content/en/pages/school-network.md",
   "content/en/setups/purr-bowls.json",
   "content/en/ui.md",
   "js/app/earlyStart.js",
+  "js/app/endWorkshopBox.js",
   "js/app/initCopyButtons.js",
+  "js/app/initEndWorkshop.js",
   "js/app/initMenu.js",
   "js/app/initOffline.js",
   "js/app/initPrintButtons.js",
@@ -97,6 +105,7 @@ const FILES = [
   "js/cat/drawFace.js",
   "js/cat/drawMouth.js",
   "js/chat/bindChat.js",
+  "js/chat/chatAiLine.js",
   "js/chat/chatMarkdown.js",
   "js/chat/chatNames.js",
   "js/chat/chatPanel.js",
@@ -153,6 +162,7 @@ const FILES = [
   "js/creator/fieldRadios.js",
   "js/creator/fieldSelect.js",
   "js/creator/fieldSwatches.js",
+  "js/creator/fieldTemperature.js",
   "js/creator/fieldText.js",
   "js/creator/findOllama.js",
   "js/creator/importConfig.js",
@@ -170,7 +180,9 @@ const FILES = [
   "js/creator/shareLink.js",
   "js/creator/showCard.js",
   "js/creator/showStatus.js",
+  "js/creator/showTemperature.js",
   "js/creator/stepPanel.js",
+  "js/creator/temperatureText.js",
   "js/creator/testConnection.js",
   "js/creator/viewCreator.js",
   "js/i18n/applyTranslations.js",
