@@ -264,6 +264,8 @@ How this file works:
 - creator.import: Load setup file
 - creator.imported: The setup is loaded.
 - creator.importFailed: This file could not be loaded. Is it a napchat setup file?
+- creator.confirmImport: Load "{name}" (AI: {ai})? The current setup is replaced. Save it as a file first if you still need it.
+- creator.importKept: Nothing loaded: the current setup stays.
 - creator.copyLink: Copy setup link
 - creator.linkCopied: The link is copied. Open it on the workshop devices.
 - creator.linkFailed: The link could not be copied.

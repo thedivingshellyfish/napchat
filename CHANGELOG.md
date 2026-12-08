@@ -4,6 +4,16 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Fix: a setup file asks before it replaces the saved setup
+
+- "Load setup file" in the creator replaced the saved setup at once.
+  Now, if a different setup is saved, napchat asks first and names
+  the file's setup and its AI with the address – like a setup link
+  and "Start empty" already do (WCAG 3.3.4). "Cancel" keeps all.
+- On the play screen nothing changes: the file button only shows
+  when no setup is saved yet.
+- Smoke test: the file asks, "Cancel" keeps, "OK" replaces.
+
 ### Fix: a setup link asks before it replaces the saved setup
 
 - A setup link (`#/load/…`) replaced the setup saved on the device

@@ -264,6 +264,8 @@ So funktioniert diese Datei:
 - creator.import: Setup-Datei laden
 - creator.imported: Das Setup ist geladen.
 - creator.importFailed: Diese Datei ließ sich nicht laden. Ist es eine napchat-Setup-Datei?
+- creator.confirmImport: „{name}“ laden (KI: {ai})? Das aktuelle Setup wird ersetzt. Speichere es vorher als Datei, wenn du es noch brauchst.
+- creator.importKept: Nichts geladen: Das aktuelle Setup bleibt.
 - creator.copyLink: Setup-Link kopieren
 - creator.linkCopied: Der Link ist kopiert. Öffne ihn auf den Workshop-Geräten.
 - creator.linkFailed: Der Link ließ sich nicht kopieren.
