@@ -351,6 +351,39 @@ async function main() {
   await page.waitForSelector(".method-card, .gallery-card");
   await a11y(page, "methods");
 
+  // A setup link never replaces a saved setup without asking.
+  const savedSetup = await page.evaluate(() =>
+    localStorage.getItem("napchat.config"));
+  const other = await page.evaluate(async () => {
+    const { encodeConfig } = await import("./js/config/encodeConfig.js");
+    const { makeEmptyConfig } = await import(
+      "./js/config/makeEmptyConfig.js");
+    const config = makeEmptyConfig();
+    config.title = "Fremdes Setup";
+    config.ai = { preset: "custom", baseUrl: "https://example.org/v1",
+      model: "x" };
+    return encodeConfig(config);
+  });
+  await page.goto(`${BASE}#/load/${other}`);
+  await page.waitForSelector("#load-replace");
+  check(await page.evaluate(() => localStorage.getItem("napchat.config"))
+    === savedSetup && (await page.textContent("main"))
+    .includes("https://example.org/v1"),
+  "a setup link asks before it replaces the saved setup (shows its AI)");
+  await a11y(page, "load a setup link");
+  await page.click("#load-keep");
+  await page.waitForURL(/#\/play$/);
+  check(await page.evaluate(() => localStorage.getItem("napchat.config"))
+    === savedSetup, "\"Keep the current setup\" keeps it");
+  await page.goto(`${BASE}#/load/${other}`);
+  await page.click("#load-replace");
+  await page.waitForURL(/#\/play$/);
+  check(await page.evaluate(() => JSON.parse(localStorage.getItem(
+    "napchat.config")).title) === "Fremdes Setup",
+  "\"Load the setup\" replaces it");
+  await page.evaluate((saved) => localStorage.setItem("napchat.config",
+    saved), savedSetup);
+
   // 8. Language switch
   await page.click('[data-lang="en"]');
   await page.waitForFunction(() =>

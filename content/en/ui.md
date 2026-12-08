@@ -356,6 +356,10 @@ How this file works:
 - preset.load: Load the setup
 - preset.cancel: Cancel
 - load.toPlay: To the play screen
+- load.askTitle: Load this setup?
+- load.askText: This link brings a setup with these character cards:
+- load.askAi: AI:
+- load.keep: Keep the current setup
 
 ## Avatar builder
 

@@ -4,6 +4,19 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Fix: a setup link asks before it replaces the saved setup
+
+- A setup link (`#/load/…`) replaced the setup saved on the device
+  at once, without a word. A prepared workshop could so be lost by
+  one wrong click – and a stranger's link could swap the AI address
+  unnoticed.
+- Now napchat asks first, like the ready-made setups do: it shows
+  the title, the character cards and the AI (with its address) and
+  offers "Load the setup" or "Keep the current setup" (WCAG 3.3.4).
+- A device without a setup still loads the link at once: for the
+  groups, scanning the QR code is still all it takes.
+- Smoke test: the link asks, "Keep" keeps, "Load" replaces.
+
 ### Fix: the proxy follows no redirects and cuts off silent devices
 
 - **Security:** `tools/proxy.py` followed redirects of the provider
