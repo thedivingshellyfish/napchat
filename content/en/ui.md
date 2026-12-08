@@ -92,7 +92,7 @@ How this file works:
 - home.step.reflect.title: Reflect
 - home.step.reflect.text: Look at the evaluation and save it as a PDF.
 - home.methodsTitle: Ready-made methods
-- home.methodsLead: Methods you can use right away: a workshop day and three short games around the Purr AI. Read, download or print them.
+- home.methodsLead: Methods you can use right away: a workshop day and two short games around the Purr AI. Read, download or print them.
 - home.openMethod: Open method
 - home.setupLink: Load the ready-made setup
 - home.methodsFailed: The methods could not be loaded right now. Please reload the page. If that does not help, you find them in the content/ folder on GitHub.

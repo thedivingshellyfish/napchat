@@ -124,7 +124,7 @@ async function main() {
   await page.waitForSelector("#page-title");
   const cards = await page.locator(".gallery-card:not(.gallery-card--all)")
     .count();
-  check(cards >= 4, `start page shows the methods (${cards})`);
+  check(cards >= 3, `start page shows the methods (${cards})`);
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");

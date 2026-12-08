@@ -25,7 +25,7 @@ Perspektiven.
 | --- | --- |
 | Startseite | Drei Wege zum Start, Karten-Galerie der Methoden, Tag/Nacht-Look, Wiese mit Katzen und einer Qualle, die mit ihnen spielt |
 | Menü | Eine Zeile am Desktop, auf dem Handy ein kleiner Knopf „Menü“; aktuelle Seite markiert |
-| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ – lesen, herunterladen, drucken |
+| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Drei Näpfe“, „Der Regenbogenkorb“ – lesen, herunterladen, drucken |
 | Creator | 5 Schritte: Schnellstart, Rollenkarte, 1–10 Charakterkarten mit Bausteinen, Temperament und Vorschau, KI und Einstellungen (API-Schlüssel nur hier), Teilen per Datei / Link / QR-Aushang |
 | Spielen | Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, bewegte Hintergründe), Chat mit lokalem Modell / EU-API / Copy & Paste, Stopp / Hilfe, Röntgenblick, optionaler Timer |
 | Lebendige Katze | Ihr Temperament prägt, wie sie sich bewegt; sie reagiert auf die Gruppe (schnurrt bei „Danke“, winkt bei „Hallo“); Stimmung als Text („😊 Fröhlich“, abschaltbar); nach dem Chat darf sie auf die Wiese im Footer umziehen |
@@ -89,13 +89,12 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 ## Methoden
 
 1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
-2. **Die Schnurr-KI** – 45 Min., Katzengeschichte zum Mitspielen:
-   die Gruppe wird Wort für Wort zum Chatbot (Spielidee: „Menschliche
+2. **Drei Näpfe** – 30–45 Min., Katzengeschichte: die Gruppe wird
+   Wort für Wort zur Schnurr-KI und spielt dieselbe Frage mit drei
+   verschiedenen System Prompts („Näpfen“) (Spielidee: „Menschliche
    KI“, JFF)
-3. **Drei Näpfe** – 30–45 Min., baut auf der Schnurr-KI auf: dieselbe
-   Frage mit drei verschiedenen System Prompts („Näpfen“)
-4. **Der Regenbogenkorb** – 30–45 Min., baut auf der Schnurr-KI auf:
-   wie Falschinformationen entstehen, obwohl eine Quelle da ist
+3. **Der Regenbogenkorb** – 30–45 Min., Katzengeschichte: wie
+   Falschinformationen entstehen, obwohl eine Quelle da ist
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
 [docs/de/methoden-review.md](docs/de/methoden-review.md).
