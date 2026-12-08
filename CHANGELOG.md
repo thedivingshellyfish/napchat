@@ -4,6 +4,22 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Info sheets and feedback sheets to print
+
+- Three new pages, each with a print button (front matter
+  `print: true`), in English and German:
+  - "Info sheet for parents and guardians": what the workshop is
+    about, made-up characters only, no napchat account, delete
+    everything at the end, the fixed safety rule, and which AI
+    answers (copy & paste, local, online – to tick).
+  - "Info sheet for schools and organisations": goals, plan, what
+    is needed, privacy and safety, gaps for local support services.
+  - "Feedback sheets": a short one for participants (no names,
+    smileys and boxes) and a reflection sheet for the facilitator
+    (goals, diversity, safety moments, technology, time).
+- The creator links all three in "AI & settings", under "Sheets to
+  print".
+
 ### ESLint in the checks
 
 - New `eslint.config.mjs` with the recommended rules for the page

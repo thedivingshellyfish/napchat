@@ -226,6 +226,11 @@ So funktioniert diese Datei:
 - creator.groupName: Gruppen dürfen einen Gruppennamen eingeben (Titel im PDF)
 - creator.support: Anlaufstellen in deiner Region
 - creator.supportHint: Echte Angebote aus eurer Region: Name und Telefonnummer oder Website, z. B. Jugendberatung, Schulsozialarbeit, eine queere Jugendgruppe. In echter Not verweist jeder Bot auf diese Angebote und auf dich als Workshop-Leitung, und das Fenster „Stopp / Hilfe“ zeigt sie an. Bleibt das Feld leer, verweisen Bots und Fenster nur auf die Workshop-Leitung. napchat nennt von sich aus keine Nummern: Bitte prüft, dass sie bei euch stimmen.
+- creator.sheetsTitle: Blätter zum Ausdrucken
+- creator.sheetsText: Vorlagen mit Lücken zum Ausfüllen – ausdrucken oder als PDF speichern.
+- creator.sheetParents: Infoblatt für Eltern und Erziehungsberechtigte
+- creator.sheetSchool: Infoblatt für Schule und Einrichtung
+- creator.sheetFeedback: Feedbackbögen (Teilnehmende und Workshop-Leitung)
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)

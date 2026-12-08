@@ -279,6 +279,12 @@ async function main() {
   check(await page.locator("details.problem[open]").count() === 1,
     "a problem card opens with its help");
   await a11y(page, "page Download & run locally");
+  // Sheets to print: info for parents, with a print button.
+  await page.goto(`${BASE}#/page/info-parents`);
+  await page.waitForSelector('.prose--page h1');
+  check(await page.locator('main [data-action="print"]').count() === 1,
+    "the info sheet for parents opens and can be printed");
+  await a11y(page, "info sheet");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);

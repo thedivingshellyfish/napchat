@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "cd7181d8e9ee";
+const VERSION = "a8c2cdbe2329";
 const FILES = [
   "./",
   "index.html",
@@ -30,6 +30,9 @@ const FILES = [
   "content/de/pages/accessibility.md",
   "content/de/pages/ai-guide.md",
   "content/de/pages/credits.md",
+  "content/de/pages/feedback.md",
+  "content/de/pages/info-parents.md",
+  "content/de/pages/info-school.md",
   "content/de/pages/local.md",
   "content/de/pages/privacy.md",
   "content/de/pages/school-network.md",
@@ -42,6 +45,9 @@ const FILES = [
   "content/en/pages/accessibility.md",
   "content/en/pages/ai-guide.md",
   "content/en/pages/credits.md",
+  "content/en/pages/feedback.md",
+  "content/en/pages/info-parents.md",
+  "content/en/pages/info-school.md",
   "content/en/pages/local.md",
   "content/en/pages/privacy.md",
   "content/en/pages/school-network.md",

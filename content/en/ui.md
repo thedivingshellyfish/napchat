@@ -226,6 +226,11 @@ How this file works:
 - creator.groupName: Groups may enter a group name (title of the PDF)
 - creator.support: Support services in your region
 - creator.supportHint: Real offers from your region: name and phone number or website, e.g. youth counselling, school social work, a queer youth group. In real need, every bot points to these offers and to you as workshop leader, and the "Stop / help" window shows them. If the field stays empty, bots and window point to the workshop leader only. napchat names no numbers by itself: please check that they are right where you are.
+- creator.sheetsTitle: Sheets to print
+- creator.sheetsText: Templates with gaps to fill in – print them or save them as PDF.
+- creator.sheetParents: Info sheet for parents and guardians
+- creator.sheetSchool: Info sheet for schools and organisations
+- creator.sheetFeedback: Feedback sheets (participants and facilitator)
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)
