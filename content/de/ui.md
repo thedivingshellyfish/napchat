@@ -356,6 +356,10 @@ So funktioniert diese Datei:
 - preset.load: Setup laden
 - preset.cancel: Abbrechen
 - load.toPlay: Zum Spielbildschirm
+- load.askTitle: Dieses Setup laden?
+- load.askText: Dieser Link bringt ein Setup mit diesen Charakterkarten:
+- load.askAi: KI:
+- load.keep: Aktuelles Setup behalten
 
 ## Avatar-Baukasten
 
