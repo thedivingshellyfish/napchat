@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "73b044f4431d";
+const VERSION = "e20ffb62ad50";
 const FILES = [
   "./",
   "index.html",
@@ -113,6 +113,7 @@ const FILES = [
   "js/chat/renderMessage.js",
   "js/chat/saveChat.js",
   "js/chat/sendChat.js",
+  "js/chat/setApiKey.js",
   "js/chat/xrayBox.js",
   "js/config/aiPresets.js",
   "js/config/backgrounds.js",
@@ -284,6 +285,7 @@ const FILES = [
   "js/util/fetchText.js",
   "js/util/inkFor.js",
   "js/util/lanAddress.js",
+  "js/util/originOf.js",
   "js/util/pickFrom.js",
   "js/util/qrSvg.js",
   "js/util/randomItem.js",

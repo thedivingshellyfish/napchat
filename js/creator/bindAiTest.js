@@ -41,7 +41,7 @@ export function bindAiTest(form) {
     result.textContent = t("test.running");
     const answer = await testConnection({ preset: preset(),
       baseUrl: url.value.trim(), model: model.value.trim(),
-      key: preset()?.mode === "api" ? getApiKey() : "" });
+      key: preset()?.mode === "api" ? getApiKey(url.value) : "" });
     button.disabled = false;
     if (!form.isConnected) return;
     const list = form.querySelector("#c-ai-models");

@@ -10,15 +10,16 @@ import { getApiKey } from "../chat/getApiKey.js";
  * never reads it into the setup.
  *
  * @param {boolean} hidden - true if the chosen AI needs no key
+ * @param {string} baseUrl - the AI address (the key belongs to it)
  * @returns {string} HTML
  */
-export function fieldApiKey(hidden) {
+export function fieldApiKey(hidden, baseUrl) {
   return `<div class="field ai-key" ${hidden ? "hidden" : ""}>
     <label for="c-ai-key">${t("creator.aiKey")}</label>
     <p class="field-hint" id="c-ai-key-hint">${t("creator.aiKeyHint")}</p>
     <input id="c-ai-key" type="password" autocomplete="off"
       spellcheck="false" aria-describedby="c-ai-key-hint"
-      value="${escapeHtml(getApiKey())}">
+      value="${escapeHtml(getApiKey(baseUrl))}">
   </div>
   <div class="field field--check ai-key" ${hidden ? "hidden" : ""}>
     <input id="c-ai-key-show" type="checkbox">

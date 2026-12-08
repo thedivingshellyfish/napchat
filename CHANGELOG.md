@@ -4,6 +4,22 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Fix: the API key stays with its AI address
+
+- **Security:** the API key typed in the creator was sent to
+  whatever AI address the current setup named. A setup from a link,
+  a QR code or a file with another address (opened in the same tab)
+  could so receive the key without anybody noticing.
+- The key now belongs to the address it was typed in for (scheme,
+  host and port). For any other address there is no key, and the
+  chat asks for it again. Changing the AI or the address in the
+  creator takes the key along – only there, where both are visible.
+- Only AIs that need a key get one: local AIs and the napchat proxy
+  never do.
+- A key typed in before this fix is not used any more: type it in
+  once more in the creator, step 4.
+- Smoke test: the key goes only to the address it was typed in for.
+
 ### Round 24: the ready-made setup sits on "Three Bowls"
 
 - **Fix:** the button "Load the ready-made setup" was on the card of
