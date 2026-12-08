@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "e78ad8baf6c7";
+const VERSION = "648379b17f6e";
 const FILES = [
   "./",
   "index.html",
@@ -48,7 +48,9 @@ const FILES = [
   "content/en/setups/purr-bowls.json",
   "content/en/ui.md",
   "js/app/earlyStart.js",
+  "js/app/endWorkshopBox.js",
   "js/app/initCopyButtons.js",
+  "js/app/initEndWorkshop.js",
   "js/app/initMenu.js",
   "js/app/initOffline.js",
   "js/app/initPrintButtons.js",

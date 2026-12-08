@@ -274,6 +274,11 @@ So funktioniert diese Datei:
 - creator.deleteAll: Alles auf diesem Gerät löschen
 - creator.confirmDelete: Setup und alle napchat-Einstellungen auf diesem Gerät löschen?
 - creator.deleted: Alles auf diesem Gerät ist gelöscht.
+- end.title: Workshop vorbei?
+- end.text: Ein Klick löscht alles, was napchat auf diesem Gerät gespeichert hat: Setup, Chats, Avatare, Auswertungen, den API-Key und alle Einstellungen. Danach ist das Gerät bereit für die nächste Gruppe. Speichert oder druckt vorher, was ihr behalten wollt.
+- end.button: Alles auf diesem Gerät löschen
+- end.confirm: Workshop beenden und alles löschen, was napchat auf diesem Gerät gespeichert hat (Setup, Chats, Avatare, Auswertungen, API-Key)? Das lässt sich nicht rückgängig machen.
+- end.done: Alles ist gelöscht. Das Gerät ist bereit für die nächste Gruppe.
 - creator.saved: Auf diesem Gerät gespeichert.
 - creator.saveFull: Speichern ging nicht: Der Browser-Speicher ist voll. Versuch ein kleineres Hintergrundbild.
 

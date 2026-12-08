@@ -274,6 +274,11 @@ How this file works:
 - creator.deleteAll: Delete everything on this device
 - creator.confirmDelete: Delete the setup and all napchat settings on this device?
 - creator.deleted: Everything is deleted on this device.
+- end.title: Workshop over?
+- end.text: One click deletes everything napchat saved on this device: setup, chats, avatars, evaluations, the API key and all settings. Then the device is ready for the next group. Save or print what you want to keep first.
+- end.button: Delete everything on this device
+- end.confirm: End the workshop and delete everything napchat saved on this device (setup, chats, avatars, evaluations, API key)? This cannot be undone.
+- end.done: Everything is deleted. This device is ready for the next group.
 - creator.saved: Saved on this device.
 - creator.saveFull: Could not save: the browser storage is full. Try a smaller background picture.
 

@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### "Workshop over?": delete everything on the device with one click
+
+- A box **"Workshop over?"** below the cards on the play screen and
+  at the end of the evaluation: one button, one question, and
+  everything napchat saved on this device is gone – setup, chats,
+  avatars, evaluations, API key, settings. Then the start page shows,
+  ready for the next group. Not printed with the evaluation.
+- Before, this was only in the creator's last step, where groups and
+  facilitators rarely look at the end of a workshop.
+- Smoke test: after the click no setup, chat, avatar, evaluation or
+  key is left; the box has no accessibility barriers.
+
 ### A fixed safety rule for every bot, no hard-coded helplines
 
 - **Every bot instruction now ends with a fixed safety rule** that no

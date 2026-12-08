@@ -443,6 +443,21 @@ async function main() {
     "napchat.config")).title === "Fremde Datei");
   check(true, "a setup file replaces it after \"OK\"");
 
+  // End of the workshop: one click deletes everything on the device.
+  await page.goto(`${BASE}#/play`);
+  await page.waitForSelector('[data-action="end-workshop"]');
+  await a11y(page, "play screen with \"Workshop over?\"");
+  page.once("dialog", (d) => d.accept());
+  await page.click('[data-action="end-workshop"]');
+  await page.waitForFunction(() => location.hash === "#/" &&
+    !localStorage.getItem("napchat.config"));
+  const left = await page.evaluate(() => [localStorage, sessionStorage]
+    .flatMap((store) => Object.keys(store))
+    .filter((key) => /^napchat\.(config|chat|avatar|report|apikey)/
+      .test(key)));
+  check(left.length === 0,
+    `"Delete everything on this device" leaves nothing (${left})`);
+
   // 8. Language switch
   await page.click('[data-lang="en"]');
   await page.waitForFunction(() =>
