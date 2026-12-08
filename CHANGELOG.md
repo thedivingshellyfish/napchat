@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Proxy: at most 20 connections, a clear note at the start
+
+- `tools/proxy.py` takes at most 20 connections at the same time
+  (MAX_OPEN). One more gets "429 slow down" at once, without a thread
+  of its own – so many open connections cannot use up the laptop.
+- At the start the proxy says that every device in the network can
+  reach it (only the room code keeps others out), shows its limits
+  and reminds to delete the key after the workshop.
+- Page "School network" mentions both. New test in
+  `tests/test_proxy.py`.
+
 ### serve.py serves only what the page needs
 
 - `tools/serve.py` now answers only for index.html, sw.js,

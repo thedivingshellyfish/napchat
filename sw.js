@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "84877e38d102";
+const VERSION = "4462be443832";
 const FILES = [
   "./",
   "index.html",

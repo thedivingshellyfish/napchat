@@ -21,6 +21,7 @@ import json
 import socket
 import sys
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -271,6 +272,37 @@ class ProxyTest(unittest.TestCase):
             # "" = the proxy closed the connection (no wait for ever).
             self.assertEqual(device.recv(1024), b"")
         self.assertEqual(self.seen, [])
+
+    def test_too_many_connections_at_once(self):
+        """All slots in use: one more is told to slow down at once."""
+        handler = proxy.make_handler(
+            self.seen_url(), KEY, ROOM, proxy.Limit(10), proxy.Limit(30),
+            proxy.Count())
+        server = proxy.ProxyServer(("127.0.0.1", 0), handler, max_open=2)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        port = server.server_address[1]
+        try:
+            # Two devices that open a connection and say nothing.
+            quiet = [socket.create_connection(("127.0.0.1", port))
+                     for _ in range(2)]
+            time.sleep(0.3)
+            with socket.create_connection(("127.0.0.1", port)) as third:
+                third.settimeout(5)
+                self.assertIn(b"429", third.recv(1024))
+            for device in quiet:
+                device.close()
+            time.sleep(0.3)
+            # Slots free again: a chat passes.
+            url = f"http://127.0.0.1:{port}"
+            request = urllib.request.Request(
+                url + f"/{ROOM}/v1/chat/completions", method="POST",
+                data=b'{"model":"m","messages":[]}',
+                headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=10) as reply:
+                self.assertEqual(reply.status, 200)
+        finally:
+            server.shutdown()
+            server.server_close()
 
     def test_get_and_options_show_no_secrets(self):
         """Sign of life and CORS answer: no key, no room code."""

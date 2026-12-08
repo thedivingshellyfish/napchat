@@ -39,6 +39,9 @@ Safety, kept simple:
 - At most 10 requests per minute from one device and 30 per minute
   in total, so one busy group cannot block the others and the costs
   stay small. Wrong room codes count, too (no guessing).
+- At most 20 connections at the same time (MAX_OPEN). One more gets
+  "429 slow down" at once, so many open connections cannot use up
+  the laptop.
 - Redirects from the provider are not followed: the key goes only
   to the address given at the start.
 - Use a project key with a spending limit, only for the workshop,
@@ -70,6 +73,8 @@ PER_MINUTE = 30
 WAIT = 90
 # Longest silence while a device sends its request (seconds).
 READ_WAIT = 15
+# Most connections at the same time (each one is a thread).
+MAX_OPEN = 20
 # Room codes: small letters, digits and "-" (safe in a link).
 ROOM_PATTERN = re.compile(r"^[a-z0-9-]{6,40}$")
 # No 0/o and 1/l/i: easy to read out and to type.
@@ -183,6 +188,47 @@ def limit_answer(body):
             if ok and wanted > 0 else MAX_TOKENS
     chat["n"] = 1
     return json.dumps(chat).encode()
+
+
+class ProxyServer(ThreadingHTTPServer):
+    """A threading server with at most `max_open` connections.
+
+    One more is answered "429 slow down" at once and closed, without
+    a thread of its own.
+    """
+
+    daemon_threads = True
+    BUSY = (b"HTTP/1.0 429 Too Many Requests\r\n"
+            b"Access-Control-Allow-Origin: *\r\n"
+            b"Content-Type: application/json\r\n"
+            b"Content-Length: 21\r\nConnection: close\r\n\r\n"
+            b'{"error":"slow down"}')
+
+    def __init__(self, address, handler, max_open=MAX_OPEN):
+        self.open_slots = threading.BoundedSemaphore(max_open)
+        super().__init__(address, handler)
+
+    def process_request(self, request, client_address):
+        """Take a slot, or say "slow down" when all are in use."""
+        if not self.open_slots.acquire(blocking=False):
+            try:
+                request.sendall(self.BUSY)
+            except OSError:
+                pass
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self.open_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        """Handle the connection; give the slot back afterwards."""
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.open_slots.release()
 
 
 def make_handler(upstream, key, room, device, total, count):
@@ -321,12 +367,21 @@ def main():
     count = Count()
     handler = make_handler(upstream, key.strip(), room,
                            Limit(PER_DEVICE), Limit(PER_MINUTE), count)
-    server = ThreadingHTTPServer(("0.0.0.0", port), handler)
+    server = ProxyServer(("0.0.0.0", port), handler)
     print(f"napchat proxy → {upstream}")
     print(f"Room code: {room}")
     print("In the creator, step 4: AI 'napchat proxy', address")
     print(f"    http://{lan_address() or '<this-laptop>'}:{port}/{room}/v1")
-    print("Stop: Ctrl+C")
+    print()
+    print("Note: every device in this network can reach the proxy.")
+    print("Only the room code keeps others out – use it only in the")
+    print("workshop network, not in a café or a public Wi-Fi.")
+    print(f"Limits: {PER_DEVICE} chats per minute per device, "
+          f"{PER_MINUTE} in total,")
+    print(f"{MAX_OPEN} connections at the same time, answers up to "
+          f"{MAX_TOKENS} tokens.")
+    print("Stop: Ctrl+C – and delete the key at the provider after "
+          "the workshop.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
