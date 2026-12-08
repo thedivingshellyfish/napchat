@@ -384,6 +384,29 @@ async function main() {
   await page.evaluate((saved) => localStorage.setItem("napchat.config",
     saved), savedSetup);
 
+  // A setup file in the creator, too: asks first, "Cancel" keeps.
+  await page.goto(`${BASE}#/creator`);
+  await page.reload();
+  await page.click('.creator-nav-step[data-step-go="start"]');
+  const file = { name: "fremd.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ napchat: 1,
+      title: "Fremde Datei", cards: [{ name: "X" }],
+      ai: { preset: "custom", baseUrl: "https://example.org/v1" } })) };
+  let asked = "";
+  page.once("dialog", (d) => { asked = d.message(); d.dismiss(); });
+  await page.setInputFiles('[data-action="import"]', file);
+  // The file is read in the background: give it a moment.
+  await page.waitForTimeout(500);
+  check(asked.includes("Fremde Datei") &&
+    asked.includes("https://example.org/v1") &&
+    await page.evaluate(() => localStorage.getItem("napchat.config"))
+    === savedSetup, "a setup file asks before it replaces (Cancel keeps)");
+  page.once("dialog", (d) => d.accept());
+  await page.setInputFiles('[data-action="import"]', file);
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem(
+    "napchat.config")).title === "Fremde Datei");
+  check(true, "a setup file replaces it after \"OK\"");
+
   // 8. Language switch
   await page.click('[data-lang="en"]');
   await page.waitForFunction(() =>
