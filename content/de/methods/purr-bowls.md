@@ -12,7 +12,7 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 # Drei Näpfe
 
-> **ℹ️ Diese Methode beruht auf 'Die perfekte Queer-KI selbst bauen'.** Sie beruht auf dem Konzept **„Die perfekte Freundin\* selber bauen“** von [MEKO Neukölln](https://meko-neukoelln.de/), veröffentlicht unter der Lizenz [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). napchat hat sie für das Thema „Vielfalt, Queerness und KI“ bearbeitet und an napchat angepasst. Auch diese Fassung steht unter **CC BY-NC-SA 4.0**: Ihr dürft sie teilen und verändern – mit Namensnennung (MEKO Neukölln und napchat), nicht kommerziell und unter derselben Lizenz. Mehr dazu unter [Quellen und Lizenz](#/method/build-your-bot/quellen-und-lizenz).
+> **ℹ️ Die Spielidee ist nicht von napchat.** Sie stammt aus der Methode [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von JFF Demokratie / Projekt Spielräume. Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Diese Lizenz erlaubt keine Bearbeitung – deshalb hat napchat den Originaltext weder übernommen noch verändert. Diese Anleitung ist eine eigene, neu geschriebene Katzengeschichte von napchat und steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Mehr dazu unter [Quellen und Lizenz](#/method/purr-bowls/quellen-und-lizenz).
 
 **Eine Schnurr-KI-Geschichte über unsichtbare Regeln: Wer füllt den Napf – und was steckt danach in jeder Antwort?**
 
@@ -23,7 +23,6 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 | Gruppe | 6–25 Personen |
 | Material | Namensschilder (Katzennamen), drei **Napf-Karten** A, B und C (ausgedruckt), ein echter Napf oder eine Schale, Tafel oder Flipchart; optional ein Gerät mit napchat |
 | Ziel | Verstehen, was ein System Prompt ist, wie er Ton und Inhalt aller Antworten steuert – und wer bei echten KI-Systemen über diese Regeln entscheidet |
-| Baut auf | [Die Schnurr-KI](#/method/purr-ai) – gut direkt danach, geht aber auch allein |
 
 ## Die Geschichte
 
@@ -45,7 +44,7 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 ## Kapitel 1: Die Schnurr-KI wird wach
 
-Die Gruppe spielt die Schnurr-KI aus der Methode [Die Schnurr-KI](#/method/purr-ai). Wer sie gerade gespielt hat, startet sofort. Sonst die Regeln kurz erklären:
+Die Gruppe wird selbst zur Schnurr-KI. Die Leitung erklärt kurz die Regeln:
 
 - Alle haben einen **Katzennamen**. Die meisten sind **Schnurr-Neuronen** und bilden zusammen die Schnurr-KI, wenige sind **Besuchskatzen** und stellen Fragen.
 - Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei bis vier Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
@@ -87,7 +86,7 @@ Weitere Fragen für die Runden:
 - **Unsichtbar:** Echte Chatbots bekommen vor jedem Gespräch einen System Prompt. Wer chattet, sieht ihn nicht.
 - **Wirkt überall:** Ein einziger Satz im Napf verändert alle Antworten – auch zu Themen, die darin gar nicht vorkommen.
 - **Wer füllt den Napf?** Bei echten KIs die Firmen, die sie anbieten. Sie entscheiden, was „hilfreich“ und was „normal“ ist.
-- **Der Napf ist nicht alles:** Auch mit Napf B stocken die Neuronen bei seltenen Wörtern. Der Napf ändert die Regeln, nicht den Wortschatz (siehe [Die Schnurr-KI](#/method/purr-ai), Kapitel 4).
+- **Der Napf ist nicht alles:** Auch mit Napf B stocken die Neuronen bei seltenen Wörtern. Der Napf ändert die Regeln, nicht den Wortschatz.
 
 ## Kapitel 5: Reflexion – Wer füllt den Napf?
 

@@ -23,7 +23,6 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 | Group | 6–25 people |
 | Material | Name tags (cat names), fact sheet "Rainbow Basket" (printed for half the group), board or flip chart; optional: a device with napchat |
 | Aim | Understand how hallucinations appear, why you can't see them in an answer – and why AI makes more mistakes on niche topics (often queer topics) |
-| Builds on | [The Purr AI](#/method/purr-ai) – good right after it, but works on its own too |
 
 ## The story
 
@@ -43,7 +42,7 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 ## Chapter 1: The Purr AI wakes up
 
-The group plays the Purr AI from the method [The Purr AI](#/method/purr-ai). If you just played it, start right away. Otherwise explain the rules briefly:
+The group becomes the Purr AI. The facilitator explains the rules briefly:
 
 - Everyone has a **cat name**. Most are **purr neurons** and together form the Purr AI, a few are **visiting cats** and ask questions.
 - The neurons answer **in turn**, **each cat says three or four words**, until a sentence is finished or the visiting cat says "Thank you!".

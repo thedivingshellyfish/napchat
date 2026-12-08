@@ -4,6 +4,23 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### The method "The Purr AI" is taken out; "Three Bowls" credits JFF again
+
+- **"The Purr AI" is no longer part of napchat** (for now). Its order
+  of chapters, its explanations and some wordings followed the method
+  "Menschliche KI" (JFF) too closely. That text is licensed CC BY-ND
+  4.0, which allows no adaptations. Until this is cleared with JFF,
+  the method is out.
+- "Three Bowls" and "The Rainbow Basket" now stand on their own:
+  chapter 1 explains the game, no link to the old method.
+- **"Three Bowls" credits the right source again:** its game idea
+  comes from "Menschliche KI" (JFF), not from MEKO Neukölln. The text
+  is napchat's own, under CC BY 4.0 – as its sources section, the
+  credits and the README already said.
+- Start page, credits and README list two short games instead of
+  three. The ready-made setup "Three Bowls" (also via the old address
+  `#/preset/purr-ai`) still works.
+
 ### How to report a security problem
 
 - New `SECURITY.md` (en + de): report security problems privately on

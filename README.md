@@ -24,7 +24,7 @@ With a focus on diversity and intersectional perspectives.
 | --- | --- |
 | Start page | Three ways to start, a card gallery of the methods, day/night look, a meadow with cats and a jellyfish that plays with them |
 | Menu | One row on desktop, a small "Menu" button on phones; current page marked |
-| Methods | Workshop day "Build the perfect queer AI", "The Purr AI", "Three Bowls", "The Rainbow Basket" – read, download, print |
+| Methods | Workshop day "Build the perfect queer AI", "Three Bowls", "The Rainbow Basket" – read, download, print |
 | Creator | 5 steps: quick start, role card, 1–10 character cards with building blocks, temperament and preview, AI and settings (API key only here), share by file / link / QR poster |
 | Play | Avatar builder (fur, pattern, eyes, nose, 17 extras, moving backgrounds), chat with a local model / EU API / copy & paste, stop / help, x-ray view, optional timer |
 | Live cat | Its temperament shapes how it moves; it reacts to the group (purrs at "thanks", waves at "hello"); its mood as text ("😊 happy", can be switched off); after the chat it may move to the meadow in the footer |
@@ -89,12 +89,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 ## Methods
 
 1. **Build the perfect queer AI** – 4.5 h workshop day
-2. **The Purr AI** – 45 min cat story game: the group becomes a
-   chatbot, word by word (game idea: "Menschliche KI", JFF)
-3. **Three Bowls** – 30–45 min, builds on the Purr AI: the same
-   question with three different system prompts ("bowls")
-4. **The Rainbow Basket** – 30–45 min, builds on the Purr AI: how
-   false information appears even with a source
+2. **Three Bowls** – 30–45 min cat story: the group becomes the Purr
+   AI, word by word, and plays the same question with three different
+   system prompts ("bowls") (game idea: "Menschliche KI", JFF)
+3. **The Rainbow Basket** – 30–45 min cat story: how false
+   information appears even with a source
 
 What we changed compared to the drafts and why:
 [docs/en/method-review.md](docs/en/method-review.md).

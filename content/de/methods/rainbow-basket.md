@@ -23,7 +23,6 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 | Gruppe | 6–25 Personen |
 | Material | Namensschilder (Katzennamen), Faktenblatt „Regenbogenkorb“ (für die halbe Gruppe ausgedruckt), Tafel oder Flipchart; optional ein Gerät mit napchat |
 | Ziel | Verstehen, wie Halluzinationen entstehen, warum man sie einer Antwort nicht ansieht – und warum KI bei Nischenthemen (oft queeren Themen) mehr Fehler macht |
-| Baut auf | [Die Schnurr-KI](#/method/purr-ai) – gut direkt danach, geht aber auch allein |
 
 ## Die Geschichte
 
@@ -43,7 +42,7 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 ## Kapitel 1: Die Schnurr-KI wird wach
 
-Die Gruppe spielt die Schnurr-KI aus der Methode [Die Schnurr-KI](#/method/purr-ai). Wer sie gerade gespielt hat, startet sofort. Sonst die Regeln kurz erklären:
+Die Gruppe wird selbst zur Schnurr-KI. Die Leitung erklärt kurz die Regeln:
 
 - Alle haben einen **Katzennamen**. Die meisten sind **Schnurr-Neuronen** und bilden zusammen die Schnurr-KI, wenige sind **Besuchskatzen** und stellen Fragen.
 - Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei bis vier Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.

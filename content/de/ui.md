@@ -92,7 +92,7 @@ So funktioniert diese Datei:
 - home.step.reflect.title: Reflektieren
 - home.step.reflect.text: Auswertung ansehen und als PDF speichern.
 - home.methodsTitle: Fertige Methoden
-- home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und drei kurze Spiele rund um die Schnurr-KI. Lesen, herunterladen oder ausdrucken.
+- home.methodsLead: Methoden, die du sofort nutzen kannst: ein Workshop-Tag und zwei kurze Spiele rund um die Schnurr-KI. Lesen, herunterladen oder ausdrucken.
 - home.openMethod: Methode öffnen
 - home.setupLink: Fertiges Setup laden
 - home.methodsFailed: Die Methoden konnten gerade nicht geladen werden. Bitte lade die Seite neu. Hilft das nicht, findest du sie im Ordner content/ auf GitHub.

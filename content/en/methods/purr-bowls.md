@@ -12,7 +12,7 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 # Three Bowls
 
-> **ℹ️ This method based on the concept 'Build the perfect queer AI'.** It is based on the concept **"Die perfekte Freundin\* selber bauen"** (build the perfect friend\* yourself) by [MEKO Neukölln](https://meko-neukoelln.de/), published under the licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). napchat adapted it for the topic "diversity, queerness and AI" and for napchat. This version is under **CC BY-NC-SA 4.0**, too: you may share and change it – with attribution (MEKO Neukölln and napchat), non-commercially and under the same licence. More under [Sources and licence](#/method/build-your-bot/sources-and-licence).
+> **ℹ️ The game idea is not by napchat.** It comes from the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie / project Spielräume. The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). This licence allows no changes – so napchat neither copied nor changed the original text. This guide is napchat's own, newly written cat story and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More under [Sources and licence](#/method/purr-bowls/sources-and-licence).
 
 **A Purr AI story about invisible rules: who fills the bowl – and what ends up in every answer?**
 
@@ -23,7 +23,6 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 | Group | 6–25 people |
 | Material | Name tags (cat names), three **bowl cards** A, B and C (printed), a real bowl or dish, board or flip chart; optional: a device with napchat |
 | Aim | Understand what a system prompt is, how it steers the tone and content of every answer – and who decides on these rules in real AI systems |
-| Builds on | [The Purr AI](#/method/purr-ai) – good right after it, but works on its own too |
 
 ## The story
 
@@ -45,7 +44,7 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 ## Chapter 1: The Purr AI wakes up
 
-The group plays the Purr AI from the method [The Purr AI](#/method/purr-ai). If you just played it, start right away. Otherwise explain the rules briefly:
+The group becomes the Purr AI. The facilitator explains the rules briefly:
 
 - Everyone has a **cat name**. Most are **purr neurons** and together form the Purr AI, a few are **visiting cats** and ask questions.
 - The neurons answer **in turn**, **each cat says three or four words**, until a sentence is finished or the visiting cat says "Thank you!".
@@ -87,7 +86,7 @@ More questions for the rounds:
 - **Invisible:** real chatbots get a system prompt before every conversation. The person chatting doesn't see it.
 - **Works everywhere:** one single sentence in the bowl changes all answers – even on topics it doesn't mention.
 - **Who fills the bowl?** For real AIs, the companies that offer them. They decide what is "helpful" and what is "normal".
-- **The bowl isn't everything:** even with bowl B the neurons get stuck on rare words. The bowl changes the rules, not the vocabulary (see [The Purr AI](#/method/purr-ai), chapter 4).
+- **The bowl isn't everything:** even with bowl B the neurons get stuck on rare words. The bowl changes the rules, not the vocabulary.
 
 ## Chapter 5: Reflection – who fills the bowl?
 
