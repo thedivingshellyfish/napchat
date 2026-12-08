@@ -31,13 +31,16 @@ Safety, kept simple:
 - Only POST <room>/v1/chat/completions is passed on, nothing else.
   Answers that come word by word ("stream") are passed on piece by
   piece, as they arrive.
-- Requests are at most 64 KB.
+- Requests are at most 64 KB. A device that stops sending halfway
+  is cut off after READ_WAIT seconds, so it cannot block the proxy.
 - Every answer is at most 600 tokens (a few paragraphs) and comes
   once (n = 1), whatever the setup asks for: a bot that rambles on
   cannot run up the costs.
 - At most 10 requests per minute from one device and 30 per minute
   in total, so one busy group cannot block the others and the costs
   stay small. Wrong room codes count, too (no guessing).
+- Redirects from the provider are not followed: the key goes only
+  to the address given at the start.
 - Use a project key with a spending limit, only for the workshop,
   and delete it afterwards.
 When you stop the proxy (Ctrl+C), it says how many chats it passed
@@ -65,6 +68,8 @@ MAX_TOKENS = 600
 PER_DEVICE = 10
 PER_MINUTE = 30
 WAIT = 90
+# Longest silence while a device sends its request (seconds).
+READ_WAIT = 15
 # Room codes: small letters, digits and "-" (safe in a link).
 ROOM_PATTERN = re.compile(r"^[a-z0-9-]{6,40}$")
 # No 0/o and 1/l/i: easy to read out and to type.
@@ -77,6 +82,18 @@ CORS = {
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "600",
 }
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: it would carry the key elsewhere."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        """Say no: urllib then reports the redirect as an HTTPError."""
+        return None
+
+
+# Opens the provider's address, and nothing it points on to.
+OPEN = urllib.request.build_opener(NoRedirect).open
 
 
 class Limit:
@@ -177,6 +194,9 @@ def make_handler(upstream, key, room, device, total, count):
     class Handler(BaseHTTPRequestHandler):
         """Pass chats on to the provider, with the key added."""
 
+        # Cut off a device that stops sending (socket timeout).
+        timeout = READ_WAIT
+
         def send(self, status, body=b"", kind="application/json"):
             """Answer with a status, CORS headers and a body."""
             self.send_response(status)
@@ -234,13 +254,16 @@ def make_handler(upstream, key, room, device, total, count):
                 headers={"Content-Type": "application/json",
                          "Authorization": f"Bearer {key}"})
             try:
-                with urllib.request.urlopen(request, timeout=WAIT) as reply:
+                with OPEN(request, timeout=WAIT) as reply:
                     count.add(True)
                     kind = reply.headers.get("Content-Type", "")
                     if kind.startswith("text/event-stream"):
                         return self.stream(reply)
                     self.send(reply.status, reply.read())
             except urllib.error.HTTPError as error:
+                if 300 <= error.code < 400:
+                    # A redirect: not followed (see NoRedirect).
+                    return self.refuse(502, b'{"error":"redirect"}')
                 # Pass the status on (401, 404, 429 …): napchat
                 # explains it in plain words. The provider's text is
                 # not passed on: it could repeat parts of the key.

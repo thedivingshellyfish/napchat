@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Fix: the proxy follows no redirects and cuts off silent devices
+
+- **Security:** `tools/proxy.py` followed redirects of the provider
+  (301, 302, 303) – with the API key in the request. Now it follows
+  none and answers 502: the key goes only to the address given at
+  the start.
+- A device that starts a request and then stops sending kept one
+  connection of the proxy busy for ever. Now it is cut off after
+  15 seconds (`READ_WAIT`).
+- Tests: no redirect is followed; a silent device is cut off.
+
 ### Fix: the API key stays with its AI address
 
 - **Security:** the API key typed in the creator was sent to
