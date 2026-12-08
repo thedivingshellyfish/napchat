@@ -63,6 +63,16 @@ Links mit anderen Schemata als http, https und mailto (z. B.
 `javascript:`) werden zu `#`. Das ist wichtig für Runde 2, wenn Configs
 importiert werden.
 
+Eine zweite Mauer: `index.html` setzt eine Content Security Policy. Nur
+napchats eigene Skriptdateien laufen – kein Inline-Code, kein `onclick`,
+kein `eval` –, so könnte selbst Text, der unmaskiert durchrutscht,
+nichts ausführen. Bilder nur von napchat oder als `data:` (eigenes
+Hintergrundbild). `connect-src` bleibt für http und https offen: Die KI
+kann auf dem Laptop, im WLAN oder bei einem EU-Anbieter laufen.
+Style-Attribute sind erlaubt, weil die Zeichnungen damit ihre Farben
+setzen. Neuer Code darf keine Inline-Skripte brauchen; der Smoke-Test
+schlägt bei jedem CSP-Verstoß fehl (er erscheint als Konsolenfehler).
+
 ## Schritt-für-Schritt-Anleitungen in Seiten
 
 Seiten können ein paar zusätzliche Blöcke enthalten, geschrieben als

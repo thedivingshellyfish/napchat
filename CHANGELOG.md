@@ -4,6 +4,37 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### How to report a security problem
+
+- New `SECURITY.md` (en + de): report security problems privately on
+  GitHub (Security → Report a vulnerability), what helps, what counts
+  – and that an AI's answer is a topic for the workshop, not a
+  security problem. CONTRIBUTING links to it.
+- `.github/dependabot.yml`: a pull request once a month when a GitHub
+  Action used by the checks or the release has a new version.
+
+### Content Security Policy
+
+- `index.html` now sets a Content Security Policy: only napchat's own
+  script files run – no inline code, no `onclick`, no `eval`, no
+  plugins. A second wall behind the escaping: even text that slipped
+  through could not run as code.
+- Pictures only from napchat or `data:` (own background image). The
+  AI may still live anywhere (http and https stay open for chats).
+- Smoke test: runs axe from the test (not as a page script) and fails
+  on every CSP violation; architecture docs explain the policy.
+
+### Long chats send only their end
+
+- The whole chat went to the AI with every message. Long chats so
+  cost more and more on paid AIs, and small local models lost the
+  thread or answered nothing once their memory was full.
+- Now only the last 20 messages (about 10 rounds) are sent, always
+  starting with a message of the group. The bot instruction is sent
+  every time, so the character stays the same. The chat on the
+  screen, the saved chat and the evaluation keep everything.
+- Smoke test: a long chat sends only its end.
+
 ### Fix: word-by-word answers with "\r\n" line ends
 
 - Some AI servers end the lines of a word-by-word answer with
