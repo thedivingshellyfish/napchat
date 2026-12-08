@@ -264,4 +264,8 @@ the one ready-made method.
 - `tests/smoke.cjs` walks the main paths in a real browser and runs
   axe-core (WCAG 2.2 A and AA) on the main pages in the day and the
   night look. axe is installed only for the test.
-- `tests/test_proxy.py` tests the proxy with a pretend provider.
+- `tests/test_proxy.py` tests the proxy with a pretend provider,
+  `tests/test_serve.py` that serve.py serves only the page.
+- `tests/unit/*.test.mjs` test small parts without a browser
+  (`node --test`): setup check, safe links and Markdown, the stream
+  reader, the short chat history and the API key per address.

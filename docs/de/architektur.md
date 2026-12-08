@@ -268,4 +268,9 @@ Neue Adressen: `#/creator`, `#/try` (mit Look-Panel), `#/play`,
   und lässt axe-core (WCAG 2.2 A und AA) über die Hauptseiten laufen,
   im Tag- und im Nacht-Look. axe wird nur für den Test installiert.
 - `tests/test_proxy.py` testet den Proxy mit einem nachgebauten
-  Anbieter.
+  Anbieter, `tests/test_serve.py`, dass serve.py nur die Seite
+  ausliefert.
+- `tests/unit/*.test.mjs` testen kleine Teile ohne Browser
+  (`node --test`): Setup-Prüfung, sichere Links und Markdown, das
+  Lesen der Wort-für-Wort-Antwort, den gekürzten Chatverlauf und den
+  API-Schlüssel je Adresse.

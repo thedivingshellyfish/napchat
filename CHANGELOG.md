@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Unit tests with node --test
+
+- New `tests/unit/*.test.mjs`, run with
+  `node --test tests/unit/*.test.mjs` (nothing to install): setup
+  check (validateConfig, cleanUrl, temperature), safe links and
+  Markdown (safeUrl, escapeHtml, renderInline), the stream reader
+  (all line ends, lines split across pieces), the short chat history
+  and the API key per address. Runs in the checks on GitHub, too.
+
 ### Proxy: at most 20 connections, a clear note at the start
 
 - `tools/proxy.py` takes at most 20 connections at the same time

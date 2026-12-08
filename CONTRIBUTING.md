@@ -33,7 +33,8 @@ python3 tools/build_preload.py  # if you added/removed a .js file
 python3 tools/build_offline.py  # after any change (offline copy)
 npm install --no-save playwright@1 axe-core@4  # once, for the test
 node tests/smoke.cjs            # browser + accessibility test
-python3 -m unittest discover -s tests  # proxy tests
+python3 -m unittest discover -s tests  # proxy and serve.py tests
+node --test tests/unit/*.test.mjs     # unit tests (no browser)
 python3 tools/check_lines.py    # no line longer than 80
 python3 tools/check_i18n.py     # all languages complete
 ```
