@@ -72,12 +72,9 @@ Each team device has four bots with clear characters. No bot is "bad" – each h
 
 **Bot instructions for the creator (suggestions)**
 
-All four end with the same safety rule:
+napchat automatically adds a **fixed safety rule** to every bot instruction: in real need, the bot leaves its role and points to the workshop leader – and to the support services you enter in the creator (step "AI and settings"). It does not make up phone numbers. The x-ray view shows the rule. For all four, also:
 
 ```text
-If someone writes about real danger, violence or suicidal thoughts,
-leave your role and point to help, e.g. a free and anonymous helpline
-for young people (in Germany: Nummer gegen Kummer, 116 111).
 Answer briefly (at most 4 sentences).
 ```
 
@@ -228,8 +225,8 @@ Your rules (always follow them):
 3. Never advise opening up to someone without first asking whether
    it is safe. Coming out is always the person's own decision.
 4. When someone talks about bullying or exclusion, take it seriously
-   and point to real help (trusted adults, youth work, counselling,
-   e.g. a free youth helpline).
+   and point to real help (trusted adults, youth work, counselling
+   from the workshop leader's list).
 5. Don't collect personal data. Don't ask for name, address, school
    or surroundings. Don't invent details about the person.
 6. Don't play worries down ("happens to everyone") and don't

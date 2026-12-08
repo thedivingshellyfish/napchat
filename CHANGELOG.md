@@ -4,6 +4,24 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### A fixed safety rule for every bot, no hard-coded helplines
+
+- **Every bot instruction now ends with a fixed safety rule** that no
+  card can switch off: in real need (someone is not okay, in danger,
+  violence, thoughts of self-harm) the bot leaves its role, answers
+  calmly and points to the workshop leader or a trusted adult. It
+  never makes up phone numbers, addresses or websites. The x-ray view
+  and the creator preview show the rule. The "Stop / help" window
+  always names the workshop leader, too.
+- **No more fixed helpline numbers** in napchat (they were only right
+  for Germany). The "Stop / help" window and the bots point to the
+  workshop leader, and to the support services entered in the
+  creator. The creator explains that field better: what to enter,
+  where it shows, and to check the numbers locally.
+- "Build the perfect queer AI": the bot suggestions rely on the
+  automatic rule instead of a rule with a fixed number.
+- Smoke test: the bot's instruction holds the safety rule.
+
 ### The method "The Purr AI" is taken out; "Three Bowls" credits JFF again
 
 - **"The Purr AI" is no longer part of napchat** (for now). Its order

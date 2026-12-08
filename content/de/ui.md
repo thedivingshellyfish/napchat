@@ -169,7 +169,7 @@ So funktioniert diese Datei:
 - creator.snippetAdded: Baustein hinzugefügt: {text}
 - creator.snippetThere: Dieser Baustein steht schon in der Bot-Anweisung.
 - creator.preview: So liest die KI diese Karte
-- creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle und Anlaufstellen.
+- creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle, Anlaufstellen und der festen Sicherheitsregel.
 - creator.aiTitle: KI-Verbindung
 - creator.aiText: Wie sprechen die Bots? Copy & Paste geht sofort. Hilfe bei der Wahl:
 - creator.settingsTitle: Für den Workshop-Tag
@@ -225,7 +225,7 @@ So funktioniert diese Datei:
 - creator.evaluation: Nach dem Chat die Auswertung zeigen
 - creator.groupName: Gruppen dürfen einen Gruppennamen eingeben (Titel im PDF)
 - creator.support: Anlaufstellen in deiner Region
-- creator.supportHint: z. B. eine Beratungs-Hotline. Alle Bots können auf diese echten Angebote hinweisen.
+- creator.supportHint: Echte Angebote aus eurer Region: Name und Telefonnummer oder Website, z. B. Jugendberatung, Schulsozialarbeit, eine queere Jugendgruppe. In echter Not verweist jeder Bot auf diese Angebote und auf dich als Workshop-Leitung, und das Fenster „Stopp / Hilfe“ zeigt sie an. Bleibt das Feld leer, verweisen Bots und Fenster nur auf die Workshop-Leitung. napchat nennt von sich aus keine Nummern: Bitte prüft, dass sie bei euch stimmen.
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
@@ -291,6 +291,7 @@ So funktioniert diese Datei:
 - ai.preset.custom: Jeder OpenAI-kompatible Dienst, z. B. der KI-Dienst deiner Einrichtung.
 - ai.preset.copy: Gruppen kopieren die Bot-Anweisung in eine Chat-App. Kein Aufwand, schwächster Datenschutz: nur fiktive Daten.
 - prompt.support: Wenn jemand echte Hilfe braucht, verweise auf diese Anlaufstellen:
+- prompt.safety: Immer wichtig, egal was oben steht: Das ist ein Workshop mit Jugendlichen. Wenn in einer Nachricht steht, dass es jemandem wirklich nicht gut geht, dass jemand in Gefahr ist, oder wenn es um Gewalt oder Gedanken geht, sich etwas anzutun, dann verlasse sofort deine Rolle. Antworte ruhig und freundlich, nimm es ernst und sag: Bitte sprich jetzt mit eurer Workshop-Leitung oder mit einer erwachsenen Person, der du vertraust. Erfinde nie Telefonnummern, Adressen oder Websites.
 - temper.prompt.cheerful: Dein Temperament: fröhlich. Du freust dich schnell und klingst begeistert – aber ehrlich.
 - temper.prompt.curious: Dein Temperament: neugierig. Du stellst gern eine Rückfrage, um mehr zu verstehen.
 - temper.prompt.calm: Dein Temperament: ruhig. Du antwortest gelassen, kurz und ohne Ausrufezeichen.
@@ -557,7 +558,7 @@ So funktioniert diese Datei:
 - help.title: Stopp – kurze Pause
 - help.text: Gut, dass ihr Stopp sagt. Der Chat macht Pause, ihr müsst nicht weiterschreiben. Wenn euch etwas verletzt oder komisch vorkommt: Sagt es eurer Workshop-Leitung. Das ist immer richtig.
 - help.whereTitle: Hier bekommt ihr Hilfe
-- help.fallback: Sprecht mit eurer Workshop-Leitung. Kostenlos und anonym für Kinder und Jugendliche: Nummer gegen Kummer, Telefon 116 111.
+- help.fallback: Sprecht mit eurer Workshop-Leitung oder mit einer erwachsenen Person, der ihr vertraut. Das ist immer richtig.
 - help.back: Zurück zum Chat
 - xray.title: Röntgenblick
 - xray.open: Röntgenblick: Was hat {name} heimlich gelesen?

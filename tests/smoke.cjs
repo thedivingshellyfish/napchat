@@ -327,6 +327,9 @@ async function main() {
   await page.click(".chat .xray summary");
   check((await page.locator(".chat .xray-prompt").textContent())
     .length > 50, "x-ray view shows the bot instruction");
+  check((await page.locator(".chat .xray-prompt").textContent())
+    .includes("Workshop-Leitung"),
+  "every bot gets the fixed safety rule (points to the workshop leader)");
 
   // The API key belongs to the address it was typed in for: a setup
   // from a link or a file with another address never gets it.

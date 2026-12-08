@@ -169,7 +169,7 @@ How this file works:
 - creator.snippetAdded: Building block added: {text}
 - creator.snippetThere: This building block is already in the bot instruction.
 - creator.preview: How the AI reads this card
-- creator.previewHint: The whole instruction the bot gets before every answer – with role and support services.
+- creator.previewHint: The whole instruction the bot gets before every answer – with role, support services and the fixed safety rule.
 - creator.aiTitle: AI connection
 - creator.aiText: How do the bots talk? Copy & paste works at once. Help with choosing:
 - creator.settingsTitle: For the workshop day
@@ -225,7 +225,7 @@ How this file works:
 - creator.evaluation: Show the evaluation after the chat
 - creator.groupName: Groups may enter a group name (title of the PDF)
 - creator.support: Support services in your region
-- creator.supportHint: e.g. a counselling hotline. All bots can point to these real offers.
+- creator.supportHint: Real offers from your region: name and phone number or website, e.g. youth counselling, school social work, a queer youth group. In real need, every bot points to these offers and to you as workshop leader, and the "Stop / help" window shows them. If the field stays empty, bots and window point to the workshop leader only. napchat names no numbers by itself: please check that they are right where you are.
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)
@@ -291,6 +291,7 @@ How this file works:
 - ai.preset.custom: Any OpenAI-compatible service, e.g. your institution's AI service.
 - ai.preset.copy: Groups copy the bot instruction into a chat app. Zero setup, weakest privacy: only fictional data.
 - prompt.support: If someone needs real help, point them to these support services:
+- prompt.safety: Always important, whatever is written above: this is a workshop with young people. If someone writes that they are really not okay, that someone is in danger, or about violence or thoughts of hurting themselves, leave your role at once. Answer calmly and kindly, take it seriously and say: please talk to your workshop leader now, or to an adult you trust. Never make up phone numbers, addresses or websites.
 - temper.prompt.cheerful: Your temperament: cheerful. You get excited quickly and sound enthusiastic – but honest.
 - temper.prompt.curious: Your temperament: curious. You like to ask one question back to understand more.
 - temper.prompt.calm: Your temperament: calm. You answer in a relaxed, short way, without exclamation marks.
@@ -557,7 +558,7 @@ How this file works:
 - help.title: Stop – a short break
 - help.text: Good that you say stop. The chat pauses, you do not have to write on. If something hurts you or feels strange: tell your workshop leader. That is always right.
 - help.whereTitle: Where you get help
-- help.fallback: Talk to your workshop leader. You can also call a free helpline for young people in your country.
+- help.fallback: Talk to your workshop leader, or to an adult you trust. That is always right.
 - help.back: Back to the chat
 - xray.title: X-ray view
 - xray.open: X-ray view: what did {name} read in secret?
