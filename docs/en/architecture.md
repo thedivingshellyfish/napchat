@@ -69,6 +69,16 @@ All text is HTML-escaped first. Only a small set of formats becomes HTML
 other schemes than http, https and mailto (e.g. `javascript:`) become
 `#`. This matters because setups can be imported.
 
+A second wall: `index.html` sets a Content Security Policy. Only
+napchat's own script files run – no inline code, no `onclick`,
+no `eval` – so even text that slipped through unescaped could not run.
+Pictures only from napchat or `data:` (own background image).
+`connect-src` stays open for http and https: the AI may live on the
+laptop, in the Wi-Fi or at an EU provider. Inline style attributes are
+allowed, because the drawings set their colours with them. New code
+must not need inline scripts; the smoke test fails on every CSP
+violation (it shows as a console error).
+
 ## Step-by-step guides in pages
 
 Pages can hold a few extra blocks, written as `:::name … :::`

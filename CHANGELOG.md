@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Content Security Policy
+
+- `index.html` now sets a Content Security Policy: only napchat's own
+  script files run – no inline code, no `onclick`, no `eval`, no
+  plugins. A second wall behind the escaping: even text that slipped
+  through could not run as code.
+- Pictures only from napchat or `data:` (own background image). The
+  AI may still live anywhere (http and https stay open for chats).
+- Smoke test: runs axe from the test (not as a page script) and fails
+  on every CSP violation; architecture docs explain the policy.
+
 ### Long chats send only their end
 
 - The whole chat went to the AI with every message. Long chats so

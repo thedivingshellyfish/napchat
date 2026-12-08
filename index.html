@@ -8,6 +8,16 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <!-- Content Security Policy: only napchat's own scripts may run, no
+       inline code, no plugins. Pictures from napchat or data: (own
+       background image). connect-src stays open (http and https):
+       the AI may live anywhere – laptop, Wi-Fi, EU provider.
+       Inline style attributes are allowed: drawings set colours. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+    script-src 'self'; style-src 'self' 'unsafe-inline';
+    img-src 'self' data: blob:; connect-src 'self' http: https:;
+    worker-src 'self'; manifest-src 'self'; object-src 'none';
+    base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>napchat</title>
   <meta name="description"

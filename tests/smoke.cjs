@@ -25,6 +25,7 @@
 const { chromium } = require("playwright");
 
 const AXE = require.resolve("axe-core/axe.min.js");
+const AXE_SOURCE = require("fs").readFileSync(AXE, "utf8");
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 /** Everything axe found, e.g. "chat (dark): color-contrast – .x". */
 const barriers = [];
@@ -53,7 +54,9 @@ async function a11y(page, name) {
     // Let colour transitions end before contrast is measured.
     await page.waitForTimeout(400);
     if (!(await page.evaluate(() => Boolean(window.axe)))) {
-      await page.addScriptTag({ path: AXE });
+      // Run axe from the test, not as a <script> on the page: the
+      // page's Content Security Policy allows only its own scripts.
+      await page.evaluate(AXE_SOURCE);
     }
     const result = await page.evaluate((tags) =>
       window.axe.run(document, { runOnly: tags }), WCAG);
@@ -459,6 +462,9 @@ async function main() {
   check(barriers.length === 0, "no accessibility barriers found (axe," +
     ` WCAG 2.2 AA, day and night)${barriers.map((b) => `\n  ${b}`)
       .join("")}`);
+  check(await page.evaluate(() => Boolean(document.querySelector(
+    'meta[http-equiv="Content-Security-Policy"]'))),
+  "the page has a Content Security Policy (no violation above)");
   check(errors.length === 0, `no console errors ${errors.join(" | ")}`);
   await browser.close();
 }
