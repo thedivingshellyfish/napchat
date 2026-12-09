@@ -92,7 +92,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 1. **Build the perfect queer AI** – 4.5 h workshop day
 2. **Three Bowls** – 30–45 min cat story: the group becomes the Purr
    AI, word by word, and plays the same question with three different
-   system prompts ("bowls") (game idea: "Menschliche KI", JFF)
+   system prompts ("bowls") (based on "Build the perfect queer AI"
+   and MEKO Neukölln, CC BY-NC-SA 4.0; game mechanics: "Menschliche
+   KI", JFF)
 3. **The Rainbow Basket** – 30–45 min cat story: how false
    information appears even with a source
 

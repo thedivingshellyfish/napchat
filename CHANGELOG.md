@@ -4,6 +4,21 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Three Bowls: correct sources and licence
+
+- The core idea of "Three Bowls" – the same question with different
+  invisible rules, no assumptions, given pronouns used exactly (bowl
+  B), the dey/dem example – comes from "Die perfekte Queer-KI selbst
+  bauen" (Shelly Pröhl), whose framework is "Die perfekte Freundin*
+  selber bauen" by MEKO Neukölln (CC BY-NC-SA 4.0). The method now
+  says so, and is therefore under CC BY-NC-SA 4.0, too.
+- "Menschliche KI" (JFF) stays named for what comes from there: the
+  game mechanics (neurons, word by word, "grammar before truth") and
+  the sentence in bowl A.
+- "Die queersensible KI" is no longer named as a source of Three
+  Bowls: it was napchat's own earlier draft.
+- Credits page and READMEs updated to match.
+
 ### Plain language is the standard for participants
 
 - New house rule 9 in CONTRIBUTING.md: everything young people read

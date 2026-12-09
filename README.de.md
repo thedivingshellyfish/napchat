@@ -91,8 +91,9 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
 2. **Drei Näpfe** – 30–45 Min., Katzengeschichte: die Gruppe wird
    Wort für Wort zur Schnurr-KI und spielt dieselbe Frage mit drei
-   verschiedenen System Prompts („Näpfen“) (Spielidee: „Menschliche
-   KI“, JFF)
+   verschiedenen System Prompts („Näpfen“) (nach „Die perfekte
+   Queer-KI selbst bauen“ und MEKO Neukölln, CC BY-NC-SA 4.0;
+   Spielmechanik: „Menschliche KI“, JFF)
 3. **Der Regenbogenkorb** – 30–45 Min., Katzengeschichte: wie
    Falschinformationen entstehen, obwohl eine Quelle da ist
 
