@@ -7,12 +7,12 @@ color: mint
 duration: 30–45 minutes
 age: 10 and up
 group: 6–25 people
-basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitive version "Die queersensible KI"
+basis: Method "Die perfekte Queer-KI selbst bauen" (Shelly Pröhl, after "Die perfekte Freundin\* selber bauen", MEKO Neukölln, CC BY-NC-SA 4.0); game mechanics "Menschliche KI" (JFF Demokratie)
 ---
 
 # Three Bowls
 
-> **ℹ️ The game idea is not by napchat.** It comes from the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie / project Spielräume. The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). This licence allows no changes – so napchat neither copied nor changed the original text. This guide is napchat's own, newly written cat story and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More under [Sources and licence](#/method/purr-bowls/sources-and-licence).
+> **ℹ️ This method is not napchat's alone.** The idea of playing the same question with different invisible rules, and of checking bots for assumptions about gender and pronouns, comes from the method **"Die perfekte Queer-KI selbst bauen"** (build the perfect queer AI) by Shelly Pröhl. Its framework is the concept **"Die perfekte Freundin\* selber bauen"** by [MEKO Neukölln](https://meko-neukoelln.de/) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). That is why this version is under **CC BY-NC-SA 4.0**, too. The game mechanics of the human AI (neurons, word by word, "grammar before truth") and the sentence in bowl A come from ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie. More under [Sources and licence](#/method/purr-bowls/sources-and-licence).
 
 **A Purr AI story about invisible rules: who fills the bowl – and what ends up in every answer?**
 
@@ -139,6 +139,7 @@ Tip: the facilitator tries the questions beforehand. For privacy, see the page "
 
 ## Sources and licence
 
-- The game idea comes from the method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The original text may not be changed and was neither copied nor changed. The Purr AI is a separate, fully rewritten guide that refers to the original.
-- Developed further from the queer-sensitive version **"Die queersensible KI"** (card sets, word groups, system prompt rounds, fact sheet). Turned into a cat story for napchat.
-- This text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat. All places, cats and facts from Purrington are made up.
+- **Core idea:** method **"Die perfekte Queer-KI selbst bauen"** by Shelly Pröhl (in napchat: [Build the perfect queer AI](#/method/build-your-bot)). From there: asking bots with different invisible rules the same question and comparing, the rules "no assumptions about gender, relationships, identity" and "use given pronouns exactly" (bowl B), and the example with the pronouns dey/dem.
+- **Framework of that method:** concept **"Die perfekte Freundin\* selber bauen"** by [MEKO Neukölln](https://meko-neukoelln.de/), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Game mechanics:** method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Only ideas are used: the group plays an AI word by word ("neurons"), "grammar before truth", and the sentence in bowl A takes up the example instruction ("a particularly helpful AI", "give a good feeling"). The text parts (not the pictures) of the article by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/); the original text was neither copied nor changed.
+- **This text** (also the bowl cards and the setup "Three Bowls"): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), MEKO Neukölln and napchat – unlike most napchat texts (CC BY 4.0). When you pass it on, please name both, do not use it commercially and share changes under the same licence. All places, cats and facts from Purrington are made up.

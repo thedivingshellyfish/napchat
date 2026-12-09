@@ -7,12 +7,12 @@ color: mint
 duration: 30–45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen
-basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensible Variante „Die queersensible KI“
+basis: Methode „Die perfekte Queer-KI selbst bauen“ (Shelly Pröhl, nach „Die perfekte Freundin\* selber bauen“, MEKO Neukölln, CC BY-NC-SA 4.0); Spielmechanik „Menschliche KI“ (JFF Demokratie)
 ---
 
 # Drei Näpfe
 
-> **ℹ️ Die Spielidee ist nicht von napchat.** Sie stammt aus der Methode [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von JFF Demokratie / Projekt Spielräume. Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Diese Lizenz erlaubt keine Bearbeitung – deshalb hat napchat den Originaltext weder übernommen noch verändert. Diese Anleitung ist eine eigene, neu geschriebene Katzengeschichte von napchat und steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Mehr dazu unter [Quellen und Lizenz](#/method/purr-bowls/quellen-und-lizenz).
+> **ℹ️ Diese Methode ist nicht allein von napchat.** Die Idee, dieselbe Frage mit verschiedenen unsichtbaren Regeln zu spielen und Bots auf Annahmen über Geschlecht und Pronomen zu prüfen, stammt aus der Methode **„Die perfekte Queer-KI selbst bauen“** von Shelly Pröhl. Deren Grundgerüst ist das Konzept **„Die perfekte Freundin\* selber bauen“** von [MEKO Neukölln](https://meko-neukoelln.de/) unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de). Darum steht auch diese Fassung unter **CC BY-NC-SA 4.0**. Die Spielmechanik der menschlichen KI (Neuronen, Wort für Wort, „Grammatik vor Wahrheit“) und der Satz in Napf A stammen aus [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von JFF Demokratie. Mehr dazu unter [Quellen und Lizenz](#/method/purr-bowls/quellen-und-lizenz).
 
 **Eine Schnurr-KI-Geschichte über unsichtbare Regeln: Wer füllt den Napf – und was steckt danach in jeder Antwort?**
 
@@ -139,6 +139,7 @@ Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz de
 
 ## Quellen und Lizenz
 
-- Die Spielidee stammt aus der Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Der Originaltext darf nicht verändert werden und wurde weder übernommen noch verändert. Die Schnurr-KI ist eine eigene, vollständig neu geschriebene Anleitung, die auf das Original verweist.
-- Weiterentwickelt aus der queersensiblen Variante **„Die queersensible KI“** (Kartensets, Wortgruppen, System-Prompt-Runden, Faktenblatt). Für napchat in eine Katzengeschichte übertragen.
-- Dieser Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.
+- **Kernidee:** Methode **„Die perfekte Queer-KI selbst bauen“** von Shelly Pröhl (für napchat: [Die perfekte Queer-KI selbst bauen](#/method/build-your-bot)). Daraus stammen: dieselbe Frage an Bots mit verschiedenen unsichtbaren Regeln stellen und vergleichen, die Regeln „keine Annahmen über Geschlecht, Beziehungen, Identität“ und „genannte Pronomen genau übernehmen“ (Napf B) und das Beispiel mit den Pronomen dey/dem.
+- **Grundgerüst dieser Methode:** Konzept **„Die perfekte Freundin\* selber bauen“** von [MEKO Neukölln](https://meko-neukoelln.de/), lizenziert unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de).
+- **Spielmechanik:** Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Übernommen sind nur Ideen: Die Gruppe spielt Wort für Wort eine KI („Neuronen“), „Grammatik vor Wahrheit“, und der Satz in Napf A greift die Beispiel-Anweisung („besonders hilfreiche KI“, „ein gutes Gefühl geben“) auf. Die Textteile (nicht die Bilder) des Artikels von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) stehen unter [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de); der Originaltext wurde weder übernommen noch verändert.
+- **Dieser Text** (auch die Napf-Karten und das Setup „Drei Näpfe“): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), MEKO Neukölln und napchat – anders als die meisten napchat-Texte (CC BY 4.0). Bitte bei Weitergabe beide nennen, nicht kommerziell nutzen und Bearbeitungen unter derselben Lizenz teilen. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.
