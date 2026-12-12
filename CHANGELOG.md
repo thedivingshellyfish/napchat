@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### napchat's own page "AI & ethics"
+
+- New page (en + de) as a position, not a list of questions:
+  built with AI and working with AI – two questions answered openly;
+  then napchat's positions (understand AI, diversity as the normal
+  case, protection without surveillance, data as close as possible,
+  no AI friendship, plain language and accessibility, fairness to
+  the work of others) and what remains open.
+- The footer link "AI & ethics" now opens this page; it links on to
+  the jellyqda ethics page as the shared stance of the family.
+
 ### Credits & licence: one clear table
 
 - The credits page (en + de) shows the licences as a table: code

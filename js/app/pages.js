@@ -9,6 +9,7 @@ export const PAGES = [
   "privacy",
   "accessibility",
   "credits",
+  "ethics",
   "ai-guide",
   "school-network",
   "local",
