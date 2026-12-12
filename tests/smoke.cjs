@@ -136,7 +136,7 @@ async function main() {
   await page.waitForSelector("#page-title");
   const cards = await page.locator(".gallery-card:not(.gallery-card--all)")
     .count();
-  check(cards >= 3, `start page shows the methods (${cards})`);
+  check(cards >= 4, `start page shows the methods (${cards})`);
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");
@@ -279,6 +279,13 @@ async function main() {
   check(await page.locator("details.problem[open]").count() === 1,
     "a problem card opens with its help");
   await a11y(page, "page Download & run locally");
+  // The ethics page: from the footer, a position of its own.
+  await page.click('.footer-links a[href="#/page/ethics"]');
+  await page.waitForFunction(() => /ethi/i.test(
+    document.querySelector(".prose--page h1")?.textContent || ""));
+  check(await page.locator(".prose--page table").count() === 1,
+    "the footer leads to napchat's own ethics page");
+  await a11y(page, "ethics page");
   // Sheets to print: info for parents, with a print button.
   await page.goto(`${BASE}#/page/info-parents`);
   await page.waitForSelector('.prose--page h1');

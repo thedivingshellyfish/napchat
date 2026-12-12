@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "b5e3f7dc5dcf";
+const VERSION = "0e5520b9debd";
 const FILES = [
   "./",
   "index.html",
@@ -24,12 +24,14 @@ const FILES = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "content/de/methods/build-your-bot.md",
+  "content/de/methods/purr-ai.md",
   "content/de/methods/purr-bowls.md",
   "content/de/methods/rainbow-basket.md",
   "content/de/pages/about.md",
   "content/de/pages/accessibility.md",
   "content/de/pages/ai-guide.md",
   "content/de/pages/credits.md",
+  "content/de/pages/ethics.md",
   "content/de/pages/feedback.md",
   "content/de/pages/info-parents.md",
   "content/de/pages/info-school.md",
@@ -39,12 +41,14 @@ const FILES = [
   "content/de/setups/purr-bowls.json",
   "content/de/ui.md",
   "content/en/methods/build-your-bot.md",
+  "content/en/methods/purr-ai.md",
   "content/en/methods/purr-bowls.md",
   "content/en/methods/rainbow-basket.md",
   "content/en/pages/about.md",
   "content/en/pages/accessibility.md",
   "content/en/pages/ai-guide.md",
   "content/en/pages/credits.md",
+  "content/en/pages/ethics.md",
   "content/en/pages/feedback.md",
   "content/en/pages/info-parents.md",
   "content/en/pages/info-school.md",

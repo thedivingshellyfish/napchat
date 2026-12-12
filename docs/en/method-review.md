@@ -43,6 +43,8 @@ we changed and **why**, so every change can be traced and undone.
 | napchat | "real AI for comparison" only as a bonus | own extension with 4 character cards |
 | Typo | "Fachpers" | fixed |
 
+> **Update December 2026:** JFF changed the licence of "Menschliche KI" to **CC BY 4.0**. Adaptations are allowed now (with credit and a note of the changes). That is why "The Purr AI" is back; it and "The Rainbow Basket" are marked as adaptations.
+
 ## Build the perfect queer AI
 
 Original: "Die perfekte Freundin\* selber bauen" by

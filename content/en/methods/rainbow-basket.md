@@ -7,12 +7,12 @@ color: sky
 duration: 30–45 minutes
 age: 10 and up
 group: 6–25 people
-basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitive version "Die queersensible KI"
+basis: Method "Menschliche KI" by Daniel Aberl (JFF Demokratie, project Spielräume, CC BY 4.0), adapted for napchat
 ---
 
 # The Rainbow Basket
 
-> **ℹ️ The game idea is not by napchat.** It comes from the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by JFF Demokratie / project Spielräume. The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). This licence allows no changes – so napchat neither copied nor changed the original text. This guide is napchat's own, newly written cat story and is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More under [Sources and licence](#/method/rainbow-basket/sources-and-licence).
+> **ℹ️ This method is an adaptation.** It is based on the method ["Menschliche KI"](https://demokratie.jff.de/methode/menschliche-ki/) (human AI) by Daniel Aberl, JFF Demokratie / project Spielräume, above all on the challenge with a source (hallucinations) and the idea of a fact sheet. The text parts (not the pictures) of the article are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This version is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), too. What exactly was changed is listed under [Sources and licence](#/method/rainbow-basket/sources-and-licence).
 
 **A Purr AI story about sources: why AI sounds sure even when it makes things up.**
 
@@ -42,10 +42,10 @@ basis: Game idea "Menschliche KI" (JFF Demokratie, CC BY-ND 4.0), queer-sensitiv
 
 ## Chapter 1: The Purr AI wakes up
 
-The group becomes the Purr AI. The facilitator explains the rules briefly:
+The group becomes the Purr AI. If you have just played [The Purr AI](#/method/purr-ai), start right away. Otherwise the facilitator explains the rules briefly:
 
 - Everyone has a **cat name**. Most are **purr neurons** and together form the Purr AI, a few are **visiting cats** and ask questions.
-- The neurons answer **in turn**, **each cat says three or four words**, until a sentence is finished or the visiting cat says "Thank you!".
+- The neurons answer **in turn**, **each cat says three words**, until a sentence is finished or the visiting cat says "Thank you!".
 - **Grammar before truth:** whole sentences matter more than facts. If a neuron has to say something false to keep the sentence going, it says the false thing.
 - Warm up briefly with an everyday question, for example "How do I make a liver sausage sandwich?".
 
@@ -153,6 +153,6 @@ Tip: the facilitator tries the questions beforehand. For privacy, see the page "
 
 ## Sources and licence
 
-- The game idea comes from the method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). The text parts (not the pictures) of the article "Menschliche KI" by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The original text may not be changed and was neither copied nor changed. The Purr AI is a separate, fully rewritten guide that refers to the original.
-- Developed further from the queer-sensitive version **"Die queersensible KI"** (card sets, word groups, system prompt rounds, fact sheet). Turned into a cat story for napchat.
-- This text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat. All places, cats and facts from Purrington are made up.
+- **Original:** Daniel Aberl 2026: Menschliche KI. Im Rahmen des Projektes Spielräume | Populismus aufdecken – Gegenstrategien erproben. Online: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). The text parts (not the pictures) of the article "Menschliche KI" by Daniel Aberl are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **What napchat changed:** the method takes place in Purrington. Instead of the worksheet about the made-up town of Bramweiler there is a fact sheet of its own about the queer youth club "Rainbow Basket" in Purrington, plus questions, a reflection and the comparison with a real AI in napchat. This English version is a translation by napchat. The pictures of the original are not used.
+- **This text:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat, after Daniel Aberl (JFF Demokratie). Please name both when you pass it on. All places, cats and facts from Purrington are made up.

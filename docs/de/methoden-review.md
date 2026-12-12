@@ -45,6 +45,8 @@ bleiben.
 | napchat | „Echte KI zum Vergleich“ nur als Bonus | eigene Vertiefung mit 4 Charakterkarten (Wohlfühl, ohne Annahmen, Keller mit/ohne Quelle) |
 | Tippfehler | „Fachpers“ | „Fachkraft“ |
 
+> **Nachtrag Dezember 2026:** JFF hat die Lizenz von „Menschliche KI“ auf **CC BY 4.0** geändert. Bearbeitungen sind jetzt erlaubt (mit Namensnennung und Angabe der Änderungen). „Die Schnurr-KI“ ist deshalb wieder dabei; sie und „Der Regenbogenkorb“ sind als Bearbeitungen gekennzeichnet.
+
 ## Die perfekte Queer-KI selbst bauen
 
 Vorlage: „Die perfekte Freundin\* selber bauen“ von

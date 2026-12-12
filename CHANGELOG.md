@@ -4,6 +4,45 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### napchat's own page "AI & ethics"
+
+- New page (en + de) as a position, not a list of questions:
+  built with AI and working with AI – two questions answered openly;
+  then napchat's positions (understand AI, diversity as the normal
+  case, protection without surveillance, data as close as possible,
+  no AI friendship, plain language and accessibility, fairness to
+  the work of others) and what remains open.
+- The footer link "AI & ethics" now opens this page; it links on to
+  the jellyqda ethics page as the shared stance of the family.
+
+### Credits & licence: one clear table
+
+- The credits page (en + de) shows the licences as a table: code
+  (MIT), texts and drawings (CC BY 4.0), "The Purr AI" and "The Rainbow
+  Basket" (CC BY 4.0, after Daniel Aberl / JFF), "Build the perfect
+  queer AI" and "Three Bowls" incl. the setup file (CC BY-NC-SA 4.0).
+- Fixed: "Menschliche KI" was still listed as CC BY-ND 4.0; the Purr
+  AI was missing; the English README named only one NC-SA method and
+  the German README none; the setup file "Three Bowls" was not named.
+- jellyqda is named with its licence (MIT, also by Shelly Pröhl).
+- Method review docs get a note about the new JFF licence.
+
+### "The Purr AI" is back – "Menschliche KI" is now CC BY 4.0
+
+- JFF changed the licence of "Menschliche KI" (Daniel Aberl) from
+  CC BY-ND 4.0 to CC BY 4.0, so adaptations are allowed now. "The
+  Purr AI" is back in the method list, as an adaptation under
+  CC BY 4.0, with the citation JFF asks for and a list of what napchat
+  changed.
+- The original now says "12 and up" and "6–20 people"; the Purr AI
+  follows. One rule everywhere: each neuron says three words.
+- Rainbow family dialogue: "at least one parent is lesbian, gay, bi,
+  trans, inter or non-binary" (more precise than before).
+- "The Rainbow Basket" is named as an adaptation of "Menschliche KI"
+  (CC BY 4.0) with its changes; "Three Bowls" names CC BY 4.0 for the
+  game mechanics. Both link to the Purr AI as the base game.
+- Start page ("three short games"), READMEs and smoke test updated.
+
 ### Three Bowls: correct sources and licence
 
 - The core idea of "Three Bowls" – the same question with different
