@@ -72,7 +72,7 @@ Each team device has four bots with clear characters. No bot is "bad" – each h
 
 **Bot instructions for the creator (suggestions)**
 
-napchat automatically adds a **fixed safety rule** to every bot instruction: in real need, the bot leaves its role and points to the workshop leader – and to the support services you enter in the creator (step "AI and settings"). It does not make up phone numbers. The x-ray view shows the rule. For all four, also:
+napchat automatically adds a **fixed safety rule** to every bot instruction: in real need, the bot leaves its role and points to the workshop leader – and to the support services you enter in the creator (step "AI and settings"). It does not make up phone numbers. There is also a **role frame**: before the instruction, "this is your role"; at the end, "stay in your role". Models like Gemini then drop the role less often. The x-ray view shows both. For all four, also:
 
 ```text
 Answer briefly (at most 4 sentences).

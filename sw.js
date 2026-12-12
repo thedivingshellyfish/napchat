@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "0e5520b9debd";
+const VERSION = "7cb7b8a2d91f";
 const FILES = [
   "./",
   "index.html",
@@ -129,6 +129,7 @@ const FILES = [
   "js/chat/xrayBox.js",
   "js/config/aiPresets.js",
   "js/config/backgrounds.js",
+  "js/config/buildCopyPrompt.js",
   "js/config/buildSystemPrompt.js",
   "js/config/cardColors.js",
   "js/config/cleanImage.js",

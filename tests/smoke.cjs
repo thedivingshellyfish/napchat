@@ -184,6 +184,15 @@ async function main() {
   check((await page.inputValue("#c-card0-prompt")).includes(
     "höchstens 5 Sätze"), "a building block lands in the instruction");
   await page.check('input[name="c-card0-temper"][value="cheerful"]');
+  // The preview shows the role frame around the card's instruction.
+  await page.click(".card-fieldset:not([hidden]) .prompt-preview summary");
+  await page.waitForFunction(() => document.querySelector(
+    ".card-fieldset:not([hidden]) .prompt-preview pre").textContent);
+  const preview = await page.textContent(
+    ".card-fieldset:not([hidden]) .prompt-preview pre");
+  check(preview.startsWith("Das ist deine Rolle") &&
+    preview.includes("Bleib immer in deiner Rolle"),
+  "the bot instruction has the role frame");
   // Local AI while napchat already runs locally (http): no hint to
   // download napchat (it shows only on https, e.g. GitHub Pages).
   await page.click('.creator-nav-step[data-step-go="ai"]');
