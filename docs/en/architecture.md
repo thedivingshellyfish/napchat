@@ -96,9 +96,18 @@ pages in `content/`; their text is escaped like any other text.
   with a pointing hand (`renderInline.js`).
 - `:::problem <title>`: a card that opens (`details`) with the cause
   and the fix (`renderProblem.js`).
+- `:::cut <title>`: cards to cut out, one list item = one card with
+  a dashed cut line (`renderCutCards.js`).
+- `:::poster` (or `:::poster page`): a framed card to hang up; with
+  `page` it fills a whole page on paper (`renderPoster.js`).
+- `:::newpage` with `:::` right after it: on paper a new page starts
+  here, e.g. a second sheet (`renderPageBreak.js`).
 - A ```` ```terminal ```` code block looks like a terminal window.
 When printing, all steps and problem cards are shown one below the
-other.
+other. The print layout (`scss/_print.scss`): A4, page number at the
+bottom right ("1 / 2", in Chrome, Edge and Safari), compact type,
+light colour fields for headings and boxes; boxes, tables and cards
+are not cut in half.
 
 ## Decoration and accessibility
 

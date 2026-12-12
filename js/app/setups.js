@@ -8,6 +8,7 @@
  */
 export const SETUPS = [
   "purr-bowls",
+  "who-fed-the-cat",
 ];
 
 /**

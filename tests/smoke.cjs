@@ -136,7 +136,7 @@ async function main() {
   await page.waitForSelector("#page-title");
   const cards = await page.locator(".gallery-card:not(.gallery-card--all)")
     .count();
-  check(cards >= 4, `start page shows the methods (${cards})`);
+  check(cards >= 5, `start page shows the methods (${cards})`);
   check(await page.locator(".main-nav a").first().textContent() ===
     "Start", "menu is in German");
   await shot("1-start");
@@ -162,7 +162,7 @@ async function main() {
   await page.waitForSelector(".method-card");
   check(await page.locator('.method-card:has(a[href="#/method/purr-bowls"])'
     + ' a[href="#/preset/purr-bowls"]').count() === 1 &&
-    await page.locator('.method-card a[href^="#/preset/"]').count() === 1,
+    await page.locator('.method-card a[href^="#/preset/"]').count() === 2,
   "the ready-made setup is offered on the card of its method");
   await page.goto(`${BASE}#/preset/purr-bowls`);
   await page.click("#preset-load");
@@ -308,6 +308,12 @@ async function main() {
   check(await page.locator('main [data-action="print"]').count() === 1,
     "the info sheet for parents opens and can be printed");
   await a11y(page, "info sheet");
+  // The agreements: a poster for the group, notes for the facilitator.
+  await page.goto(`${BASE}#/page/agreements`);
+  await page.waitForSelector(".prose--page .poster--page");
+  check(await page.locator(".poster--page li, .poster--page p")
+    .count() >= 5, "the agreements poster opens");
+  await a11y(page, "agreements");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);

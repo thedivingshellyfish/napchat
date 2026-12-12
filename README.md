@@ -24,7 +24,7 @@ With a focus on diversity and intersectional perspectives.
 | --- | --- |
 | Start page | Three ways to start, a card gallery of the methods, day/night look, a meadow with cats and a jellyfish that plays with them |
 | Menu | One row on desktop, a small "Menu" button on phones; current page marked |
-| Methods | Workshop day "Build the perfect queer AI", "The Purr AI", "Three Bowls", "The Rainbow Basket" – read, download, print |
+| Methods | Workshop day "Build the perfect queer AI", "The Purr AI", "Three Bowls", "The Rainbow Basket", "Who fed the cat?" – read, download, print |
 | Creator | 5 steps: quick start, role card, 1–10 character cards with building blocks, temperament and preview, AI and settings (API key only here), share by file / link / QR poster |
 | Play | Avatar builder (fur, pattern, eyes, nose, 17 extras, moving backgrounds), chat with a local model / EU API / copy & paste, stop / help, x-ray view, optional timer |
 | Live cat | Its temperament shapes how it moves; it reacts to the group (purrs at "thanks", waves at "hello"); its mood as text ("😊 happy", can be switched off); after the chat it may move to the meadow in the footer |
@@ -100,6 +100,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
    KI", JFF)
 4. **The Rainbow Basket** – 30–45 min cat story: how false
    information appears even with a source
+5. **Who fed the cat?** – 30–40 min mini mystery from age 8: an AI
+   guesses, by patterns, and clues change its guess
 
 What we changed compared to the drafts and why:
 [docs/en/method-review.md](docs/en/method-review.md).

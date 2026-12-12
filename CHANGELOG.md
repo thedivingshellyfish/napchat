@@ -4,6 +4,40 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Print layout for A4
+
+- Everything printed or saved as PDF gets a new A4 layout: page
+  numbers ("1 / 2") and "napchat" at the bottom (Chrome, Edge,
+  Safari), compact type, headings with a light colour bar, framed
+  boxes; tables, boxes and cut-out cards are not cut in half. The
+  contents list of a method is left out on paper.
+- Results: the info sheets for parents and schools fit on one page
+  each (before: two), "Three Bowls" needs 4 pages (before: 7). The
+  feedback sheets print as two separate sheets (participants,
+  facilitator), thanks to the new ":::newpage" block.
+
+### Agreements for real stories (coming-out moments)
+
+- New sheet to print (en + de), linked in the creator next to the
+  info sheets: page 1 is a poster with five agreements to read out
+  and hang up (we play characters, nobody has to share, what is said
+  stays in the room, no laughing at anyone, we may say stop). Page 2
+  tells the facilitator what to do when someone comes out: thank
+  briefly, don't make it the group's topic, don't pass it on without
+  the person's okay, delete the chat if wanted. napchat reports
+  nothing.
+
+### New method "Who fed the cat?"
+
+- A mini mystery in plain language (30–40 min, age 8 and up, en +
+  de): the detective cat Sniffy (the bot) guesses who fed the cat
+  Mochi. Groups notice that an AI guesses, guesses by patterns
+  (clichés included) and that clues change its guess. With the
+  family to hang up, clue cards to cut out and a ready-made setup
+  (#/preset/who-fed-the-cat). napchat's own method, CC BY 4.0.
+- Markdown knows two new blocks: ":::cut" (cards to cut out, with
+  dashed cut lines) and ":::poster" (a framed card to hang up).
+
 ### Tips and examples for bot instructions
 
 - Each character card in the creator has a box "Tips and examples"
