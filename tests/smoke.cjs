@@ -183,6 +183,13 @@ async function main() {
   await page.click('.card-fieldset:not([hidden]) [data-snippet="short"]');
   check((await page.inputValue("#c-card0-prompt")).includes(
     "höchstens 5 Sätze"), "a building block lands in the instruction");
+  // Tips: an example lands in the instruction (at the end).
+  await page.click(".card-fieldset:not([hidden]) .prompt-tips summary");
+  await page.click(
+    '.card-fieldset:not([hidden]) [data-example="quizCat"]');
+  check((await page.inputValue("#c-card0-prompt")).includes(
+    "Du bist Mimi") && (await page.inputValue("#c-card0-prompt"))
+    .includes("höchstens 5 Sätze"), "an example lands in the instruction");
   await page.check('input[name="c-card0-temper"][value="cheerful"]');
   // The preview shows the role frame around the card's instruction.
   await page.click(".card-fieldset:not([hidden]) .prompt-preview summary");

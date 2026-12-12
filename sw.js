@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "7cb7b8a2d91f";
+const VERSION = "6c3075b4b646";
 const FILES = [
   "./",
   "index.html",
@@ -172,7 +172,9 @@ const FILES = [
   "js/creator/findOllama.js",
   "js/creator/importConfig.js",
   "js/creator/needsLocalStart.js",
+  "js/creator/promptExamples.js",
   "js/creator/promptSnippets.js",
+  "js/creator/promptTips.js",
   "js/creator/proxyLacksRoom.js",
   "js/creator/qrDialog.js",
   "js/creator/readCreatorForm.js",

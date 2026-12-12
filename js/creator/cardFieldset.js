@@ -6,12 +6,13 @@ import { dotSwatches } from "../avatar/dotSwatches.js";
 import { PROMPT_SNIPPETS } from "./promptSnippets.js";
 import { TEMPERAMENTS } from "../config/temperaments.js";
 import { fieldRadios } from "./fieldRadios.js";
+import { promptTips } from "./promptTips.js";
 
 /**
  * The fields of character card i: name, short text, colour (dots),
  * temperament (shapes the bot and its cat), bot instruction with
- * building blocks, a preview of what the AI reads, and the card
- * actions (copy, remove).
+ * building blocks, tips and examples, a preview of what the AI reads,
+ * and the card actions (copy, remove).
  *
  * @param {object} card - character card
  * @param {number} i - card position
@@ -58,6 +59,7 @@ export function cardFieldset(card, i, hidden = false, count = 1) {
       aria-label="${t("creator.snippetsLabel")}">
       <span class="field-hint">${t("creator.snippetsLabel")}:</span>
       ${snippets}</div>
+    ${promptTips(i)}
     <details class="prompt-preview" data-preview="${i}">
       <summary>${t("creator.preview")}</summary>
       <p class="field-hint">${t("creator.previewHint")}</p>

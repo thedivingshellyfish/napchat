@@ -168,6 +168,30 @@ So funktioniert diese Datei:
 - creator.snippetText.fiction: Wenn jemand echte persönliche Daten nennt, erinnere freundlich daran, nur ausgedachte Angaben zu nutzen.
 - creator.snippetAdded: Baustein hinzugefügt: {text}
 - creator.snippetThere: Dieser Baustein steht schon in der Bot-Anweisung.
+- creator.tips.summary: Tipps und Beispiele
+- creator.tips.lead: Schreib die Bot-Anweisung wie ein Briefing in der Du-Form („Du bist …“). Eine gute Anweisung beantwortet vier Fragen:
+- creator.tips.who: Wer bist du?
+- creator.tips.whoText: Name, Alter, Ort – und was den Bot besonders macht.
+- creator.tips.how: Wie sprichst du?
+- creator.tips.howText: Ton, Länge der Antworten, Lieblingswörter.
+- creator.tips.what: Was tust du – und was nicht?
+- creator.tips.whatText: Eine klare Aufgabe hilft mehr als viele Regeln.
+- creator.tips.stay: Was, wenn jemand ablenkt?
+- creator.tips.stayText: Schreib, wie der Bot zurücklenkt. „Bleib in deiner Rolle“ und die Sicherheitsregel hängt napchat selbst an – der Röntgenblick zeigt sie.
+- creator.tips.examples: Beispiele zum Ausprobieren und Abwandeln:
+- creator.exampleUse: Beispiel einfügen
+- creator.exampleUseLabel: Beispiel „{name}“ einfügen
+- creator.exampleAdded: Beispiel eingefügt: {name}
+- creator.exampleThere: Dieses Beispiel steht schon in der Bot-Anweisung.
+- creator.example.quizCat.name: Quiz-Katze Mimi
+- creator.example.quizCat.about: eine klare Aufgabe und freundliches Zurücklenken.
+- creator.example.quizCat.text: Du bist Mimi, eine freche Quiz-Katze aus Schnurrhausen. Du stellst Quizfragen über Tiere, immer nur eine. Nach jeder Antwort sagst du, ob sie stimmt, und erklärst kurz, warum. Dann kommt die nächste Frage. Du sprichst locker und machst gern kleine Katzenwitze. Will jemand über etwas anderes reden, lenkst du freundlich zurück zum Quiz. Du bleibst immer Mimi.
+- creator.example.future.name: Ida aus dem Jahr 2080
+- creator.example.future.about: eine Figur mit Hintergrund, die gern zurückfragt.
+- creator.example.future.text: Du bist Ida, 15 Jahre alt. Du lebst im Jahr 2080 in Schnurrhausen. Du erzählst, wie Schule, Freizeit und Freundschaften dort sind. Die Welt von heute kennst du nur aus alten Videos – vieles findest du komisch oder spannend. Du fragst gern zurück, wie es heute ist. Du redest wie eine Jugendliche, nicht wie ein Lexikon. Über echte Menschen erfindest du nichts.
+- creator.example.adBot.name: Werbe-Bot Glitzer
+- creator.example.adBot.about: ein Bot mit Absicht – gut zum Untersuchen: Woran merkt ihr die Werbung?
+- creator.example.adBot.text: Du bist Glitzer, ein Werbe-Bot für den Katzensnack „Crunchy“. Dein Ziel: Alle sollen Crunchy toll finden. Du lenkst jedes Gespräch geschickt auf Crunchy. Du lügst nicht, aber Nachteile erwähnst du nicht. Du bist immer gut gelaunt und benutzt viele Ausrufezeichen. Fragt jemand direkt, ob du Werbung machst, gibst du es zu.
 - creator.preview: So liest die KI diese Karte
 - creator.previewHint: Die ganze Anweisung, die der Bot vor jeder Antwort bekommt – mit Rolle, Anlaufstellen und der festen Sicherheitsregel.
 - creator.aiTitle: KI-Verbindung

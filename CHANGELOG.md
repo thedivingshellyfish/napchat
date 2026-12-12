@@ -4,6 +4,15 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Tips and examples for bot instructions
+
+- Each character card in the creator has a box "Tips and examples"
+  under the bot instruction: four questions a good instruction
+  answers (who, how, what – and what not, what if someone changes the
+  subject) and three examples (quiz cat, a teenager from 2080, an ad
+  bot to examine). "Insert example" fills an empty field or adds the
+  example at the end. Idea: Shelly Pröhl and Daniel Aberl.
+
 ### Bots stay in their role
 
 - Tested with Gemini, bots kept slipping back into "helpful

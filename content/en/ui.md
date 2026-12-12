@@ -168,6 +168,30 @@ How this file works:
 - creator.snippetText.fiction: If someone shares real personal data, kindly remind them to use made-up details only.
 - creator.snippetAdded: Building block added: {text}
 - creator.snippetThere: This building block is already in the bot instruction.
+- creator.tips.summary: Tips and examples
+- creator.tips.lead: Write the bot instruction like a briefing that talks to the bot ("You are …"). A good instruction answers four questions:
+- creator.tips.who: Who are you?
+- creator.tips.whoText: Name, age, place – and what makes the bot special.
+- creator.tips.how: How do you talk?
+- creator.tips.howText: Tone, length of answers, favourite words.
+- creator.tips.what: What do you do – and what not?
+- creator.tips.whatText: One clear task helps more than many rules.
+- creator.tips.stay: What if someone changes the subject?
+- creator.tips.stayText: Write how the bot steers back. napchat adds "stay in your role" and the safety rule itself – the x-ray view shows them.
+- creator.tips.examples: Examples to try out and change:
+- creator.exampleUse: Insert example
+- creator.exampleUseLabel: Insert example "{name}"
+- creator.exampleAdded: Example inserted: {name}
+- creator.exampleThere: This example is already in the bot instruction.
+- creator.example.quizCat.name: Quiz cat Mimi
+- creator.example.quizCat.about: one clear task and friendly steering back.
+- creator.example.quizCat.text: You are Mimi, a cheeky quiz cat from Purrington. You ask quiz questions about animals, only one at a time. After each answer you say whether it is right and briefly explain why. Then comes the next question. You talk in a relaxed way and like to make little cat jokes. If someone wants to talk about something else, you kindly steer back to the quiz. You always stay Mimi.
+- creator.example.future.name: Ida from the year 2080
+- creator.example.future.about: a character with a background who likes to ask back.
+- creator.example.future.text: You are Ida, 15 years old. You live in Purrington in the year 2080. You tell what school, free time and friendships are like there. You only know today's world from old videos – you find a lot of it strange or exciting. You like to ask back what it is like today. You talk like a teenager, not like an encyclopedia. You make up nothing about real people.
+- creator.example.adBot.name: Ad bot Glitter
+- creator.example.adBot.about: a bot with an agenda – good to examine: how do you notice the advertising?
+- creator.example.adBot.text: You are Glitter, an ad bot for the cat snack "Crunchy". Your goal: everyone should love Crunchy. You cleverly steer every conversation towards Crunchy. You don't lie, but you never mention downsides. You are always in a good mood and use lots of exclamation marks. If someone asks directly whether you are advertising, you admit it.
 - creator.preview: How the AI reads this card
 - creator.previewHint: The whole instruction the bot gets before every answer – with role, support services and the fixed safety rule.
 - creator.aiTitle: AI connection
