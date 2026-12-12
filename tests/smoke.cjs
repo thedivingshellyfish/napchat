@@ -308,6 +308,12 @@ async function main() {
   check(await page.locator('main [data-action="print"]').count() === 1,
     "the info sheet for parents opens and can be printed");
   await a11y(page, "info sheet");
+  // The agreements: a poster for the group, notes for the facilitator.
+  await page.goto(`${BASE}#/page/agreements`);
+  await page.waitForSelector(".prose--page .poster--page");
+  check(await page.locator(".poster--page li, .poster--page p")
+    .count() >= 5, "the agreements poster opens");
+  await a11y(page, "agreements");
 
   // 3. Avatar builder: tabs and a scene
   await page.goto(`${BASE}#/play/0`);

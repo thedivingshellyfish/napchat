@@ -3839,6 +3839,14 @@ th {
   margin-bottom: 0;
 }
 
+.poster--page {
+  font-size: 1.2rem;
+}
+
+.poster--page p {
+  margin: 0.9rem 0;
+}
+
 .guide-tabs {
   display: none;
   flex-wrap: wrap;
@@ -4336,5 +4344,12 @@ html:has(.qr-dialog[open]) main > :not(.qr-dialog) {
   }
   .qr-dialog .qr-actions {
     display: none;
+  }
+}
+
+@media print {
+  .poster--page {
+    break-after: page;
+    font-size: 15pt;
   }
 }

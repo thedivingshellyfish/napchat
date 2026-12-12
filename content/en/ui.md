@@ -257,6 +257,7 @@ How this file works:
 - creator.sheetParents: Info sheet for parents and guardians
 - creator.sheetSchool: Info sheet for schools and organisations
 - creator.sheetFeedback: Feedback sheets (participants and facilitator)
+- creator.sheetAgreements: Agreements to read out and hang up, with notes for coming-out moments
 - creator.aiGuide: Which AI?
 - creator.aiPreset: Connection
 - creator.aiUrl: Address of the AI (base URL)

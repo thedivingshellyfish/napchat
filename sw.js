@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "d907121870e2";
+const VERSION = "f78f45a8e2ce";
 const FILES = [
   "./",
   "index.html",
@@ -30,6 +30,7 @@ const FILES = [
   "content/de/methods/who-fed-the-cat.md",
   "content/de/pages/about.md",
   "content/de/pages/accessibility.md",
+  "content/de/pages/agreements.md",
   "content/de/pages/ai-guide.md",
   "content/de/pages/credits.md",
   "content/de/pages/ethics.md",
@@ -49,6 +50,7 @@ const FILES = [
   "content/en/methods/who-fed-the-cat.md",
   "content/en/pages/about.md",
   "content/en/pages/accessibility.md",
+  "content/en/pages/agreements.md",
   "content/en/pages/ai-guide.md",
   "content/en/pages/credits.md",
   "content/en/pages/ethics.md",

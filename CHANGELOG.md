@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Agreements for real stories (coming-out moments)
+
+- New sheet to print (en + de), linked in the creator next to the
+  info sheets: page 1 is a poster with five agreements to read out
+  and hang up (we play characters, nobody has to share, what is said
+  stays in the room, no laughing at anyone, we may say stop). Page 2
+  tells the facilitator what to do when someone comes out: thank
+  briefly, don't make it the group's topic, don't pass it on without
+  the person's okay, delete the chat if wanted. napchat reports
+  nothing.
+
 ### New method "Who fed the cat?"
 
 - A mini mystery in plain language (30–40 min, age 8 and up, en +

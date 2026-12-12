@@ -16,4 +16,5 @@ export const PAGES = [
   "info-parents",
   "info-school",
   "feedback",
+  "agreements",
 ];

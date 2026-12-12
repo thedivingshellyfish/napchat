@@ -33,5 +33,7 @@ export function sectionSettings(config) {
       <li><a href="#/page/info-parents">${t("creator.sheetParents")}</a></li>
       <li><a href="#/page/info-school">${t("creator.sheetSchool")}</a></li>
       <li><a href="#/page/feedback">${t("creator.sheetFeedback")}</a></li>
+      <li><a href="#/page/agreements">${t("creator.sheetAgreements")}</a>
+        </li>
     </ul>`;
 }

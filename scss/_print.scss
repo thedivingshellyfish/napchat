@@ -83,3 +83,12 @@
     display: none;
   }
 }
+
+// A poster card that fills its own page (":::poster page"),
+// e.g. the agreements to hang up.
+@media print {
+  .poster--page {
+    break-after: page;
+    font-size: 15pt;
+  }
+}

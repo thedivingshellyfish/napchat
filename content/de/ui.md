@@ -257,6 +257,7 @@ So funktioniert diese Datei:
 - creator.sheetParents: Infoblatt für Eltern und Erziehungsberechtigte
 - creator.sheetSchool: Infoblatt für Schule und Einrichtung
 - creator.sheetFeedback: Feedbackbögen (Teilnehmende und Workshop-Leitung)
+- creator.sheetAgreements: Abmachungen zum Vorlesen und Aufhängen, mit Hinweisen für Outing-Momente
 - creator.aiGuide: Welche KI?
 - creator.aiPreset: Verbindung
 - creator.aiUrl: Adresse der KI (Basis-URL)
