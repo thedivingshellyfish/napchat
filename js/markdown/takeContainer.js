@@ -4,6 +4,7 @@ import { renderMock } from "./renderMock.js";
 import { renderProblem } from "./renderProblem.js";
 import { renderCutCards } from "./renderCutCards.js";
 import { renderPoster } from "./renderPoster.js";
+import { renderPageBreak } from "./renderPageBreak.js";
 
 /** The containers napchat knows (name → renderer). */
 const KINDS = {
@@ -13,6 +14,7 @@ const KINDS = {
   problem: renderProblem,
   cut: renderCutCards,
   poster: renderPoster,
+  newpage: renderPageBreak,
 };
 
 /**
@@ -24,6 +26,7 @@ const KINDS = {
  *   :::problem 🚪 Port 8000 is busy  a fold-out help card
  *   :::cut Hint cards                cards to cut out (list items)
  *   :::poster                        a card to read out / hang up
+ *   :::newpage                       paper: a new page starts here
  *
  * Containers can sit inside each other; the inside is Markdown.
  * An unknown name is shown as normal text.

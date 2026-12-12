@@ -92,8 +92,18 @@ andere maskiert.
   `[[!Knopf]]` der zum Klicken, mit Zeigehand (`renderInline.js`).
 - `:::problem <titel>`: eine Karte zum Aufklappen (`details`) mit
   Ursache und Lösung (`renderProblem.js`).
+- `:::cut <titel>`: Karten zum Ausschneiden, ein Listenpunkt = eine
+  Karte mit gestrichelter Schnittlinie (`renderCutCards.js`).
+- `:::poster` (oder `:::poster page`): ein gerahmter Aushang; mit
+  `page` füllt er auf Papier eine ganze Seite (`renderPoster.js`).
+- `:::newpage` mit `:::` direkt danach: Auf Papier beginnt hier eine
+  neue Seite, z. B. ein zweites Blatt (`renderPageBreak.js`).
 - Ein ```` ```terminal ````-Codeblock sieht aus wie ein Terminalfenster.
 Beim Drucken stehen alle Schritte und Problem-Karten untereinander.
+Das Drucklayout (`scss/_print.scss`): A4, Seitenzahl unten rechts
+(„1 / 2“, in Chrome, Edge und Safari), kompakte Schrift, helle
+Farbflächen für Überschriften und Kästen; Kästen, Tabellen und
+Karten werden nicht mitten durchgeschnitten.
 
 ## Deko und Barrierefreiheit
 

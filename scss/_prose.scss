@@ -157,3 +157,8 @@ th {
     margin: 0.9rem 0;
   }
 }
+
+// ":::newpage": only on paper (see _print.scss).
+.page-break {
+  display: none;
+}

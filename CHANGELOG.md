@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Print layout for A4
+
+- Everything printed or saved as PDF gets a new A4 layout: page
+  numbers ("1 / 2") and "napchat" at the bottom (Chrome, Edge,
+  Safari), compact type, headings with a light colour bar, framed
+  boxes; tables, boxes and cut-out cards are not cut in half. The
+  contents list of a method is left out on paper.
+- Results: the info sheets for parents and schools fit on one page
+  each (before: two), "Three Bowls" needs 4 pages (before: 7). The
+  feedback sheets print as two separate sheets (participants,
+  facilitator), thanks to the new ":::newpage" block.
+
 ### Agreements for real stories (coming-out moments)
 
 - New sheet to print (en + de), linked in the creator next to the

@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "f78f45a8e2ce";
+const VERSION = "2be03601d624";
 const FILES = [
   "./",
   "index.html",
@@ -229,6 +229,7 @@ const FILES = [
   "js/markdown/renderInline.js",
   "js/markdown/renderMarkdown.js",
   "js/markdown/renderMock.js",
+  "js/markdown/renderPageBreak.js",
   "js/markdown/renderPoster.js",
   "js/markdown/renderProblem.js",
   "js/markdown/safeUrl.js",
