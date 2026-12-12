@@ -4,6 +4,18 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### Credits & licence: one clear table
+
+- The credits page (en + de) shows the licences as a table: code
+  (MIT), texts and drawings (CC BY 4.0), "The Purr AI" and "The Rainbow
+  Basket" (CC BY 4.0, after Daniel Aberl / JFF), "Build the perfect
+  queer AI" and "Three Bowls" incl. the setup file (CC BY-NC-SA 4.0).
+- Fixed: "Menschliche KI" was still listed as CC BY-ND 4.0; the Purr
+  AI was missing; the English README named only one NC-SA method and
+  the German README none; the setup file "Three Bowls" was not named.
+- jellyqda is named with its licence (MIT, also by Shelly Pröhl).
+- Method review docs get a note about the new JFF licence.
+
 ### "The Purr AI" is back – "Menschliche KI" is now CC BY 4.0
 
 - JFF changed the licence of "Menschliche KI" (Daniel Aberl) from

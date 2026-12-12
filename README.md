@@ -115,8 +115,12 @@ pages. napchat's own privacy page explains what is stored on the device.
 ## Licence
 
 Code: [MIT](LICENSE). Texts and drawings: CC BY 4.0, unless stated
-otherwise. Exception: the method "Build the perfect queer AI"
-(`content/*/methods/build-your-bot.md`) is based on a concept by
-[MEKO Neukölln](https://meko-neukoelln.de/) and is CC BY-NC-SA 4.0. Cat style inspired by
+otherwise. "The Purr AI" and "The Rainbow Basket" are adaptations of
+"Menschliche KI" by Daniel Aberl (JFF, CC BY 4.0), also CC BY 4.0.
+Exception: "Build the perfect queer AI" and "Three Bowls"
+(`content/*/methods/build-your-bot.md`, `purr-bowls.md`,
+`content/*/setups/purr-bowls.json`) are based on a concept by
+[MEKO Neukölln](https://meko-neukoelln.de/) and are CC BY-NC-SA 4.0.
+Details: page "Credits & licence". Cat style inspired by
 [musfirarusdi_ on Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/);
 all drawings are napchat's own SVG code.

@@ -115,6 +115,13 @@ gespeichert wird.
 ## Lizenz
 
 Code: [MIT](LICENSE). Texte und Zeichnungen: CC BY 4.0, sofern nicht
-anders angegeben. Katzen-Stil inspiriert von
+anders angegeben. „Die Schnurr-KI“ und „Der Regenbogenkorb“ sind
+Bearbeitungen von „Menschliche KI“ von Daniel Aberl (JFF, CC BY 4.0),
+ebenfalls CC BY 4.0. Ausnahme: „Die perfekte Queer-KI selbst bauen“
+und „Drei Näpfe“ (`content/*/methods/build-your-bot.md`,
+`purr-bowls.md`, `content/*/setups/purr-bowls.json`) beruhen auf einem
+Konzept von [MEKO Neukölln](https://meko-neukoelln.de/) und stehen
+unter CC BY-NC-SA 4.0. Details: Seite „Credits & Lizenz“. Katzen-Stil
+inspiriert von
 [musfirarusdi_ auf Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/);
 alle Zeichnungen sind eigener SVG-Code von napchat.
