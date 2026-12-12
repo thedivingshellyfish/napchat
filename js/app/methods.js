@@ -9,4 +9,5 @@ export const METHODS = [
   "purr-ai",
   "purr-bowls",
   "rainbow-basket",
+  "who-fed-the-cat",
 ];

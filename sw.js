@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "6c3075b4b646";
+const VERSION = "d907121870e2";
 const FILES = [
   "./",
   "index.html",
@@ -27,6 +27,7 @@ const FILES = [
   "content/de/methods/purr-ai.md",
   "content/de/methods/purr-bowls.md",
   "content/de/methods/rainbow-basket.md",
+  "content/de/methods/who-fed-the-cat.md",
   "content/de/pages/about.md",
   "content/de/pages/accessibility.md",
   "content/de/pages/ai-guide.md",
@@ -39,11 +40,13 @@ const FILES = [
   "content/de/pages/privacy.md",
   "content/de/pages/school-network.md",
   "content/de/setups/purr-bowls.json",
+  "content/de/setups/who-fed-the-cat.json",
   "content/de/ui.md",
   "content/en/methods/build-your-bot.md",
   "content/en/methods/purr-ai.md",
   "content/en/methods/purr-bowls.md",
   "content/en/methods/rainbow-basket.md",
+  "content/en/methods/who-fed-the-cat.md",
   "content/en/pages/about.md",
   "content/en/pages/accessibility.md",
   "content/en/pages/ai-guide.md",
@@ -56,6 +59,7 @@ const FILES = [
   "content/en/pages/privacy.md",
   "content/en/pages/school-network.md",
   "content/en/setups/purr-bowls.json",
+  "content/en/setups/who-fed-the-cat.json",
   "content/en/ui.md",
   "js/app/earlyStart.js",
   "js/app/endWorkshopBox.js",
@@ -217,11 +221,13 @@ const FILES = [
   "js/markdown/loadMarkdown.js",
   "js/markdown/parseFrontMatter.js",
   "js/markdown/renderBlocks.js",
+  "js/markdown/renderCutCards.js",
   "js/markdown/renderGuide.js",
   "js/markdown/renderGuides.js",
   "js/markdown/renderInline.js",
   "js/markdown/renderMarkdown.js",
   "js/markdown/renderMock.js",
+  "js/markdown/renderPoster.js",
   "js/markdown/renderProblem.js",
   "js/markdown/safeUrl.js",
   "js/markdown/skipComment.js",

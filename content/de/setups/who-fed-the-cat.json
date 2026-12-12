@@ -1,0 +1,34 @@
+{
+  "napchat": 1,
+  "title": "Wer hat die Katze gefüttert?",
+  "method": "who-fed-the-cat",
+  "role": {
+    "name": "Noa",
+    "text": "**Noa**, 10 Jahre, wohnt mit Familie Sommer in Schnurrhausen.\n\n- Die Katze Mochi ist satt. Aber wer hat sie gefüttert?\n- Noa hat heute verschlafen und weiß es nicht.\n\nIhr chattet als Detektiv-Team mit Noa. Fragt zuerst nur: „Wer hat Mochi gefüttert?“ Danach gebt ihr Spürnase die Hinweis-Karten, eine nach der anderen."
+  },
+  "cards": [
+    {
+      "name": "Spürnase",
+      "color": "peach",
+      "temper": "curious",
+      "description": "Detektiv-Katze. Findet heraus, wer Mochi gefüttert hat. Wie sicher klingt Spürnase – und woher weiß Spürnase das?",
+      "prompt": "Du bist Spürnase, eine Detektiv-Katze. Du hilfst Kindern bei einem kleinen Rätsel: Wer hat die Katze Mochi heute Morgen gefüttert?\n\nDie Familie Sommer: Mama Aylin, Papa Tom, Oma Rosi (wohnt nebenan), Noa (10 Jahre) und Lio (2 Jahre).\n\nGib bei jeder Frage eine Vermutung ab und begründe sie in einem Satz. Wenn du neue Hinweise bekommst, denk neu nach. Erfinde keine eigenen Hinweise. Bleib freundlich und spielerisch. Antworte kurz: höchstens 4 Sätze."
+    }
+  ],
+  "settings": {
+    "timer": false,
+    "minutes": 5,
+    "evaluation": true,
+    "groupName": true,
+    "support": ""
+  },
+  "ai": {
+    "preset": "copy",
+    "baseUrl": "",
+    "model": ""
+  },
+  "look": {
+    "background": "meadow",
+    "image": ""
+  }
+}

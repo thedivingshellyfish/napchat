@@ -3786,6 +3786,59 @@ th {
   color: var(--chip-text);
 }
 
+.cut-cards {
+  margin: 1.5rem 0;
+}
+
+.cut-cards .cut-title {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.cut-cards ul,
+.cut-cards ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cut-cards li {
+  margin: 0;
+  padding: 1rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-small);
+  background: var(--card);
+  break-inside: avoid;
+}
+
+.cut-cards li strong:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+}
+
+.poster {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 1.1rem;
+  break-inside: avoid;
+}
+
+.poster > :first-child {
+  margin-top: 0;
+}
+
+.poster > :last-child {
+  margin-bottom: 0;
+}
+
 .guide-tabs {
   display: none;
   flex-wrap: wrap;

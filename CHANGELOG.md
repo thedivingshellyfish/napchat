@@ -4,6 +4,17 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### New method "Who fed the cat?"
+
+- A mini mystery in plain language (30–40 min, age 8 and up, en +
+  de): the detective cat Sniffy (the bot) guesses who fed the cat
+  Mochi. Groups notice that an AI guesses, guesses by patterns
+  (clichés included) and that clues change its guess. With the
+  family to hang up, clue cards to cut out and a ready-made setup
+  (#/preset/who-fed-the-cat). napchat's own method, CC BY 4.0.
+- Markdown knows two new blocks: ":::cut" (cards to cut out, with
+  dashed cut lines) and ":::poster" (a framed card to hang up).
+
 ### Tips and examples for bot instructions
 
 - Each character card in the creator has a box "Tips and examples"

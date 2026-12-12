@@ -25,7 +25,7 @@ Perspektiven.
 | --- | --- |
 | Startseite | Drei Wege zum Start, Karten-Galerie der Methoden, Tag/Nacht-Look, Wiese mit Katzen und einer Qualle, die mit ihnen spielt |
 | Menü | Eine Zeile am Desktop, auf dem Handy ein kleiner Knopf „Menü“; aktuelle Seite markiert |
-| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“ – lesen, herunterladen, drucken |
+| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“, „Wer hat die Katze gefüttert?“ – lesen, herunterladen, drucken |
 | Creator | 5 Schritte: Schnellstart, Rollenkarte, 1–10 Charakterkarten mit Bausteinen, Temperament und Vorschau, KI und Einstellungen (API-Schlüssel nur hier), Teilen per Datei / Link / QR-Aushang |
 | Spielen | Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, bewegte Hintergründe), Chat mit lokalem Modell / EU-API / Copy & Paste, Stopp / Hilfe, Röntgenblick, optionaler Timer |
 | Lebendige Katze | Ihr Temperament prägt, wie sie sich bewegt; sie reagiert auf die Gruppe (schnurrt bei „Danke“, winkt bei „Hallo“); Stimmung als Text („😊 Fröhlich“, abschaltbar); nach dem Chat darf sie auf die Wiese im Footer umziehen |
@@ -99,6 +99,8 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
    Spielmechanik: „Menschliche KI“, JFF)
 4. **Der Regenbogenkorb** – 30–45 Min., Katzengeschichte: wie
    Falschinformationen entstehen, obwohl eine Quelle da ist
+5. **Wer hat die Katze gefüttert?** – 30–40 Min., Mini-Krimi ab 8:
+   Eine KI rät, nach Mustern, und Hinweise ändern ihre Vermutung
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
 [docs/de/methoden-review.md](docs/de/methoden-review.md).
