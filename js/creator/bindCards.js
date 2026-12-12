@@ -25,6 +25,7 @@ export function bindCards(form, redraw) {
     if (!el) return;
     if (el.dataset.cardGo) openCard(form, Number(el.dataset.cardGo));
     if (el.dataset.snippet) addSnippet(el);
+    if (el.dataset.example) addExample(el);
     if (el.hasAttribute("data-card-add")) await addCard(form, redraw);
     if (el.hasAttribute("data-card-copy")) await copyCard(form, redraw);
     if (el.hasAttribute("data-card-remove")) {
@@ -59,6 +60,28 @@ function addSnippet(button) {
     text;
   area.dispatchEvent(new Event("input", { bubbles: true }));
   announce(t("creator.snippetAdded", { text }));
+}
+
+/**
+ * Put an example instruction into the field: alone if the field is
+ * empty, else after a blank line at the end. Saves like typing.
+ *
+ * @param {HTMLButtonElement} button - the "insert example" button
+ */
+function addExample(button) {
+  const area = document.getElementById(button.dataset.for);
+  const id = button.dataset.example;
+  const text = t(`creator.example.${id}.text`);
+  if (!area || area.value.includes(text)) {
+    announce(t("creator.exampleThere"));
+    return;
+  }
+  const before = area.value.trimEnd();
+  area.value = before ? `${before}\n\n${text}` : text;
+  area.dispatchEvent(new Event("input", { bubbles: true }));
+  area.focus();
+  announce(t("creator.exampleAdded",
+    { name: t(`creator.example.${id}.name`) }));
 }
 
 /**

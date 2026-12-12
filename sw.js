@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "0e5520b9debd";
+const VERSION = "6c3075b4b646";
 const FILES = [
   "./",
   "index.html",
@@ -129,6 +129,7 @@ const FILES = [
   "js/chat/xrayBox.js",
   "js/config/aiPresets.js",
   "js/config/backgrounds.js",
+  "js/config/buildCopyPrompt.js",
   "js/config/buildSystemPrompt.js",
   "js/config/cardColors.js",
   "js/config/cleanImage.js",
@@ -171,7 +172,9 @@ const FILES = [
   "js/creator/findOllama.js",
   "js/creator/importConfig.js",
   "js/creator/needsLocalStart.js",
+  "js/creator/promptExamples.js",
   "js/creator/promptSnippets.js",
+  "js/creator/promptTips.js",
   "js/creator/proxyLacksRoom.js",
   "js/creator/qrDialog.js",
   "js/creator/readCreatorForm.js",

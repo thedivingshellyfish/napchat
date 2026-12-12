@@ -237,6 +237,40 @@
   }
 }
 
+.prompt-tips {
+  margin: 0 0 1rem;
+  padding: 0 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-small);
+
+  > summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  ol li {
+    margin-bottom: 0.3rem;
+  }
+}
+
+.prompt-examples {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+
+  blockquote {
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid var(--border);
+  }
+}
+
 .card-actions {
   display: flex;
   flex-wrap: wrap;

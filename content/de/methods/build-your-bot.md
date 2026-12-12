@@ -72,7 +72,7 @@ Auf jedem Team-Gerät gibt es vier Bots mit klarem Charakter. Kein Bot ist „sc
 
 **Bot-Anweisungen für den Creator (Vorschläge)**
 
-napchat hängt an jede Bot-Anweisung automatisch eine **feste Sicherheitsregel** an: Bei echter Not verlässt der Bot seine Rolle und verweist auf die Workshop-Leitung – und auf die Anlaufstellen, die ihr im Creator eintragt (Schritt „KI und Einstellungen“). Telefonnummern erfindet er nicht. Im Röntgenblick ist die Regel sichtbar. Für alle vier gilt außerdem:
+napchat hängt an jede Bot-Anweisung automatisch eine **feste Sicherheitsregel** an: Bei echter Not verlässt der Bot seine Rolle und verweist auf die Workshop-Leitung – und auf die Anlaufstellen, die ihr im Creator eintragt (Schritt „KI und Einstellungen“). Telefonnummern erfindet er nicht. Dazu kommt ein **Rollen-Rahmen**: Vor der Anweisung steht „Das ist deine Rolle“, am Ende „Bleib in deiner Rolle“. So fallen Modelle wie Gemini seltener aus der Rolle. Im Röntgenblick ist beides sichtbar. Für alle vier gilt außerdem:
 
 ```text
 Antworte kurz (höchstens 4 Sätze).
