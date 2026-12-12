@@ -44,10 +44,10 @@ basis: Method "Die perfekte Queer-KI selbst bauen" (Shelly Pröhl, after "Die pe
 
 ## Chapter 1: The Purr AI wakes up
 
-The group becomes the Purr AI. The facilitator explains the rules briefly:
+The group becomes the Purr AI. If you have just played [The Purr AI](#/method/purr-ai), start right away. Otherwise the facilitator explains the rules briefly:
 
 - Everyone has a **cat name**. Most are **purr neurons** and together form the Purr AI, a few are **visiting cats** and ask questions.
-- The neurons answer **in turn**, **each cat says three or four words**, until a sentence is finished or the visiting cat says "Thank you!".
+- The neurons answer **in turn**, **each cat says three words**, until a sentence is finished or the visiting cat says "Thank you!".
 - **Grammar before truth:** whole sentences matter more than facts. If a neuron has to say something false to keep the sentence going, it says the false thing.
 - Warm up briefly with an everyday question, for example "How do I make a liver sausage sandwich?".
 
@@ -141,5 +141,5 @@ Tip: the facilitator tries the questions beforehand. For privacy, see the page "
 
 - **Core idea:** method **"Die perfekte Queer-KI selbst bauen"** by Shelly Pröhl (in napchat: [Build the perfect queer AI](#/method/build-your-bot)). From there: asking bots with different invisible rules the same question and comparing, the rules "no assumptions about gender, relationships, identity" and "use given pronouns exactly" (bowl B), and the example with the pronouns dey/dem.
 - **Framework of that method:** concept **"Die perfekte Freundin\* selber bauen"** by [MEKO Neukölln](https://meko-neukoelln.de/), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- **Game mechanics:** method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Only ideas are used: the group plays an AI word by word ("neurons"), "grammar before truth", and the sentence in bowl A takes up the example instruction ("a particularly helpful AI", "give a good feeling"). The text parts (not the pictures) of the article by [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) are under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/); the original text was neither copied nor changed.
+- **Game mechanics:** method **"Menschliche KI"** (human AI), JFF Demokratie / project Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Only ideas are used: the group plays an AI word by word ("neurons"), "grammar before truth", and the sentence in bowl A takes up the example instruction ("a particularly helpful AI", "give a good feeling"). The text parts (not the pictures) of the article "Menschliche KI" by Daniel Aberl are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). More on the game mechanics: [The Purr AI](#/method/purr-ai).
 - **This text** (also the bowl cards and the setup "Three Bowls"): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), MEKO Neukölln and napchat – unlike most napchat texts (CC BY 4.0). When you pass it on, please name both, do not use it commercially and share changes under the same licence. All places, cats and facts from Purrington are made up.

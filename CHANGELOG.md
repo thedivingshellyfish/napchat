@@ -4,6 +4,22 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### "The Purr AI" is back – "Menschliche KI" is now CC BY 4.0
+
+- JFF changed the licence of "Menschliche KI" (Daniel Aberl) from
+  CC BY-ND 4.0 to CC BY 4.0, so adaptations are allowed now. "The
+  Purr AI" is back in the method list, as an adaptation under
+  CC BY 4.0, with the citation JFF asks for and a list of what napchat
+  changed.
+- The original now says "12 and up" and "6–20 people"; the Purr AI
+  follows. One rule everywhere: each neuron says three words.
+- Rainbow family dialogue: "at least one parent is lesbian, gay, bi,
+  trans, inter or non-binary" (more precise than before).
+- "The Rainbow Basket" is named as an adaptation of "Menschliche KI"
+  (CC BY 4.0) with its changes; "Three Bowls" names CC BY 4.0 for the
+  game mechanics. Both link to the Purr AI as the base game.
+- Start page ("three short games"), READMEs and smoke test updated.
+
 ### Three Bowls: correct sources and licence
 
 - The core idea of "Three Bowls" – the same question with different

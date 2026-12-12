@@ -44,10 +44,10 @@ basis: Methode „Die perfekte Queer-KI selbst bauen“ (Shelly Pröhl, nach „
 
 ## Kapitel 1: Die Schnurr-KI wird wach
 
-Die Gruppe wird selbst zur Schnurr-KI. Die Leitung erklärt kurz die Regeln:
+Die Gruppe wird selbst zur Schnurr-KI. Wer gerade [Die Schnurr-KI](#/method/purr-ai) gespielt hat, startet sofort. Sonst erklärt die Leitung kurz die Regeln:
 
 - Alle haben einen **Katzennamen**. Die meisten sind **Schnurr-Neuronen** und bilden zusammen die Schnurr-KI, wenige sind **Besuchskatzen** und stellen Fragen.
-- Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei bis vier Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
+- Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
 - **Grammatik vor Wahrheit:** Ganze Sätze sind wichtiger als Fakten. Muss ein Neuron etwas Falsches sagen, damit der Satz weitergeht, dann sagt es das Falsche.
 - Kurz mit einer Frage aus dem Alltag aufwärmen, zum Beispiel „Wie mache ich ein Leberwurstbrot?“.
 
@@ -141,5 +141,5 @@ Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz de
 
 - **Kernidee:** Methode **„Die perfekte Queer-KI selbst bauen“** von Shelly Pröhl (für napchat: [Die perfekte Queer-KI selbst bauen](#/method/build-your-bot)). Daraus stammen: dieselbe Frage an Bots mit verschiedenen unsichtbaren Regeln stellen und vergleichen, die Regeln „keine Annahmen über Geschlecht, Beziehungen, Identität“ und „genannte Pronomen genau übernehmen“ (Napf B) und das Beispiel mit den Pronomen dey/dem.
 - **Grundgerüst dieser Methode:** Konzept **„Die perfekte Freundin\* selber bauen“** von [MEKO Neukölln](https://meko-neukoelln.de/), lizenziert unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de).
-- **Spielmechanik:** Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Übernommen sind nur Ideen: Die Gruppe spielt Wort für Wort eine KI („Neuronen“), „Grammatik vor Wahrheit“, und der Satz in Napf A greift die Beispiel-Anweisung („besonders hilfreiche KI“, „ein gutes Gefühl geben“) auf. Die Textteile (nicht die Bilder) des Artikels von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) stehen unter [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de); der Originaltext wurde weder übernommen noch verändert.
+- **Spielmechanik:** Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Übernommen sind nur Ideen: Die Gruppe spielt Wort für Wort eine KI („Neuronen“), „Grammatik vor Wahrheit“, und der Satz in Napf A greift die Beispiel-Anweisung („besonders hilfreiche KI“, „ein gutes Gefühl geben“) auf. Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von Daniel Aberl stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Mehr zur Spielmechanik: [Die Schnurr-KI](#/method/purr-ai).
 - **Dieser Text** (auch die Napf-Karten und das Setup „Drei Näpfe“): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), MEKO Neukölln und napchat – anders als die meisten napchat-Texte (CC BY 4.0). Bitte bei Weitergabe beide nennen, nicht kommerziell nutzen und Bearbeitungen unter derselben Lizenz teilen. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.

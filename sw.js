@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------
 
 // offline:start
-const VERSION = "b5e3f7dc5dcf";
+const VERSION = "1a1283dc4529";
 const FILES = [
   "./",
   "index.html",
@@ -24,6 +24,7 @@ const FILES = [
   "assets/icon-192.png",
   "assets/icon-512.png",
   "content/de/methods/build-your-bot.md",
+  "content/de/methods/purr-ai.md",
   "content/de/methods/purr-bowls.md",
   "content/de/methods/rainbow-basket.md",
   "content/de/pages/about.md",
@@ -39,6 +40,7 @@ const FILES = [
   "content/de/setups/purr-bowls.json",
   "content/de/ui.md",
   "content/en/methods/build-your-bot.md",
+  "content/en/methods/purr-ai.md",
   "content/en/methods/purr-bowls.md",
   "content/en/methods/rainbow-basket.md",
   "content/en/pages/about.md",

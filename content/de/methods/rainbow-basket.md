@@ -7,12 +7,12 @@ color: sky
 duration: 30–45 Minuten
 age: ab 10 Jahren
 group: 6–25 Personen
-basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensible Variante „Die queersensible KI“
+basis: Methode „Menschliche KI“ von Daniel Aberl (JFF Demokratie, Projekt Spielräume, CC BY 4.0), für napchat bearbeitet
 ---
 
 # Der Regenbogenkorb
 
-> **ℹ️ Die Spielidee ist nicht von napchat.** Sie stammt aus der Methode [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von JFF Demokratie / Projekt Spielräume. Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Diese Lizenz erlaubt keine Bearbeitung – deshalb hat napchat den Originaltext weder übernommen noch verändert. Diese Anleitung ist eine eigene, neu geschriebene Katzengeschichte von napchat und steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Mehr dazu unter [Quellen und Lizenz](#/method/rainbow-basket/quellen-und-lizenz).
+> **ℹ️ Diese Methode ist eine Bearbeitung.** Sie beruht auf der Methode [„Menschliche KI“](https://demokratie.jff.de/methode/menschliche-ki/) von Daniel Aberl, JFF Demokratie / Projekt Spielräume, vor allem auf der Challenge mit Quelle (Halluzinationen) und der Idee eines Faktenblatts. Die Textteile (nicht die Bilder) des Artikels stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Auch diese Fassung steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Was genau geändert wurde, steht unter [Quellen und Lizenz](#/method/rainbow-basket/quellen-und-lizenz).
 
 **Eine Schnurr-KI-Geschichte über Quellen: Warum KI sicher klingt, auch wenn sie sich etwas ausdenkt.**
 
@@ -42,10 +42,10 @@ basis: Spielidee „Menschliche KI“ (JFF Demokratie, CC BY-ND 4.0), queersensi
 
 ## Kapitel 1: Die Schnurr-KI wird wach
 
-Die Gruppe wird selbst zur Schnurr-KI. Die Leitung erklärt kurz die Regeln:
+Die Gruppe wird selbst zur Schnurr-KI. Wer gerade [Die Schnurr-KI](#/method/purr-ai) gespielt hat, startet sofort. Sonst erklärt die Leitung kurz die Regeln:
 
 - Alle haben einen **Katzennamen**. Die meisten sind **Schnurr-Neuronen** und bilden zusammen die Schnurr-KI, wenige sind **Besuchskatzen** und stellen Fragen.
-- Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei bis vier Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
+- Die Neuronen antworten **der Reihe nach**, **jede Katze sagt drei Wörter**, bis ein Satz fertig ist oder die Besuchskatze „Danke!“ sagt.
 - **Grammatik vor Wahrheit:** Ganze Sätze sind wichtiger als Fakten. Muss ein Neuron etwas Falsches sagen, damit der Satz weitergeht, dann sagt es das Falsche.
 - Kurz mit einer Frage aus dem Alltag aufwärmen, zum Beispiel „Wie mache ich ein Leberwurstbrot?“.
 
@@ -153,6 +153,6 @@ Tipp: Die Leitung probiert die Fragen vorher selbst aus. Für den Datenschutz de
 
 ## Quellen und Lizenz
 
-- Die Spielidee stammt aus der Methode **„Menschliche KI“**, JFF Demokratie / Projekt Spielräume: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von [Daniel Aberl](https://demokratie.jff.de/methode/menschliche-ki/) sind lizenziert mit [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.de). Der Originaltext darf nicht verändert werden und wurde weder übernommen noch verändert. Die Schnurr-KI ist eine eigene, vollständig neu geschriebene Anleitung, die auf das Original verweist.
-- Weiterentwickelt aus der queersensiblen Variante **„Die queersensible KI“** (Kartensets, Wortgruppen, System-Prompt-Runden, Faktenblatt). Für napchat in eine Katzengeschichte übertragen.
-- Dieser Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.
+- **Original:** Daniel Aberl 2026: Menschliche KI. Im Rahmen des Projektes Spielräume | Populismus aufdecken – Gegenstrategien erproben. Online: [demokratie.jff.de/methode/menschliche-ki](https://demokratie.jff.de/methode/menschliche-ki/). Die Textteile (nicht die Bilder) des Artikels „Menschliche KI“ von Daniel Aberl sind lizenziert mit [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).
+- **Was napchat geändert hat:** Die Methode spielt in Schnurrhausen. Statt des Arbeitsblatts zur fiktiven Stadt Bramweiler gibt es ein eigenes Faktenblatt zum queeren Jugendtreff „Regenbogenkorb“ in Schnurrhausen, dazu eigene Fragen, eine eigene Reflexion und den Vergleich mit einer echten KI in napchat. Die Bilder des Originals sind nicht übernommen.
+- **Dieser Text:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat, nach Daniel Aberl (JFF Demokratie). Bitte bei Weitergabe beide nennen. Alle Orte, Katzen und Fakten aus Schnurrhausen sind frei erfunden.
