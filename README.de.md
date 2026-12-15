@@ -25,7 +25,7 @@ Perspektiven.
 | --- | --- |
 | Startseite | Drei Wege zum Start, Karten-Galerie der Methoden, Tag/Nacht-Look, Wiese mit Katzen und einer Qualle, die mit ihnen spielt |
 | Menü | Eine Zeile am Desktop, auf dem Handy ein kleiner Knopf „Menü“; aktuelle Seite markiert |
-| Methoden | Workshop-Tag „Die perfekte Queer-KI selbst bauen“, „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“, „Wer hat die Katze gefüttert?“ – lesen, herunterladen, drucken |
+| Methoden | „Die Schnurr-KI“, „Drei Näpfe“, „Der Regenbogenkorb“, „Wer hat die Katze gefüttert?“ – lesen, herunterladen, drucken |
 | Creator | 5 Schritte: Schnellstart, Rollenkarte, 1–10 Charakterkarten mit Bausteinen, Temperament und Vorschau, KI und Einstellungen (API-Schlüssel nur hier), Teilen per Datei / Link / QR-Aushang |
 | Spielen | Avatar-Baukasten (Fell, Muster, Augen, Nase, 17 Extras, bewegte Hintergründe), Chat mit lokalem Modell / EU-API / Copy & Paste, Stopp / Hilfe, Röntgenblick, optionaler Timer |
 | Lebendige Katze | Ihr Temperament prägt, wie sie sich bewegt; sie reagiert auf die Gruppe (schnurrt bei „Danke“, winkt bei „Hallo“); Stimmung als Text („😊 Fröhlich“, abschaltbar); nach dem Chat darf sie auf die Wiese im Footer umziehen |
@@ -88,18 +88,17 @@ Die Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md) (Englisch).
 
 ## Methoden
 
-1. **Die perfekte Queer-KI selbst bauen** – Workshop-Tag, 4,5 Std.
-2. **Die Schnurr-KI** – 45 Min., Katzengeschichte zum Mitspielen:
+1. **Die Schnurr-KI** – 45 Min., Katzengeschichte zum Mitspielen:
    die Gruppe wird Wort für Wort zum Chatbot (Bearbeitung von
    „Menschliche KI“ von Daniel Aberl, JFF, CC BY 4.0)
-3. **Drei Näpfe** – 30–45 Min., Katzengeschichte: die Gruppe wird
+2. **Drei Näpfe** – 30–45 Min., Katzengeschichte: die Gruppe wird
    Wort für Wort zur Schnurr-KI und spielt dieselbe Frage mit drei
    verschiedenen System Prompts („Näpfen“) (nach „Die perfekte
-   Queer-KI selbst bauen“ und MEKO Neukölln, CC BY-NC-SA 4.0;
+   Queer-KI selbst bauen“ von Shelly Pröhl und MEKO Neukölln, CC BY-NC-SA 4.0;
    Spielmechanik: „Menschliche KI“, JFF)
-4. **Der Regenbogenkorb** – 30–45 Min., Katzengeschichte: wie
+3. **Der Regenbogenkorb** – 30–45 Min., Katzengeschichte: wie
    Falschinformationen entstehen, obwohl eine Quelle da ist
-5. **Wer hat die Katze gefüttert?** – 30–40 Min., Mini-Krimi ab 8:
+4. **Wer hat die Katze gefüttert?** – 30–40 Min., Mini-Krimi ab 8:
    Eine KI rät, nach Mustern, und Hinweise ändern ihre Vermutung
 
 Was wir gegenüber den Entwürfen geändert haben und warum:
@@ -119,11 +118,10 @@ gespeichert wird.
 Code: [MIT](LICENSE). Texte und Zeichnungen: CC BY 4.0, sofern nicht
 anders angegeben. „Die Schnurr-KI“ und „Der Regenbogenkorb“ sind
 Bearbeitungen von „Menschliche KI“ von Daniel Aberl (JFF, CC BY 4.0),
-ebenfalls CC BY 4.0. Ausnahme: „Die perfekte Queer-KI selbst bauen“
-und „Drei Näpfe“ (`content/*/methods/build-your-bot.md`,
-`purr-bowls.md`, `content/*/setups/purr-bowls.json`) beruhen auf einem
-Konzept von [MEKO Neukölln](https://meko-neukoelln.de/) und stehen
-unter CC BY-NC-SA 4.0. Details: Seite „Credits & Lizenz“. Katzen-Stil
+ebenfalls CC BY 4.0. Ausnahme: „Drei Näpfe“
+(`content/*/methods/purr-bowls.md`, `content/*/setups/purr-bowls.json`)
+beruht auf einem Konzept von [MEKO Neukölln](https://meko-neukoelln.de/)
+und steht unter CC BY-NC-SA 4.0. Details: Seite „Credits & Lizenz“. Katzen-Stil
 inspiriert von
 [musfirarusdi_ auf Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/);
 alle Zeichnungen sind eigener SVG-Code von napchat.

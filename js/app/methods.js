@@ -5,7 +5,6 @@
  * To add a method: write the two Markdown files (en + de) and add the id.
  */
 export const METHODS = [
-  "build-your-bot",
   "purr-ai",
   "purr-bowls",
   "rainbow-basket",

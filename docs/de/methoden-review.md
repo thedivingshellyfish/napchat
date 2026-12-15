@@ -49,6 +49,8 @@ bleiben.
 
 ## Die perfekte Queer-KI selbst bauen
 
+> **Nachtrag Dezember 2026:** Vorerst aus napchat herausgenommen: Die Methode hat keinen Katzen-Bezug und passt darum nicht zum Konzept von napchat. Der alte Text liegt in der Git-Geschichte (`content/*/methods/build-your-bot.md`). „Drei Näpfe“ nennt sie weiter als Kernidee.
+
 Vorlage: „Die perfekte Freundin\* selber bauen“ von
 [MEKO Neukölln](https://meko-neukoelln.de/), CC BY-NC-SA 4.0. Die
 Änderungen unten sind die Bearbeitung durch napchat; die Methode steht
