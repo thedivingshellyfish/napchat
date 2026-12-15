@@ -24,7 +24,7 @@ With a focus on diversity and intersectional perspectives.
 | --- | --- |
 | Start page | Three ways to start, a card gallery of the methods, day/night look, a meadow with cats and a jellyfish that plays with them |
 | Menu | One row on desktop, a small "Menu" button on phones; current page marked |
-| Methods | Workshop day "Build the perfect queer AI", "The Purr AI", "Three Bowls", "The Rainbow Basket", "Who fed the cat?" – read, download, print |
+| Methods | "The Purr AI", "Three Bowls", "The Rainbow Basket", "Who fed the cat?" – read, download, print |
 | Creator | 5 steps: quick start, role card, 1–10 character cards with building blocks, temperament and preview, AI and settings (API key only here), share by file / link / QR poster |
 | Play | Avatar builder (fur, pattern, eyes, nose, 17 extras, moving backgrounds), chat with a local model / EU API / copy & paste, stop / help, x-ray view, optional timer |
 | Live cat | Its temperament shapes how it moves; it reacts to the group (purrs at "thanks", waves at "hello"); its mood as text ("😊 happy", can be switched off); after the chat it may move to the meadow in the footer |
@@ -89,18 +89,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the house rules.
 
 ## Methods
 
-1. **Build the perfect queer AI** – 4.5 h workshop day
-2. **The Purr AI** – 45 min cat story game: the group becomes a
+1. **The Purr AI** – 45 min cat story game: the group becomes a
    chatbot, word by word (adapted from "Menschliche KI" by Daniel
    Aberl, JFF, CC BY 4.0)
-3. **Three Bowls** – 30–45 min cat story: the group becomes the Purr
+2. **Three Bowls** – 30–45 min cat story: the group becomes the Purr
    AI, word by word, and plays the same question with three different
-   system prompts ("bowls") (based on "Build the perfect queer AI"
-   and MEKO Neukölln, CC BY-NC-SA 4.0; game mechanics: "Menschliche
+   system prompts ("bowls") (based on "Die perfekte Queer-KI selbst bauen"
+   by Shelly Pröhl and MEKO Neukölln, CC BY-NC-SA 4.0; game mechanics: "Menschliche
    KI", JFF)
-4. **The Rainbow Basket** – 30–45 min cat story: how false
+3. **The Rainbow Basket** – 30–45 min cat story: how false
    information appears even with a source
-5. **Who fed the cat?** – 30–40 min mini mystery from age 8: an AI
+4. **Who fed the cat?** – 30–40 min mini mystery from age 8: an AI
    guesses, by patterns, and clues change its guess
 
 What we changed compared to the drafts and why:
@@ -119,10 +118,9 @@ pages. napchat's own privacy page explains what is stored on the device.
 Code: [MIT](LICENSE). Texts and drawings: CC BY 4.0, unless stated
 otherwise. "The Purr AI" and "The Rainbow Basket" are adaptations of
 "Menschliche KI" by Daniel Aberl (JFF, CC BY 4.0), also CC BY 4.0.
-Exception: "Build the perfect queer AI" and "Three Bowls"
-(`content/*/methods/build-your-bot.md`, `purr-bowls.md`,
-`content/*/setups/purr-bowls.json`) are based on a concept by
-[MEKO Neukölln](https://meko-neukoelln.de/) and are CC BY-NC-SA 4.0.
+Exception: "Three Bowls" (`content/*/methods/purr-bowls.md`,
+`content/*/setups/purr-bowls.json`) is based on a concept by
+[MEKO Neukölln](https://meko-neukoelln.de/) and is CC BY-NC-SA 4.0.
 Details: page "Credits & licence". Cat style inspired by
 [musfirarusdi_ on Pixabay](https://pixabay.com/users/musfirarusdi_-28087559/);
 all drawings are napchat's own SVG code.

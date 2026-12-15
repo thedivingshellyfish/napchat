@@ -4,7 +4,7 @@
  * Examples:
  *   ""                         → { view: "home" }
  *   "#/methods"                → { view: "methods" }
- *   "#/method/build-your-bot"    → { view: "method", id: "build-your-bot" }
+ *   "#/method/purr-bowls"        → { view: "method", id: "purr-bowls" }
  *   "#/method/x/schedule"      → … plus section: "schedule"
  *   "#/page/privacy"           → { view: "page", id: "privacy" }
  *   "#/creator"                → { view: "creator" }

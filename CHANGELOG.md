@@ -4,6 +4,14 @@ All notable changes are listed here. Newest first.
 
 ## Unreleased – rounds 19 to 24: stop and limit answers, find Ollama, real-computer test, credits
 
+### "Build the perfect queer AI" taken out for now
+
+- The workshop day has no cat theme and so does not fit napchat's
+  concept. The method files are gone from the method list (still in
+  the Git history). "Three Bowls" keeps naming "Die perfekte Queer-KI
+  selbst bauen" by Shelly Pröhl as its core idea, without a link;
+  credits and READMEs are updated.
+
 ### Print layout for A4
 
 - Everything printed or saved as PDF gets a new A4 layout: page

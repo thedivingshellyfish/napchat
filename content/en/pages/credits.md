@@ -11,7 +11,7 @@ title: Credits & licence
 | **Code** (HTML, CSS/SCSS, JavaScript, Python) | [MIT licence](https://github.com/thedivingshellyfish/napchat/blob/main/LICENSE), like [jellyqda](https://github.com/thedivingshellyfish/jellyqda/blob/main/LICENSE) |
 | **Texts and drawings** (`content` folder, cat and jellyfish drawings), unless stated otherwise below | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat |
 | Methods **"The Purr AI"** and **"The Rainbow Basket"** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), napchat, after Daniel Aberl (JFF Demokratie) |
-| Methods **"Build the perfect queer AI"** and **"Three Bowls"**, including the setup "Three Bowls" (`content/*/setups/purr-bowls.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), MEKO Neukölln and napchat |
+| Method **"Three Bowls"**, including the setup "Three Bowls" (`content/*/setups/purr-bowls.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), MEKO Neukölln and napchat |
 
 When you pass something on, please name "napchat" and link to the project – for the methods also the original (see below). Every method names its foundations at the end of the text.
 

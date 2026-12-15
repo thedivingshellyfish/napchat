@@ -11,7 +11,7 @@ title: Credits & Lizenz
 | **Code** (HTML, CSS/SCSS, JavaScript, Python) | [MIT-Lizenz](https://github.com/thedivingshellyfish/napchat/blob/main/LICENSE), wie bei [jellyqda](https://github.com/thedivingshellyfish/jellyqda/blob/main/LICENSE) |
 | **Texte und Zeichnungen** (Ordner `content`, Katzen- und Quallen-Zeichnungen), sofern unten nicht anders angegeben | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat |
 | Methoden **„Die Schnurr-KI“** und **„Der Regenbogenkorb“** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), napchat, nach Daniel Aberl (JFF Demokratie) |
-| Methoden **„Die perfekte Queer-KI selbst bauen“** und **„Drei Näpfe“**, samt Setup „Drei Näpfe“ (`content/*/setups/purr-bowls.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), MEKO Neukölln und napchat |
+| Methode **„Drei Näpfe“**, samt Setup „Drei Näpfe“ (`content/*/setups/purr-bowls.json`) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), MEKO Neukölln und napchat |
 
 Bei Weitergabe bitte „napchat“ nennen und auf das Projekt verlinken – bei den Methoden auch die Vorlage (siehe unten). Jede Methode nennt ihre Grundlagen am Ende des Textes.
 

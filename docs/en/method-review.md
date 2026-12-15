@@ -47,6 +47,8 @@ we changed and **why**, so every change can be traced and undone.
 
 ## Build the perfect queer AI
 
+> **Update December 2026:** taken out of napchat for now: the method has no cat theme and so does not fit napchat's concept. The old text is in the Git history (`content/*/methods/build-your-bot.md`). "Three Bowls" still names it as its core idea.
+
 Original: "Die perfekte Freundin\* selber bauen" by
 [MEKO Neukölln](https://meko-neukoelln.de/), CC BY-NC-SA 4.0. The
 changes below are napchat's adaptation; the method is therefore under
