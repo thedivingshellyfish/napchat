@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       # Node 22: the unit tests import the page's ES modules directly.
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Line length (max. 80)
